@@ -159,7 +159,7 @@ Gabriel pidió el 30-12-2026 hacer todas estas ideas, en este orden, y publicar 
    - **Relaciones entre gatos:** amigos, rivales o cómplices según sus caracteres.
    - **Reencuentros:** uno vuelve de visita meses después, mayor y con sus manías.
    - **La despedida:** le preparas una maleta con un juguete, que luego sale en sus fotos.
-3. **Historias y salidas nocturnas.**
+3. **Historias y salidas nocturnas.** Hecho (30-12-2026): seis historias de cuatro capítulos con tres finales, y una salida por noche con cinco sitios y quince tesoros. Queda ajustar jugando cuánto tarda cada capítulo.
    - **Pequeñas historias:** los vecinos y las visitas traen líos que duran varios días, con un final distinto según lo que hagas.
    - **Salidas nocturnas:** se va por la azotea y vuelve con una historia, un objeto o un problema. Tú eliges qué se lleva.
 4. **El resto.**
