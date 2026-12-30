@@ -1,0 +1,33 @@
+/* Gatos irrepetibles: además de lo de siempre (pelo, marca y ojos), llevan rasgos propios en «vidas».
+   Los demás juegos no conocen esos rasgos y dibujan la versión sencilla, que sigue pareciéndose. */
+window.Unico=(()=>{
+const{elige,azar}=Juego;
+// Pelos de verdad y algún capricho. [pelo, claro, marca (para rayas y manchas), nombre, el más parecido de la lista común]
+const TONO=[['#2c2446','#4a3d70','#17102c','Negro','#2c2446'],['#1f2a3c','#3c5070','#0f1626','Negro azulado','#2c2446'],['#5c6078','#a0a4bc','#34384c','Gris plomo','#8a8fb0'],['#8a8fb0','#c8ccdf','#565a7c','Gris perla','#8a8fb0'],['#b4b0a8','#e4e0d8','#7c776c','Gris arena','#8a8fb0'],['#eef0ff','#ffffff','#b8bcd8','Blanco','#eef0ff'],['#f6ecd8','#ffffff','#d0b890','Blanco roto','#eef0ff'],['#fb6a0c','#ffb877','#b03c04','Naranja','#fb6a0c'],['#e88a3a','#ffd8a8','#a8541a','Mandarina','#fb6a0c'],['#c85a28','#f0a878','#7c2c10','Teja','#fb6a0c'],['#e8c090','#fff0d8','#b88850','Crema','#e8c090'],['#d8a860','#f8e0b0','#94682c','Miel','#e8c090'],['#7a4a30','#b88460','#48261a','Chocolate','#7a4a30'],['#4c3028','#805c4c','#2a1814','Café','#7a4a30'],['#a87850','#dcb890','#6c4428','Canela','#7a4a30'],['#6a8ad8','#b0c4f4','#3c569c','Azul tormenta','#6a8ad8'],['#a8b8d0','#e0e8f4','#6c7c98','Azul niebla','#6a8ad8'],['#e8a8b8','#ffe0e8','#b87084','Rosa palo','#e87ab0'],['#8ab890','#d0ecd0','#548058','Verde salvia','#58b888'],['#9c7cc8','#d4c0f0','#644494','Lavanda','#8a54d8']];
+const OJ=[['#ffd23f','Ámbar'],['#ff9a2a','Cobre'],['#6fcf57','Verdes'],['#b8d84a','Lima'],['#4fb8f0','Azules'],['#7ae0e0','Agua'],['#c89aff','Lilas'],['#d8a868','Avellana'],['#ff7ab0','Rosas']];
+const DIB={liso:'',rayas:'a rayas',lomo:'con una raya en el lomo',manchas:'con manchas',carey:'de tres colores',siames:'de cara y patas oscuras',antifaz:'con antifaz',mitad:'con la cara a dos colores',pecas:'con pecas'};
+const ORE={normal:'',grandes:'orejas enormes',dobladas:'orejas dobladas',mellada:'una oreja mellada',plumero:'plumeros en las orejas'},COL={normal:'',corta:'cola de pompón',gorda:'cola de plumero',larga:'una cola larguísima',punta:'la punta de la cola blanca'};
+const DET={nada:'',diente:'un colmillo que se le sale',lengua:'la lengua siempre fuera',lunar:'un lunar junto a la nariz',estrella:'una estrella en la frente',cejas:'cejas de preocupación',bigotazos:'unos bigotes larguísimos',tuerto:'un ojo que guiña siempre',parche:'un parche de otro color en el ojo',babero:'un babero blanco',corazon:'un corazón en la barriga'};
+const CUE=[['menudo',.8,.9],['pequeño',.88,.95],['normal',1,1],['normal',1,1],['larguirucho',1.08,.88],['rechoncho',.98,1.22],['grandote',1.16,1.08],['enorme',1.24,1.2]];
+const pesa=o=>{let s=Math.random()*Object.values(o).reduce((a,b)=>a+b,0);for(const k in o)if((s-=o[k])<=0)return k;return Object.keys(o)[0]};
+// Cuánto se parecen dos: para no repetir ninguno de los que ya han pasado por casa
+const parecido=(a,b)=>['t','d','o','c','x','k'].filter(k=>a[k]===b[k]).length+(a.e===b.e?1:0);
+const uno=()=>{const t=Math.random()*TONO.length|0,T=TONO[t],d=pesa({liso:1.4,rayas:2,lomo:1,manchas:1.6,carey:1.4,siames:1.3,antifaz:1.1,mitad:1.1,pecas:.8}),e=elige(OJ)[0],v={v:1,t,d,o:pesa({normal:4,grandes:1.4,dobladas:1.4,mellada:1.4,plumero:1.2}),c:pesa({normal:3.6,corta:1.3,gorda:1.4,larga:1.2,punta:1.2}),x:pesa({nada:2,diente:1.2,lengua:1,lunar:1,estrella:.9,cejas:1,bigotazos:1,tuerto:.7,parche:.9,babero:1.1,corazon:.6}),k:Math.random()*CUE.length|0,e,f:Math.random()<.24?1:0,g:Math.random()<.4?1:0,s:Math.random()*1e6|0};
+ if(Math.random()<.12)v.e2=elige(OJ.filter(o=>o[0]!==e))[0];if(d==='carey'||d==='manchas'||d==='mitad'||d==='antifaz'){const l=TONO.filter((q,i)=>i!==t&&Math.abs(parseInt(q[0].slice(3,5),16)-parseInt(T[0].slice(3,5),16))>46);v.a=TONO.indexOf(elige(l));v.b=TONO.indexOf(elige(l))}return v};
+const crea=(ya=[])=>{let m=null,d=99;for(let i=0;i<40;i++){const v=uno(),q=Math.max(0,...ya.map(a=>parecido(a,v)));if(q<d){d=q;m=v}if(q<3)break}return m};
+// El gato en el formato de todos los juegos, con sus rasgos aparte
+const gato=(v,nombre)=>({de:'mio',nombre,pelo:TONO[v.t][4],marca:{rayas:'rayas',lomo:'rayas',manchas:'manchas',carey:'manchas',mitad:'manchas'}[v.d]||(v.f?'peluche':v.g?'calcetines':'lisa'),ojos:Gatos.OJOS.some(o=>o[0]===v.e)?v.e:'#ffd23f',lleva:{},vidas:v});
+const n=(x,a,b,d=0)=>Number.isInteger(x)&&x>=a&&x<=b?x:d,col=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)?c:'',ent=(o,k)=>Object.hasOwn(o,k)?k:Object.keys(o)[0];
+// Lo que llega de fuera (una copia, un amigo) se revisa entero
+const revisa=v=>{if(!v||typeof v!=='object')return null;const m=TONO.length-1,r={v:1,t:n(v.t,0,m),d:ent(DIB,v.d),o:ent(ORE,v.o),c:ent(COL,v.c),x:ent(DET,v.x),k:n(v.k,0,CUE.length-1,2),e:col(v.e)||'#ffd23f',f:v.f?1:0,g:v.g?1:0,s:n(v.s,0,1e6)};if(col(v.e2))r.e2=v.e2;if(v.a!==undefined){r.a=n(v.a,0,m);r.b=n(v.b,0,m)}if(v.canas)r.canas=1;return r};
+/* Colores y medidas para el dibujo */
+const cache=new Map();
+const raza=v=>{const id=JSON.stringify(v);let k=cache.get(id);if(k)return k;v=revisa(v);const T=TONO[v.t],A=TONO[v.a??v.t],B=TONO[v.b??v.t],cl=parseInt(T[0].slice(3,5),16)>165;let z=v.s||1;const r=()=>(z=(z*16807+11)%2147483647)/2147483647,man=[];
+ if(v.d==='carey')for(let i=0;i<9;i++)man.push([10+r()*24,14+r()*30,2.4+r()*3,2+r()*2.6,i%2?A[0]:B[0]]);if(v.d==='manchas')for(let i=0;i<4;i++)man.push([11+r()*22,15+r()*28,3+r()*2.6,2.6+r()*2.4,A[0]]);if(v.d==='pecas')for(let i=0;i<13;i++)man.push([12+r()*20,15+r()*29,.9,.9,T[2]]);
+ k={b:T[0],l:T[1],e:v.e,e2:v.e2,w:cl?'#8a80b0':'#fff',t:v.d==='rayas'&&T[2],c:v.g&&v.d!=='siames',fl:!!v.f,tam:CUE[v.k][1],osc:parseInt(T[0].slice(1,3),16)+parseInt(T[0].slice(3,5),16)<120,
+  u:{...v,man,an:CUE[v.k][2],s:v.d==='siames'?(cl?'#5a4038':T[2]):'',lomo:v.d==='lomo'&&T[2],ant:v.d==='antifaz'&&A[0],mit:v.d==='mitad'&&A[0],par:v.x==='parche'&&(v.a!==undefined?B[0]:T[2])}};cache.set(id,k);return k};
+// Cómo se le describe con palabras
+const mayus=s=>s[0].toUpperCase()+s.slice(1),lista=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' y '+l.at(-1);
+const describe=v=>{const T=TONO[v.t],l=[ORE[v.o],COL[v.c],DET[v.x]].filter(Boolean),oj=v.e2?`Un ojo ${sing(v.e)} y otro ${sing(v.e2)}`:`Ojos ${OJ.find(o=>o[0]===v.e)?.[1].toLowerCase()||'raros'}`;return`Pelo ${T[3].toLowerCase()}${DIB[v.d]?', '+DIB[v.d]:''}. Tamaño ${CUE[v.k][0]}${v.f?' y con mucho pelo':''}. ${oj}${l.length?'. Tiene '+lista(l):''}.`};
+const sing=c=>({Verdes:'verde',Azules:'azul',Lilas:'lila',Rosas:'rosa','Ámbar':'ámbar',Cobre:'cobre',Lima:'lima',Agua:'agua',Avellana:'avellana'})[OJ.find(o=>o[0]===c)?.[1]]||'raro';
+return{TONO,OJ,CUE,DIB,ORE,COL,DET,crea,gato,raza,revisa,describe,parecido}})();

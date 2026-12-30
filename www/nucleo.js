@@ -36,6 +36,9 @@ const sacude=b=>{Sonido.no();if(!b)return;b.classList.remove('vibra');void b.off
 let job=0,alCerrar=null;
 const ventana=(h,cierra,o={})=>{alCerrar=cierra||null;D.className=o.clase||'';D.dataset.fija=o.fija?1:'';D.innerHTML=(o.fija?'':'<button class="x" data-x aria-label="Cerrar">×</button>')+h;D.querySelectorAll('canvas[data-s]').forEach(c=>pinta(c,Dibujos.simbolo(c.dataset.s)));if(!D.open)D.showModal();D.scrollTop=0;return D};
 const cierra=()=>{if(D.open)D.close()};
+// Al levantar el dedo, el móvil manda además un clic a lo que haya debajo. Si lo que acaba de salir no es lo que se pulsó, ese clic no cuenta
+let abajo=null,alza=0;addEventListener('pointerdown',e=>{abajo=e.target},true);for(const n of['pointerup','pointercancel'])addEventListener(n,()=>alza=performance.now(),true);
+addEventListener('click',e=>{if(abajo&&e.target!==abajo&&performance.now()-alza<700&&!abajo.contains(e.target)&&!e.target.contains(abajo)){e.stopImmediatePropagation();e.preventDefault()}},true);
 D.addEventListener('click',e=>{if(e.target===D&&!D.dataset.fija||e.target.closest('[data-x]'))D.close()});
 D.addEventListener('cancel',e=>{if(D.dataset.fija)e.preventDefault()});
 D.addEventListener('close',()=>{job++;Sonido.cerrar();const f=alCerrar;alCerrar=null;f?.()});

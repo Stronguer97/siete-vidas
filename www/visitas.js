@@ -32,7 +32,7 @@ const est=()=>S.vis??={prox:Date.now()+15e4,ult:'',n:{}};
 let v=null,fase='',t=0,golpes=0,abriendo=0;
 const nombre=k=>V[k].nombre||Gatos.RAZA[k].n,ocupada=()=>!!v||fase==='llama';
 const puede=()=>S.gato&&window.Salas?.en('estudio')&&S.guia>=3&&!S.queja&&!Piso.modo.panel&&!window.Paloma?.a.on&&!$('dlg').open&&!Juego.enRed;
-const quien=()=>{const l=Object.keys(V).filter(k=>k!==S.gato.de&&k!==est().ult&&!(S.gatos||[]).some(g=>g.gato?.de===k)),w=l.map(k=>k==='cliente'?.7:1.2+V[k].va.filter(f=>f()).length*.35);let s=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<l.length;i++)if((s-=w[i])<=0)return l[i];return l[0]};
+const quien=()=>{delete V.aco;const re=window.Acogida?.reencuentro();if(re){V.aco=re;return'aco'}const l=Object.keys(V).filter(k=>k!==S.gato.de&&k!==est().ult&&!(S.gatos||[]).some(g=>g.gato?.de===k)),w=l.map(k=>k==='cliente'?.7:1.2+V[k].va.filter(f=>f()).length*.35);let s=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<l.length;i++)if((s-=w[i])<=0)return l[i];return l[0]};
 const llama=()=>{fase='llama';t=0;golpes=1;Sonido.campanilla();Sonido.campanilla(0,.5);Juego.vibrar([30,60,30]);Juego.aviso('Llaman a la puerta. Toca el felpudo para abrir.',4200);window.Salas?.boton();Piso.di(elige(['La puerta. Ve tú.','¿Esperas a alguien? Yo no.','Si es el cartero, no estoy.']));window.Caracter?.puerta()};
 const entra=k=>{k??=quien();const q=V[k],G=typeof q.G==='function'?q.G():{nombre:'',...q.G};fase='dentro';t=0;Inicio.pista('');Sonido.cerrar();
  const a=Otros.crea(G,{x:Piso.AN/2,z:Piso.LA-.25,v:'e',alfa:1});v={k,q,a,ped:0,pic:0,notas:[],cola:[]};a.toca=()=>charla();
