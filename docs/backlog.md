@@ -63,7 +63,7 @@ Las cinco están hechas.
 ### Números para ajustar cuando se haya jugado
 
 - Una partida de estantería da hasta 60 bigotes. Desde la séptima del día, la mitad.
-- Cada partida gasta 8 de energía. Una siesta de cerca la llena en unos segundos.
+- Cada partida gasta 15 de energía, 7 de tripa y 6 de higiene. Una siesta entera dura unos 15 segundos a oscuras y unos 35 con luz.
 - Con el juego cerrado baja poco y nunca del todo. La hoja de reclamaciones solo sale tras más de 14 horas sin entrar, si le faltan varias cosas.
 - El objetivo es amueblar medio piso en una semana. Está calculado, no comprobado.
 
@@ -75,7 +75,15 @@ En este orden:
    - **Lluvia de latas:** la paloma tira la despensa y el gato hace una torre con las latas en la cabeza. Hasta 60 bigotes; desde la quinta partida del día, la mitad.
    - **Tres caprichos al día:** uno de cuidarlo (16), uno de casa (12) y uno de jugar (22), y 40 más por los tres. Si no se hacen, no pasa nada.
    - **La paloma entra a robar el pienso** cada pocos minutos. Siempre gana ella; si la tocas, pierde plumas.
-2. **Cuidarlo con más miga** (pedido por Gabriel, es lo primero): que no se llene todo con una caricia y un baño, y que jugar canse más.
+2. **Cuidarlo con más miga** (pedido por Gabriel). Hecha, falta que la pruebe.
+   - **Humor propio:** mimoso, juguetón, dormilón, tragón o gruñón. Dura unos minutos, se nota en lo que hace y dice, y acertar con lo que quiere da 10 bigotes y cariño. Entre uno y otro está tranquilo.
+   - **Caricias:** pide una zona, y luego otra. Con cuatro acertadas llega al éxtasis; después no quiere más en dos minutos y medio.
+   - **Baño:** se le ven las manchas. Esponja, ducha y toalla; si no lo secas, se ofende.
+   - **Comida:** cada vez se le antoja una cosa, la insinúa, y se le nota en la cara al acercársela. Repetir plato alimenta la mitad.
+   - **Jugar:** ovillo o caña. Con la caña hay que quitarle la pluma y saber cuándo dejarle ganar.
+   - **Dormir:** a oscuras, el doble de rápido. A veces sueña con lo que se le va a antojar. Si sales, sigue durmiendo en su cama.
+   - **Unas cosas tiran de otras:** jugar cansa, da hambre y ensucia; dormir da hambre; comer mancha.
+   - **En la gloria:** con todo bien a la vez, los minijuegos dan un cuarto más.
 3. **Viene gente a casa:** visitas con opinión, regalos inútiles y pisos con estilo.
 4. **Visitas por wifi.**
 

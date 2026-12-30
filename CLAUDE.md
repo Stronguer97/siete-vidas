@@ -21,7 +21,7 @@ Cuidas a tu gato y decoras su piso. Del género de Pou, pero decorar pesa tanto 
 
 ## Cómo está hecho
 
-- `www/` es el juego: canvas 2D y JavaScript sin librerías ni compilación. `nucleo.js` guarda la partida y mueve las escenas (`Juego.E`: portada, piso, cerca, estante y latas); `piso.js` es el piso y el gato que anda solo; `vida.js`, necesidades y lo que hace cada mueble; `cerca.js`, cuidarlo; `decorar.js`, `ropero.js` y `estante.js`, lo que dicen; `latas.js`, el otro minijuego y el menú de jugar; `capricho.js`, los tres encargos del día; `paloma.js`, la que entra a robar; `alma.js`, manías y «mientras no estabas»; `novedades.js`, el actualizador.
+- `www/` es el juego: canvas 2D y JavaScript sin librerías ni compilación. `nucleo.js` guarda la partida y mueve las escenas (`Juego.E`: portada, piso, cerca, estante y latas); `piso.js` es el piso y el gato que anda solo; `vida.js`, necesidades y lo que hace cada mueble; `humor.js`, su humor y lo que cansa jugar; `cerca.js`, cuidarlo; `decorar.js`, `ropero.js` y `estante.js`, lo que dicen; `latas.js`, el otro minijuego y el menú de jugar; `capricho.js`, los tres encargos del día; `paloma.js`, la que entra a robar; `alma.js`, manías y «mientras no estabas»; `novedades.js`, el actualizador.
 - `catalogo.js` tiene nombres, precios y usos de los muebles. `frases.js`, lo que dice el gato.
 - `arte/` dibuja los muebles: `sh arte/generar.sh` rehace `www/img` y `www/medidas.js`. El icono, con `node arte/icono.js`.
 - Al subir a `main` se publica una versión, y el mensaje del commit sale como novedades: escríbelo para quien juega. Los cambios que solo tocan `.md` o `arte/` no publican.
