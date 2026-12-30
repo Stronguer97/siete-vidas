@@ -22,12 +22,12 @@ const uno=(a,dt)=>{a.ciego-=dt;if(a.ciego<-.13)a.ciego=azar(2,5.5);a.feliz=Math.
  if(a.haz==='usa'&&a.pose==='bola'&&Math.random()<dt*.6)Piso.suelta('z',a.x+.3,a.y+.7,a.z,1,{v:.6});
  if(a.t>a.dura){a.ojos='';a.sig?a.sig(a):a.quieto()}};
 const paso=dt=>{for(const a of[...l])uno(a,dt)};
-const pinta=(c,a,k,t)=>{const e=ALTO*k/54,[X,Y]=Piso.px(lim(a.x,.42,Piso.AN-.42),a.y,a.z);c.imageSmoothingEnabled=false;c.globalAlpha=.4;c.fillStyle='#1a0830';const s=1-Math.min(.5,a.alza*.4);if(a.pose!=='caja'){c.beginPath();c.ellipse(X,Y,k*.36*s,k*.15*s,0,0,7);c.fill()}c.globalAlpha=a.alfa??1;const y=Y-a.alza*CF*k,b=e*a.tam;
+const pinta=(c,a,k,t)=>{if(a.oculto)return;const e=ALTO*k/54,[X,Y]=Piso.px(lim(a.x,.42,Piso.AN-.42),a.y,a.z);c.imageSmoothingEnabled=false;c.globalAlpha=.4;c.fillStyle='#1a0830';const s=1-Math.min(.5,a.alza*.4);if(a.pose!=='caja'){c.beginPath();c.ellipse(X,Y,k*.36*s,k*.15*s,0,0,7);c.fill()}c.globalAlpha=a.alfa??1;const y=Y-a.alza*CF*k,b=e*a.tam;
  if(a.pose==='bola'){const q=b*1.02;c.drawImage(a.bolas[Math.sin(t*2+a.tam*9)>0?1:0],X-23*q,y-31*q,44*q,34*q);c.globalAlpha=1;return}
  const v={f:0,e:1,d:2,i:3}[a.v],w=Math.sin(t*2.1+2),col=a.haz==='anda'?Math.floor(a.paso)%4:a.feliz>0?7:a.ojos==='cerrados'||a.ciego<0?6:w>.3?4:w<-.3?5:0,p=a.aplasta;
  if(a.pose==='caja'){c.drawImage(a.hoja,col*44,0,44,36,X-22*b,y-34*b,44*b,36*b);Piso.tapaCaja(c)}else c.drawImage(a.hoja,col*44,v*54,44,54,X-22*b*(1+p),y-52.5*b*(1-p),44*b*(1+p),54*b*(1-p));c.globalAlpha=1};
 // Los bocadillos van encima de todo
 const globos=(k,w)=>{for(const a of l){if(a.dicho<=0)continue;const[X,Y]=Piso.px(a.x,a.y,a.z),h=(a.pose==='bola'?.8:1.6)*k*a.tam,n=a.e.offsetWidth/2+8,x=lim(X,n,w-n);a.e.style.transform=`translate(${Math.round(x-n+8)}px,${Math.round(Math.max(70,Y-h-a.e.offsetHeight-12))}px)`;a.e.style.setProperty('--dx',Math.round(lim(X-x,-n+26,n-26))+'px')}};
-const toca=(X,Y,k)=>{for(const a of l){if(!a.toca)continue;const[A,B]=Piso.px(a.x,a.y,a.z),al=(a.pose==='bola'?.9:1.5)*k*a.tam;if(Math.abs(X-A)<k*.5+6&&Y<B+8&&Y>B-al-6)return a}return null};
+const toca=(X,Y,k)=>{for(const a of l){if(!a.toca||a.oculto)continue;const[A,B]=Piso.px(a.x,a.y,a.z),al=(a.pose==='bola'?.9:1.5)*k*a.tam;if(Math.abs(X-A)<k*.5+6&&Y<B+8&&Y>B-al-6)return a}return null};
 const calla=()=>{for(const a of l){a.dicho=0;a.e.classList.remove('v')}};
 return{l,crea,paso,pinta,globos,toca,calla}})();
