@@ -60,7 +60,7 @@ const pinta=(c)=>{const e=k/U;c.imageSmoothingEnabled=false;const ci=Cielo.de(Ma
  c.imageSmoothingEnabled=true;s('marco');
  ilumina(c);c.imageSmoothingEnabled=true;c.globalCompositeOperation='lighter';c.globalAlpha=1;
  rec();for(const m of S.piso.m)if(enciende(m)&&med(m.n).l&&m!==modo.lleva&&!tapaGato(m)){c.globalCompositeOperation='source-over';c.globalAlpha=.55+.45*noche();mueble(c,m,1);c.globalCompositeOperation='lighter';const[y,,rgb]=TODO[m.n].luz,[x,z]=centro(m),[A,B]=px(x,y,z),r=k*(.5+.5*noche());c.globalAlpha=.4*noche();const q=c.createRadialGradient(A,B,0,A,B,r);q.addColorStop(0,`rgba(${rgb},.9)`);q.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=q;c.fillRect(A-r,B-r,r*2,r*2)}c.restore();
- c.globalAlpha=1;c.globalCompositeOperation='source-over';if(modo.lleva)fantasma(c);motas(c);if(g.cogido)gatoEn(c);globoEn();window.Visitas?.brilla(c,k,t);window.Acogida?.encima(c,k,t);window.Averias?.encima(c,k,t);if(sa().aire)Salas.bombillas(c,k,t);if(sa().aire&&Cielo.llueve())Cielo.gotas(c,0,0,w,h,t,60);window.Amigos?.pinta(c,k,t);window.Otros?.globos(k,w)};
+ c.globalAlpha=1;c.globalCompositeOperation='source-over';if(modo.lleva)fantasma(c);motas(c);if(g.cogido)gatoEn(c);globoEn();window.Visitas?.brilla(c,k,t);window.Acogida?.encima(c,k,t);window.Averias?.encima(c,k,t);window.Duelos?.encima(c,k,t);if(sa().aire)Salas.bombillas(c,k,t);if(sa().aire&&Cielo.llueve())Cielo.gotas(c,0,0,w,h,t,60);window.Amigos?.pinta(c,k,t);window.Otros?.globos(k,w)};
 // Si el gato está justo delante, lo encendido no se pinta encima de él
 const tapaGato=m=>{if(!S.gato||g.fuera)return false;const[x,z]=centro(m);return g.z>z&&g.z-z<1.6&&Math.abs(g.x-x)<.75&&med(m.n).l&&TODO[m.n].enc};
 const rejilla=c=>{c.globalAlpha=.3*modo.rejilla;c.fillStyle='#fff';for(let i=0;i<=CX;i++){const[x,y]=px(i/2,0,0);c.fillRect(x-.5,y,1,LA*SF*k)}for(let i=0;i<=CZ;i++){const[x,y]=px(0,0,i/2);c.fillRect(x,y-.5,AN*k,1)}c.globalAlpha=1};
@@ -149,7 +149,7 @@ const dedos=new Map();let ini=null,pinza=0,movido=false;
 const al=e=>Juego.viva==='piso'&&e;
 Juego.lienzo.addEventListener('pointerdown',e=>{if(!al(e))return;const p=punto(e);dedos.set(e.pointerId,p);try{Juego.lienzo.setPointerCapture(e.pointerId)}catch{}
  if(dedos.size===2){const[a,b]=[...dedos.values()];pinza=Math.hypot(a[0]-b[0],a[1]-b[1])/zoom;ini=null;if(g.cogido)sueltaGato(...p,1);return}
- movido=false;ini={p,q:que(...p,!!modo.panel),t:performance.now(),cam:[...cam]};if(modo.panel)window.Decorar?.abajo?.(p,ini.q)});
+ movido=false;ini={p,q:que(...p,!!modo.panel||!!window.Duelos?.busca),t:performance.now(),cam:[...cam]};if(modo.panel)window.Decorar?.abajo?.(p,ini.q)});
 Juego.lienzo.addEventListener('pointermove',e=>{if(!al(e)||!dedos.has(e.pointerId))return;const p=punto(e);dedos.set(e.pointerId,p);
  if(dedos.size===2){const[a,b]=[...dedos.values()],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,m=[(mx-w/2)/k+cam[0],(my-h/2)/k+cam[1]];zoom=lim(Math.hypot(a[0]-b[0],a[1]-b[1])/pinza,1,3.4);k=base*zoom;cam=[m[0]-(mx-w/2)/k,m[1]-(my-h/2)/k];sigue=zoom>1.05;movido=true;encaja();return}
  if(!ini)return;const dx=p[0]-ini.p[0],dy=p[1]-ini.p[1];if(!movido&&Math.hypot(dx,dy)<9)return;

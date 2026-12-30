@@ -169,4 +169,4 @@ Gabriel pidió el 30-12-2026 hacer todas estas ideas, en este orden, y publicar 
    - **Estaciones:** lluvia, calor y Navidad cambian el piso y lo que le apetece.
    - **Concurso del barrio:** cada semana, un tema para decorar, y los vecinos votan con mala idea.
    - **Huerto en la azotea:** cultivar es de Campo Miau, así que aquí es una maceta de hierba gatera: un mueble más, sin sembrar ni cosechar. Gabriel puede cambiarlo.
-5. **Juegos de dos por wifi.** Al final, porque se prueban con dos móviles.
+5. **Juegos de dos por wifi.** Hecho (30-12-2026): el zarpazo, la cuerda, la carrera por los tejados y el escondite, además del ovillo, con marcador por amigo. Los dos necesitan la versión nueva. Falta probarlos con dos móviles de verdad.
