@@ -1,10 +1,10 @@
 # Siete Vidas: etapas e ideas
 
-**Estado: definido con Gabriel el 30-12-2026, sin empezar a programar.** No se programa hasta que diga "arrancamos". Las etapas de abajo están propuestas, pendientes de su visto bueno.
+**Estado: primera versión terminada y publicada el 30-12-2026.** Las cinco etapas están hechas. Lo siguiente es que Gabriel la pruebe, y con lo que diga se ajustan precios, ritmo y dificultad.
 
 ![Las tres pantallas elegidas: el piso, decorar y cuidar](pantallas.webp)
 
-Son bocetos para decidir, no capturas del juego. En el del piso todavía se ven las barras de arriba, que al final no van.
+Son los bocetos con los que se decidió, no capturas del juego. En el del piso todavía se ven las barras de arriba, que al final no van.
 
 ## La idea
 
@@ -50,15 +50,22 @@ Tienes un gato con carácter en un estudio pequeño. Te pide cosas, lo cuidas, g
 - **Primeros 10 minutos:** lo bañas, juegas un par de partidas, compras y colocas la primera lámpara, y descubres una manía.
 - **Al cabo de una semana:** dos o tres ratos al día, el piso medio amueblado, las tres manías descubiertas y ahorrando para algo caro. Es el objetivo: los precios se ajustan jugando.
 
-## Etapas (propuestas)
+## Etapas de la primera versión
 
-Cada una acaba con algo que Gabriel puede tocar en su móvil. No se empieza una sin cerrar la anterior.
+Las cinco están hechas.
 
-1. **El piso y el gato.** El estudio desde arriba, elegir gato y nombre, que ande y use los muebles solo, llamarlo, cogerlo en brazos, acercar la vista y tocar las cosas. Incluye la app instalable con su botón Actualizar. Antes hace falta la clave de firma en el secreto `FIRMA`.
-2. **Cuidarlo.** Las cuatro necesidades, la vista de cerca, las caricias, el enfurruñe con su hoja de reclamaciones y la hora real en la ventana.
-3. **Decorar.** Bigotes, tienda, casillas, los 30 muebles, papeles y suelos, la caja y el vestidor.
-4. **El minijuego.** Tirar cosas de la estantería, y ajustar precios y ganancias.
-5. **El alma.** Manías, "mientras no estabas", secretos, avisos y pulido general. Aquí queda cerrada la primera versión.
+1. **El piso y el gato.** Entrada con novedades y actualizador, el primer minuto, el gato que anda solo, llamarlo, cogerlo en brazos, acercar la vista y tocar las cosas.
+2. **Cuidarlo.** Necesidades, vista de cerca, caricias, hoja de reclamaciones y hora real.
+3. **Decorar.** Bigotes, colocar por casillas, 30 muebles, papeles y suelos, la caja y la ropa.
+4. **El minijuego.** La estantería y la vecina.
+5. **El alma.** Manías, «mientras no estabas», secretos, avisos y copia de seguridad.
+
+### Números para ajustar cuando se haya jugado
+
+- Una partida de estantería da hasta 60 bigotes. Desde la séptima del día, la mitad.
+- Cada partida gasta 8 de energía. Una siesta de cerca la llena en unos segundos.
+- Con el juego cerrado baja poco y nunca del todo. La hoja de reclamaciones solo sale tras más de 14 horas sin entrar, si le faltan varias cosas.
+- El objetivo es amueblar medio piso en una semana. Está calculado, no comprobado.
 
 ## Más adelante
 

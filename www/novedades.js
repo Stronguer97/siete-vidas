@@ -34,11 +34,13 @@ async function grab(v){
  try{await upd.install({url:v.url});note('Descarga lista','Confirma la instalación en la ventana de Android.','<button class="px oro mid" id="again">Volver a intentarlo</button>');$('again').onclick=()=>grab(v)}
  catch{note('No se ha podido descargar','Comprueba la conexión y vuelve a probar. Tu partida está intacta.','<button class="px oro mid" id="again">Reintentar</button>');$('again').onclick=()=>grab(v)}}
 $('eNew').onclick=()=>{Sonido.toque();novedades()};$('eUp').onclick=()=>{Sonido.toque();update()};C._novedades={update,mia:v=>mine=v};
+// Si hay versión nueva se dice en la fachada, antes de entrar al juego
+const avisa=()=>{if(!fresh)return;if(!C.listo)return setTimeout(avisa,200);if(C.viva==='portada'&&!D.open)update(fresh)};
 if(cap?.isNativePlatform?.()&&app&&upd){
  $('eUp').hidden=false;badge('Buscando…');
  upd.addListener('progress',e=>{const w=$('ws'),b=$('wb');if(w&&b){w.textContent=e.percent+' %';b.style.width=e.percent+'%'}});
  app.addListener('backButton',()=>C.atras()||app.minimizeApp());
- app.getInfo().then(async i=>{mine={build:+i.build,version:i.version};punto();try{const v=await look();if(v.build>mine.build)fresh=v;estado();if(fresh&&C.viva==='portada'&&!D.open)update(v)}catch{badge('Sin conexión')}}).catch(()=>badge('Actualizar'));
+ app.getInfo().then(async i=>{mine={build:+i.build,version:i.version};punto();try{const v=await look();if(v.build>mine.build)fresh=v;estado();avisa()}catch{badge('Sin conexión')}}).catch(()=>badge('Actualizar'));
 }
 punto();Object.defineProperty(C,'version',{get:()=>mine.version});
 }

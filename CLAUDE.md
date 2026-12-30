@@ -16,10 +16,20 @@ Cuidas a tu gato y decoras su piso. Del género de Pou, pero decorar pesa tanto 
 - El gato del jugador usa desde el primer día el formato del apartado 7 de `universo.md`.
 - Identificador de la app: `com.stronguer97.sietevidas`. Clave de guardado: `sietevidas1`. No cambiarlos una vez publicada la primera versión: se perderían las partidas.
 - Este repositorio es público, porque la app se actualiza desde él. No subas aquí nada privado, ni copies la guía del universo, ni guardes la clave de firma.
-- Se firma con la misma clave que el casino. Va en el secreto `FIRMA` del repositorio: antes de publicar la primera versión, pide a Gabriel que la ponga en https://github.com/Stronguer97/siete-vidas/settings/secrets/actions/new. Nunca la pidas por el chat.
+- Se firma con la misma clave que el casino. Ya está puesta en el secreto `FIRMA` del repositorio. Nunca la pidas por el chat.
 - Nunca dinero real, anuncios ni marcas reales.
 
+## Cómo está hecho
+
+- `www/` es el juego: canvas 2D y JavaScript sin librerías ni compilación. `nucleo.js` guarda la partida y mueve las escenas (`Juego.E`: portada, piso, cerca y estante); `piso.js` es el piso y el gato que anda solo; `vida.js`, necesidades y lo que hace cada mueble; `cerca.js`, cuidarlo; `decorar.js`, `ropero.js` y `estante.js`, lo que dicen; `alma.js`, manías y «mientras no estabas»; `novedades.js`, el actualizador.
+- `catalogo.js` tiene nombres, precios y usos de los muebles. `frases.js`, lo que dice el gato.
+- `arte/` dibuja los muebles: `sh arte/generar.sh` rehace `www/img` y `www/medidas.js`. El icono, con `node arte/icono.js`.
+- Al subir a `main` se publica una versión, y el mensaje del commit sale como novedades: escríbelo para quien juega. Los cambios que solo tocan `.md` o `arte/` no publican.
+- `secretos.js`: no se lo cuentes a Gabriel, quiere encontrarlos.
+
 ## Cómo trabajar con Gabriel
+
+- Publica siempre cada versión sin preguntarle: solo puede ver lo hecho una vez publicado.
 
 - No programa: explica las decisiones en lenguaje llano y breve.
 - Decide viendo. Enséñale imágenes o algo que pueda tocar, con varias opciones.

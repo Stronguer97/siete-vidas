@@ -3,14 +3,14 @@
 const{S,$,lim,azar,elige,guarda}=Juego;
 const NEC=Juego.NEC=[['ham','Tripa','#ffa04a'],['ene','Energía','#ffd23f'],['hig','Higiene','#4fe3ec'],['ani','Ánimo','#ff7ab8']];
 // Por hora: con el juego abierto y con el juego cerrado. Cerrado baja poco y nunca del todo; dormir, duerme
-const VIVO={ham:52,ene:26,hig:22,ani:38},LEJOS={ham:5,ene:-14,hig:2.2,ani:4},TOPE=18;
+const VIVO={ham:52,ene:26,hig:22,ani:38},LEJOS={ham:3.4,ene:-14,hig:1.8,ani:2.6},TOPE=18;
 const NIVEL=['Se conocen de vista','Te tolera','Te saluda','Le caes bien','Te sigue por casa','Te guarda sitio','Duerme a tus pies','Te presta la caja','Uña y carne','Te considera gato'];
 const nivel=Juego.nivel=(c=S.cari)=>Math.min(10,1+Math.floor(Math.sqrt(c/14)));Juego.NIVEL=NIVEL;Juego.corte=n=>14*(n-1)**2;
 let ac=0,cuenta=0;
 Juego.nec=dt=>{ac+=dt;cuenta+=dt;if(ac<2)return;for(const k in VIVO)S.nec[k]=Math.max(Math.min(6,S.nec[k]),S.nec[k]-VIVO[k]/3600*ac);ac=0;S.t=Date.now();Juego.barras();if(cuenta>12){cuenta=0;guarda()}};
 // Al volver: cuántas horas han pasado y si está enfurruñado
 Juego.vuelta=()=>{const h=lim((Date.now()-S.t)/36e5,0,24*60);S.t=Date.now();if(h>.02)for(const k in LEJOS){const a=S.nec[k],b=a-LEJOS[k]*h;S.nec[k]=LEJOS[k]>0?Math.max(Math.min(a,TOPE),b):Math.min(100,b)}
- if(S.gato&&!S.queja&&h>3){const mal=NEC.map(n=>n[0]).filter(k=>S.nec[k]<28);if(mal.length>1||S.nec.ani<20&&h>20)reclama(mal.length?mal:['ani'],h)}guarda();return h};
+ if(S.gato&&!S.queja&&h>14){const mal=NEC.map(n=>n[0]).filter(k=>S.nec[k]<28);if(mal.length>1||h>30&&mal.length)reclama(mal.length?mal:['ani'],h)}guarda();return h};
 const reclama=(pide,h)=>{S.quejas++;S.queja={pide:pide.slice(0,3),h:Math.round(h),n:S.quejas}};Juego.reclama=reclama;
 // Sube una necesidad: da cariño y algún bigote según lo que hiciera falta
 Juego.da=(k,n,o={})=>{const a=S.nec[k],n0=nivel();S.nec[k]=lim(a+n,4,100);const s=S.nec[k]-a;if(s>0){S.cari+=s/11;S.sobra=(S.sobra||0)+s/11;if(S.sobra>=1&&!o.sin){const b=Math.floor(S.sobra);S.sobra-=b;Juego.gana(b)}}
@@ -50,7 +50,7 @@ window.Usos={
   if(g.t<.1)g.dado=0},
  acaba(h,m,g){g.dado=0;if(h==='duerme'){g.aplasta=-.12;Sonido.miau()}},
  // Lo llamas: viene si le apetece
- llama(x,z){if(S.queja){g.v='e';if(!g.sobre&&g.haz==='anda')Piso.quieto(3);return Piso.di(elige(Frases.enfado))}
+ llama(x,z){if(!S.queja&&g.haz!=='salta'&&window.Alma?.suelo?.(x,z))return;if(S.queja){g.v='e';if(!g.sobre&&g.haz==='anda')Piso.quieto(3);return Piso.di(elige(Frases.enfado))}
   if(g.haz==='salta')return;const p=(g.pose==='bola'?.35:.82)*(S.nec.ham<20?.7:1)+nivel()*.02;if(Math.random()>p){if(g.pose!=='bola')g.v='f';return Piso.di(elige(Frases.noViene))}
   Piso.ocupa();if(Math.random()<.3)Sonido.miau();g.prisa=1.9;Piso.ve(x,z,()=>{Piso.quieto(3);g.v='f'})},
  tocaGato(){Sonido.miau();Juego.vibrar(12);g.feliz=1;Juego.pasa('cerca')},
@@ -66,7 +66,7 @@ window.Usos={
   if(n==='planta1'){Sonido.no();Juego.vibrar([10,20,10]);return Juego.aviso('Pincha. Era de esperar.')}
   if(n==='mesa2')Sonido.cristal();else Sonido.plof();
   if((n.startsWith('cama')||n.startsWith('sofa'))&&!S.queja&&g.pose!=='bola'&&Math.random()<.55)Piso.usa(m)},
- fijo(f){window.Alma?.toca?.(f);
+ fijo(f){if(window.Alma?.toca?.(f))return;
   if(f==='radio'){const l=['','siesta','luna','vals','rumba'],i=(l.indexOf(S.radio)+1)%l.length;S.radio=l[i];Sonido.clic();Juego.suena();Juego.aviso(['Radio apagada','Radio Siesta','Radio Luna','Radio Vals','Radio Rumba'][i],1600);guarda();if(i)habla('radio',.4)}
   else if(f==='grifo'){if(Piso.grifo>0){Piso.abreGrifo(0);Sonido.clic()}else{Piso.abreGrifo(4);Sonido.grifo(0,3.6);if(!S.queja&&Math.random()<.7)Piso.sube('fregadero',()=>{g.pose='';g.ojos='';g.dura=4;g.uso={hace:'grifo'};Piso.di(elige(Frases.grifo))})}}
   else if(f==='olla'){Sonido.golpe();habla('olla',1)}
