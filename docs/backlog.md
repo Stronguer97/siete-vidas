@@ -97,19 +97,19 @@ En este orden:
    - El gato vuelve siempre, aunque se corte. Nunca pasan muebles ni bigotes de un móvil a otro. La casa propia se guarda aparte mientras se está fuera.
    - Desde Android 17 el móvil pide permiso para ver otros aparatos. Algunas wifis públicas no dejan que dos móviles se vean; sirve compartir la wifi de uno de ellos.
 
-## Más adelante
+## Después de la segunda versión
 
-**Después**
+Gabriel pidió el 30-12-2026 hacer todo lo del plan sin parar entre fases.
 
-- Hasta tres gatos (idea de Gabriel), que comparten comedero y arenero para no multiplicar las tareas.
-- Más habitaciones (idea de Gabriel).
-- Más minijuegos: perseguir una luz.
-- Notas de la vecina de abajo por debajo de la puerta.
-- Tirar cosas por casa: lo que dejas en un borde acaba en el suelo.
-- Álbum de fotos con posturas y momentos raros.
-- Días señalados: su cumpleaños, noches de lluvia, una visita de gala.
-- Tu nota como humano, cada semana.
-- Ropa nueva.
+1. **Más vida en casa.** Hecha, falta que la pruebe.
+   - **Notas de la vecina de abajo:** 17, por debajo de la puerta, hasta 3 al día. Se contesta eligiendo una de dos respuestas y se va ganando su simpatía.
+   - **Cosas en los bordes:** cada mesa y la encimera tienen un trasto. Cada 3 a 6 minutos el gato se sube y lo empuja mientras te mira. Si lo tocas a tiempo se salva (3 bigotes); si no, se rompe y se barre (2).
+   - **Cámara y álbum:** 15 momentos que hay que pillar. 15 bigotes cada uno y 150 por completarlo. Las fotos se guardan solo en el móvil y no van en la copia de seguridad.
+   - **Días señalados:** 12 fechas al año, más el cumplemés y el cumpleaños del gato. Banderines en la pared, y las visitas de ese día dejan regalo seguro.
+   - **Boletín del humano:** el gato te pone nota en seis asignaturas. La primera, al día; después, cada semana. De 30 a 138 bigotes. Nunca regaña en serio.
+2. **Más habitaciones** (idea de Gabriel).
+3. **Hasta tres gatos** (idea de Gabriel), que comparten comedero para no multiplicar las tareas.
+4. **Otro minijuego:** perseguir una luz. Y **ropa nueva**.
 
 ## Descartado
 
