@@ -85,7 +85,7 @@ En este orden:
    - **Unas cosas tiran de otras:** jugar cansa, da hambre y ensucia; dormir da hambre; comer mancha.
    - **En la gloria:** con todo bien a la vez, los minijuegos dan un cuarto más.
 3. **Viene gente a casa.** Hecha, falta que la pruebe.
-   - **Visitas:** cada 8 a 14 minutos de juego llaman a la puerta y se abre tocando el felpudo. Si no se abre, se van sin más. Vienen Levi, Lumiere, Nami, Nobara, Isa o un vecino, nunca la misma raza que tu gato. Miran cuatro muebles, opinan, se sientan y ponen nota.
+   - **Visitas:** cada 8 a 14 minutos de juego llaman a la puerta y se abre con el botón de abajo o tocando el felpudo. Si no se abre, se van sin más. Vienen Levi, Lumiere, Nami, Nobara, Isa o un vecino, nunca la misma raza que tu gato. Miran cuatro muebles, opinan, se sientan y ponen nota.
    - **La nota** son de 1 a 5 sardinas: una de salida y una por cada cosa que le gusta a esa visita. Sacarle algo de picar suma otra. Da 5 bigotes y 5 más por sardina. Al tocar a la visita se le puede preguntar qué le gusta.
    - **Regalos inútiles:** 18, sin repetir. El primero viene con la vitrina, y completarla da 200.
    - **Pisos con estilo:** nueve títulos por combinar muebles, con 60 bigotes la primera vez. Las pistas están en Decorar, en la pestaña Estilos.
@@ -112,7 +112,11 @@ Gabriel pidió el 30-12-2026 hacer todo lo del plan sin parar entre fases.
    - El gato va contigo de una a otra. Siempre se entra por el estudio, y las visitas, la paloma, las notas y la wifi pasan allí.
    - Un mueble puesto en otra habitación se trae o se compra otra vez.
    - Dos estilos más, uno para cada una. Algunas noches cae una estrella en la azotea: tocarla da 8 bigotes, hasta cinco al día.
-3. **Hasta tres gatos** (idea de Gabriel), que comparten comedero para no multiplicar las tareas.
+3. **Hasta tres gatos** (idea de Gabriel). Hecha, falta que la pruebe.
+   - Se traen desde el nombre del gato, en «Quién vive aquí»: el segundo cuesta 400 bigotes y el tercero 900, y hace falta cariño 4 con el que cuidas.
+   - Se cuida de cerca a uno cada vez; al tocar a otro, pasa a ser él. Cada uno tiene su cariño, sus manías, su ropa y su humor.
+   - Los demás van a su aire, comen del mismo cuenco, bajan muy despacio, nunca del todo, y no reclaman. Hablan entre ellos.
+   - Al ir a casa de un amigo va solo el que estás cuidando.
 4. **Otro minijuego:** perseguir una luz. Y **ropa nueva**.
 
 ## Descartado
