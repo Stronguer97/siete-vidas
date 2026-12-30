@@ -10,7 +10,7 @@ const nueva=()=>({v:1,gato:null,tiene:[],big:0,nec:{ham:62,ene:80,hig:80,ani:70}
  piso:{pared:1,suelo:1,tiene:['pared1','suelo1','cama1','lampara1','banera','cuenco'],m:[{n:'cama1',x:0,z:4,g:0},{n:'cuenco',x:8,z:3,g:0},{n:'lampara1',x:4,z:4,g:0},{n:'banera',x:9,z:13,g:0}]},lleno:0,radio:'siesta',persiana:0,
  manias:[],sabe:[],queja:null,quejas:0,vol:{mus:.45,fx:.8,vib:true},snd:true,avisos:{si:false,ham:true,ani:true,hora:19},marca:0,partidas:0,dias:0,dia:'',visto:0,sec:{},escenas:[],pistas:{}});
 const S=nueva();let quieta=false;
-const guarda=()=>{if(quieta)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const guarda=()=>{if(quieta)return;try{localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k==='bota'||k==='tiembla'||k==='cae'?undefined:v))}catch{}};
 const limpia=g=>{if(!g||typeof g!=='object')g={};const n=nueva();Object.assign(S,n,g);for(const k of['nec','piso','vol','avisos','sec','pistas'])S[k]={...n[k],...(g[k]||{})};
  for(const k in n)if(typeof n[k]==='number'&&!Number.isFinite(S[k]))S[k]=n[k];for(const k in n.nec)if(!Number.isFinite(S.nec[k]))S.nec[k]=n.nec[k];for(const k of['tiene','manias','sabe','escenas'])if(!Array.isArray(S[k]))S[k]=[];if(!Array.isArray(S.piso.m))S.piso.m=[];if(!Array.isArray(S.piso.tiene))S.piso.tiene=n.piso.tiene};
 try{limpia(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{limpia({})}

@@ -28,10 +28,10 @@ const TODO={
  alfombra1:M('Alfombra de rayas',25,'alfombras','Dicen que alarga la habitación.',{usos:[{pose:'f',x:0,y:0,z:0,t:[4,9],hace:'suelo',w:.8}]}),
  alfombra2:M('Alfombra persa',110,'alfombras','De Persia no es. Persa, el gato que la vendía.',{usos:[{pose:'f',x:0,y:0,z:0,t:[4,9],hace:'suelo',w:.8}]}),
  alfombra3:M('Alfombra huella',240,'alfombras','Por si no quedaba claro de quién es el piso.',{usos:[{pose:'f',x:0,y:0,z:0,t:[4,9],hace:'suelo',w:.8}]}),
- banera:M('Bañera',0,'bano','En medio del salón. Es un estudio, es lo que hay.',{usos:[{pose:'lado',x:1.3,y:0,z:.2,t:[2,4],hace:'olisquea',w:.35}]}),
+ banera:M('Bañera',0,'gato','En medio del salón. Es un estudio, es lo que hay.',{usos:[{pose:'lado',x:1.3,y:0,z:.2,t:[2,4],hace:'olisquea',w:.35}]}),
  cuenco:M('Cuenco',0,'gato','El mueble más importante de la casa.',{usos:[]}),
  caja:M('Caja vacía',0,'gato','Gratis con cualquier compra. Su favorita.',{usos:[{pose:'caja',x:0,y:.05,z:0,t:[14,30],hace:'caja',w:3.4}]}),
  pared1:M('Papel de siempre',0,'paredes','Crema. Como los yogures sin sabor.'),pared2:M('Papel verde',80,'paredes','Selva, pero sin bichos.'),pared3:M('Papel de teatro',170,'paredes','Se levanta el telón cada mañana.'),
  suelo1:M('Madera',0,'suelos','Cruje justo donde no debe.'),suelo2:M('Ajedrez',120,'suelos','El gato juega con las negras.'),suelo3:M('Azulejo azul',200,'suelos','Fresquito en verano. En invierno, también.')};
-const SECCION={camas:'Camas',sofas:'Sofás',mesas:'Mesas',luces:'Luces',plantas:'Plantas',ocio:'Ocio',gato:'Del gato',bano:'Baño',alfombras:'Alfombras',paredes:'Paredes',suelos:'Suelos'};
+const SECCION={camas:'Camas',sofas:'Sofás',mesas:'Mesas',luces:'Luces',plantas:'Plantas',ocio:'Ocio',gato:'Del gato',alfombras:'Alfombras',paredes:'Paredes',suelos:'Suelos'};
 return{TODO,SECCION}})();
