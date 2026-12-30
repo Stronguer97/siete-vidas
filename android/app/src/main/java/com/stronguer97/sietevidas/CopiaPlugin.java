@@ -117,7 +117,7 @@ public class CopiaPlugin extends Plugin {
             enviar.putExtra(Intent.EXTRA_STREAM, uri);
             enviar.setClipData(ClipData.newRawUri(nombre, uri));
             enviar.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            Intent menu = Intent.createChooser(enviar, "Compartir la jugada");
+            Intent menu = Intent.createChooser(enviar, "Compartir");
             menu.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             getActivity().startActivity(menu);
         } catch (Exception e) {

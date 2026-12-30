@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es" data-v="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0820">
+<title>Siete Vidas</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="juego">
+ <canvas id="lienzo" role="img" aria-label="El piso de tu gato"></canvas>
+ <i id="zarpa" aria-hidden="true"><b></b><b></b><b></b></i>
+ <header id="arriba">
+  <button class="px chico" id="bAtras" aria-label="Volver"></button>
+  <button class="caja" id="bNom" aria-expanded="false" aria-controls="barras"></button>
+  <div class="caja" id="cajaB"><span id="big"></span></div>
+  <button class="px chico" id="bAj" aria-label="Ajustes"></button>
+ </header>
+ <section id="barras" aria-label="Cómo está" hidden></section>
+ <button id="hoja" aria-label="Leer la hoja de reclamaciones" hidden></button>
+ <p id="pista" role="status"></p>
+ <nav id="abajo">
+  <button class="px" id="bDec">Decorar</button>
+  <button class="px oro" id="bJue">Jugar</button>
+  <button class="px" id="bRop">Ropa</button>
+ </nav>
+ <section id="utiles" aria-label="Cosas para cuidarlo"></section>
+ <section id="panel" aria-label="Decorar"></section>
+ <section id="mini" aria-label="Minijuego"></section>
+ <section id="portada">
+  <button class="px oro" id="eGo">Entrar</button>
+  <div class="fila"><button class="px" id="eNew">Novedades</button><button class="px" id="eUp" hidden><i></i><span>Buscando…</span></button></div>
+ </section>
+ <div class="globo" id="globo" role="status"></div>
+ <div id="aviso" role="status"></div>
+ <div id="telon" class="v"></div>
+</main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script src="universo.js"></script>
+<script src="medidas.js"></script>
+<script src="sonido.js"></script>
+<script src="musica.js"></script>
+<script src="nucleo.js"></script>
+<script src="cielo.js"></script>
+<script src="poses.js"></script>
+<script src="catalogo.js"></script>
+<script src="frases.js"></script>
+<script src="piso.js"></script>
+<script src="vida.js"></script>
+<script src="cerca.js"></script>
+<script src="entrada.js"></script>
+<script src="inicio.js"></script>
+<script src="ajustes.js"></script>
+<script src="novedades.js"></script>
+<script src="arranque.js"></script>
+</body>
+</html>
