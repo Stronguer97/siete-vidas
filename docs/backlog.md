@@ -117,7 +117,9 @@ Gabriel pidió el 30-12-2026 hacer todo lo del plan sin parar entre fases.
    - Se cuida de cerca a uno cada vez; al tocar a otro, pasa a ser él. Cada uno tiene su cariño, sus manías, su ropa y su humor.
    - Los demás van a su aire, comen del mismo cuenco, bajan muy despacio, nunca del todo, y no reclaman. Hablan entre ellos.
    - Al ir a casa de un amigo va solo el que estás cuidando.
-4. **Otro minijuego:** perseguir una luz. Y **ropa nueva**.
+4. **Otro minijuego y ropa nueva.** Hecha, falta que la pruebe.
+   - **El punto de luz:** el dedo lleva la luz y el gato la persigue. Hay que pasearlo por encima de las polillas sin que la pille ni pise charcos ni el aspirador. Si salta, pasa por encima. Seguidas valen más.
+   - **Ropa de andar por casa:** 14 prendas solo de este juego (su nombre interno empieza por `vidas_`): rulos, gorro de ducha, pepino en los ojos, bata, nido con paloma y demás.
 
 ## Descartado
 

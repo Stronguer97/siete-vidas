@@ -34,8 +34,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #zarpa{position:absolute;inset:0;pointer-events:none;opacity:0;display:block}#zarpa b{position:absolute;left:18%;top:40%;width:70%;height:12px;background:#ff3b5c;rotate:-38deg;clip-path:polygon(0 50%,30% 0,100% 40%,30% 100%)}#zarpa b:nth-child(2){top:47%}#zarpa b:nth-child(3){top:54%}#zarpa.v{animation:zarpa .5s}@keyframes zarpa{0%{opacity:1;transform:translate(-20px,20px)}30%{transform:none}100%{opacity:0}}
 /* qué se ve en cada sitio */
 #arriba,#abajo,#utiles,#panel,#mini,#portada{visibility:hidden}
-[data-v=piso] :is(#arriba,#abajo),[data-v=cerca] :is(#arriba,#utiles),[data-v=portada] #portada,[data-v=estante] #mini,[data-v=latas] #mini,[data-piso=decora][data-v=piso] #panel{visibility:visible}
-[data-piso=decora] :is(#abajo,#hoja),[data-piso=nuevo] :is(#arriba,#abajo),[data-v=portada] :is(#hoja,#pista,#barras),[data-v=estante] :is(#hoja,#pista,#barras),[data-v=latas] :is(#hoja,#pista,#barras),:root:not([data-v=piso]) :is(#capr,#foto,#puerta),[data-piso=decora] :is(#capr,#foto,#puerta),[data-piso=nuevo] :is(#capr,#foto,#puerta){visibility:hidden!important}
+[data-v=piso] :is(#arriba,#abajo),[data-v=cerca] :is(#arriba,#utiles),[data-v=portada] #portada,[data-v=estante] #mini,[data-v=latas] #mini,[data-v=luz] #mini,[data-piso=decora][data-v=piso] #panel{visibility:visible}
+[data-piso=decora] :is(#abajo,#hoja),[data-piso=nuevo] :is(#arriba,#abajo),[data-v=portada] :is(#hoja,#pista,#barras),[data-v=estante] :is(#hoja,#pista,#barras),[data-v=latas] :is(#hoja,#pista,#barras),[data-v=luz] :is(#hoja,#pista,#barras),:root:not([data-v=piso]) :is(#capr,#foto,#puerta),[data-piso=decora] :is(#capr,#foto,#puerta),[data-piso=nuevo] :is(#capr,#foto,#puerta){visibility:hidden!important}
 [data-v=piso]:not([data-piso=decora]) #bAtras,[data-v=cerca] #bAj,[data-piso=decora] #bAj{display:none}
 /* portada */
 #portada{position:absolute;left:0;right:0;bottom:calc(26px + var(--sb));padding:0 26px;display:grid;gap:18px;max-width:440px;margin:auto}.fila{display:flex;gap:18px}.fila>.px{flex:1 1 0}#eGo{font-size:46px;min-height:74px;padding-bottom:10px}
