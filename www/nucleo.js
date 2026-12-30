@@ -9,8 +9,9 @@ const suave=matchMedia('(prefers-reduced-motion:reduce)');
 const nueva=()=>({v:1,gato:null,tiene:[],big:0,nec:{ham:62,ene:80,hig:80,ani:70},t:Date.now(),cari:0,
  piso:{pared:1,suelo:1,tiene:['pared1','suelo1','cama1','lampara1','banera','cuenco'],m:[{n:'cama1',x:0,z:4,g:0},{n:'cuenco',x:8,z:3,g:0},{n:'lampara1',x:4,z:4,g:0},{n:'banera',x:9,z:13,g:0}]},lleno:0,radio:'siesta',persiana:0,
  manias:[],sabe:[],queja:null,quejas:0,vol:{mus:.45,fx:.8,vib:true},snd:true,avisos:{si:false,ham:true,ani:true,hora:19},marca:0,partidas:0,dias:0,dia:'',visto:0,sec:{},escenas:[],pistas:{}});
-const S=nueva();let quieta=false;
-const guarda=()=>{if(quieta)return;try{localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k==='bota'||k==='tiembla'||k==='cae'?undefined:v))}catch{}};
+// De visita en otra casa, S enseña la de tu amigo; la tuya espera en `mia` y es la que se guarda
+const S=nueva();let quieta=false,mia=null;const deVisita=c=>{if(c){if(!mia)mia=Object.fromEntries(Object.keys(c).map(k=>[k,S[k]]));Object.assign(S,c)}else if(mia){Object.assign(S,mia);mia=null}};
+const guarda=()=>{if(quieta)return;try{localStorage.setItem(KEY,JSON.stringify(mia?{...S,...mia}:S,(k,v)=>k==='bota'||k==='tiembla'||k==='cae'?undefined:v))}catch{}};
 const limpia=g=>{if(!g||typeof g!=='object')g={};const n=nueva();Object.assign(S,n,g);for(const k of['nec','piso','vol','avisos','sec','pistas'])S[k]={...n[k],...(g[k]||{})};
  for(const k in n)if(typeof n[k]==='number'&&!Number.isFinite(S[k]))S[k]=n[k];for(const k in n.nec)if(!Number.isFinite(S.nec[k]))S.nec[k]=n.nec[k];for(const k of['tiene','manias','sabe','escenas'])if(!Array.isArray(S[k]))S[k]=[];if(!Array.isArray(S.piso.m))S.piso.m=[];if(!Array.isArray(S.piso.tiene))S.piso.tiene=n.piso.tiene};
 try{limpia(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{limpia({})}
@@ -59,7 +60,7 @@ const punto=e=>{const r=L.getBoundingClientRect();return[e.clientX-r.left,e.clie
 let falsa=null;const ahora=()=>falsa??new Date(),hora=()=>{const d=ahora();return d.getHours()+d.getMinutes()/60};
 // 0 de día, 1 de noche cerrada
 const noche=(h=hora())=>h<6.5?1:h<8.5?1-(h-6.5)/2:h<18.5?0:h<21?(h-18.5)/2.5:1;
-return{$,S,N,BI,esc,lim,azar,elige,ease,pausa,suave,hoy,guarda,limpia,gana,paga,marcador,vibrar,suena,ico,IC,pinta,sacude,ventana,cierra,aviso,carga,img,E,ver,pasa,punto,ahora,hora,noche,raiz,KEY,
+return{$,S,N,BI,esc,lim,azar,elige,ease,pausa,suave,hoy,guarda,deVisita,limpia,gana,paga,marcador,vibrar,suena,ico,IC,pinta,sacude,ventana,cierra,aviso,carga,img,E,ver,pasa,punto,ahora,hora,noche,raiz,KEY,
  get job(){return job},turno:()=>++job,get viva(){return viva},get lienzo(){return L},get an(){return an},get al(){return al},para(v){quieta=v},
  // Para pruebas: hora fija y tiempo a mano
  _hora(d){falsa=d},_avanza(s,dt=1/30){mano=true;for(let t=0;t<s;t+=dt)E[viva].paso(dt);cuadro()},_suelta(){mano=false}}})();

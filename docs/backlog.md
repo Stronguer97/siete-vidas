@@ -89,13 +89,15 @@ En este orden:
    - **La nota** son de 1 a 5 sardinas: una de salida y una por cada cosa que le gusta a esa visita. Sacarle algo de picar suma otra. Da 5 bigotes y 5 más por sardina. Al tocar a la visita se le puede preguntar qué le gusta.
    - **Regalos inútiles:** 18, sin repetir. El primero viene con la vitrina, y completarla da 200.
    - **Pisos con estilo:** nueve títulos por combinar muebles, con 60 bigotes la primera vez. Las pistas están en Decorar, en la pestaña Estilos.
-4. **Visitas por wifi.**
+4. **Visitas por wifi** (idea de Gabriel). Hecha, falta probarla con dos móviles.
+   - Se entra tocando el felpudo o desde Jugar. Los dos con la misma wifi y con «Amigos cerca» abierto; uno toca al otro y el otro abre la puerta.
+   - Los dos gatos andan por el piso del que recibe y cada uno lleva al suyo. Se puede encender cosas, acariciar al gato del otro, decirle frases ya escritas y pasarse un ovillo.
+   - **El ovillo:** hay que tocar justo cuando llega, cada vez más rápido. Un bigote por pase, hasta 25 por partida y 60 al día.
+   - La primera visita del día con cada amigo, si dura más de 40 segundos, da a los dos 25 bigotes y un regalo inútil. Al que viaja le cuenta cotilleos. Las siguientes, 5.
+   - El gato vuelve siempre, aunque se corte. Nunca pasan muebles ni bigotes de un móvil a otro. La casa propia se guarda aparte mientras se está fuera.
+   - Desde Android 17 el móvil pide permiso para ver otros aparatos. Algunas wifis públicas no dejan que dos móviles se vean; sirve compartir la wifi de uno de ellos.
 
 ## Más adelante
-
-**Detalle de la segunda versión**
-
-- **Visitas por wifi** (idea de Gabriel): dos móviles en la misma red, sin servidor. Los gatos juegan juntos y el tuyo vuelve con un recuerdo y cotilleos. Vuelve siempre, aunque se corte la conexión. Los dos necesitan Android y el juego abierto (los amigos de Gabriel tienen Android); Android pide un permiso y algunas wifis públicas no lo permiten. Hay que probarlo con dos móviles.
 
 **Después**
 
