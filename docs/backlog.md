@@ -141,3 +141,11 @@ En el commit `5108ec1` del repositorio público `casino-sinblanca`; después se 
 ## Ideas nuevas
 
 Las que vaya contando Gabriel se apuntan aquí.
+
+### Próximas ideas
+
+Propuestas el 30-12-2026, al acabar el plan. A Gabriel le gustan las tres, pero todavía no ha dicho que se empiecen ni en qué orden, y ha pedido más ideas.
+
+- **Que el gato cambie contigo.** Empieza desconfiado y, según lo trates, coge confianza, costumbres y gestos nuevos. Lo que más le gustó a Gabriel fue verlo vivir a su aire.
+- **Pequeñas historias.** Los vecinos y las visitas traen líos que duran varios días, con un final distinto según lo que hagas.
+- **Cosas para hacer con amigos.** Minijuegos de dos por wifi. Ahora solo hay la visita y el ovillo.
