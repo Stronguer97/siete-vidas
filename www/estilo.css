@@ -114,3 +114,11 @@ dialog.nota{background:#fff6c8;border-color:#c8741e}.nota h2{color:#8a3a10}.pape
 .nuevo{position:relative}.nuevo::before{content:"";position:absolute;right:-5px;top:-5px;width:12px;height:12px;background:#ff3b6c;box-shadow:0 0 0 3px #0b0722}
 @media (max-height:640px){#utiles .tru{gap:8px}#utiles .tru button{min-height:38px;font-size:18px}#utiles #trT{font-size:20px;margin-bottom:7px}#utiles .trf .px{min-height:38px}.trb{margin-top:8px}}
 #barras{max-height:calc(100% - 96px - var(--st) - var(--sb));overflow-y:auto;overscroll-behavior:contain}
+/* Acogida */
+.hago{display:grid;gap:14px;margin:4px 4px 18px}.hago .px{font-size:22px;min-height:52px;padding:8px 12px 10px;line-height:1.05;text-align:left;text-wrap:balance;margin:0;width:100%}
+.pasos{display:flex;gap:10px;justify-content:center}.pasos i{width:34px;height:10px;background:#0d0828;box-shadow:0 0 0 3px #5a48a8}.pasos .ok{background:#5cf08a;box-shadow:0 0 0 3px #2fb87a}
+.casa{background:#1c1250;box-shadow:0 0 0 4px #5a48a8;padding:0 12px 14px;margin:6px 4px 22px}.casa>canvas{display:block;width:calc(100% + 24px);margin:0 -12px 10px;image-rendering:pixelated}.casa h3{margin:0 0 4px}.casa p{margin:0 0 10px}.casa .res{padding:8px 10px;background:#3a2c78}.casa .ops{margin-bottom:14px}.casa .px{margin:0;width:100%}
+.jugs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 3px 14px}.jugs button{display:grid;justify-items:center;align-content:start;gap:4px;padding:8px 3px;background:#3a2c78;box-shadow:0 0 0 3px #5a48a8;font:500 13px/1.15 Figtree;color:#d8d0ff}.jugs [aria-pressed=true]{box-shadow:0 0 0 4px #ffd23f;color:#fff}.jugs canvas{width:51px;height:51px;image-rendering:pixelated}
+.pola canvas{display:block;width:100%;image-rendering:pixelated}
+.papel.carta .cuento{font-size:25px;line-height:1.08}
+@media(max-width:350px){.jugs{grid-template-columns:1fr 1fr}}

@@ -151,7 +151,7 @@ Gabriel pidió el 30-12-2026 hacer todas estas ideas, en este orden, y publicar 
    - **Confianza y costumbres:** nueve gestos que llegan con el cariño y hasta tres costumbres según lo trates.
    - **Trucos:** dar la pata, traer el ovillo, abrir la puerta. Aprende a su ritmo y a veces hace a propósito el que no toca.
    - **Su diario:** cada noche escribe su versión del día.
-2. **Gatos de acogida** (Gabriel la quiere a fondo). Llega un gato unos días, lo cuidas y le buscas casa.
+2. **Gatos de acogida** (Gabriel la quiere a fondo). Llega un gato unos días, lo cuidas y le buscas casa. Hecho (30-12-2026): nueve problemas, veinte pasados y trece casas. Queda ajustar jugando las esperas (minutos entre momentos, unas horas a la mitad, y casi un día hasta el siguiente gato).
    - Cada uno tiene que ser único: mucha más variedad al crear gatos, por fuera y de carácter.
    - Se guardan para siempre en un álbum de acogidos, y mandan fotos de su nueva vida según la casa que les buscaste y cómo los cuidaste.
    - **Llegan con un problema:** no sale de debajo del sofá, roba comida, odia al tuyo. Ayudarlo es el juego.

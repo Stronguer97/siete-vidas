@@ -58,7 +58,7 @@ window.Usos={
  llama(x,z){if(!S.queja&&g.haz!=='salta'&&window.Alma?.suelo?.(x,z))return;if(S.queja){g.v='e';if(!g.sobre&&g.haz==='anda')Piso.quieto(3);return Piso.di(elige(Frases.enfado))}
   if(g.haz==='salta')return;const p=(g.pose==='bola'?.35:.82)*(S.nec.ham<20?.7:1)+nivel()*.02+Caracter.viene();if(Math.random()>p){if(g.pose!=='bola')g.v='f';return Piso.di(elige(Frases.noViene))}
   window.Capricho?.pasa('llama');Piso.ocupa();if(Math.random()<.3)Sonido.miau();g.prisa=1.9;Piso.ve(x,z,()=>{Piso.quieto(3);g.v='f'})},
- tocaGato(){Sonido.miau();Juego.vibrar(12);g.feliz=1;Juego.pasa('cerca')},
+ tocaGato(){if(window.Acogida?.toca(S))return;Sonido.miau();Juego.vibrar(12);g.feliz=1;Juego.pasa('cerca')},
  mueble(m){const T=Catalogo.TODO[m.n],n=m.n;if(m.emb)return window.Decorar?.desembala?Decorar.desembala(m):Inicio.caja(m);
   m.bota=.4;window.Alma?.toca?.(n,m);
   if(T.luz&&!T.enc||n==='ocio3'){m.on=!m.on;Sonido[m.on?'encender':'clic']();guarda();return}
