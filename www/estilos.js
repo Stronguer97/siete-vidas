@@ -9,6 +9,8 @@ const E_={
  recre:['Salón recreativo','Tele, recreativa y lámpara de lava',()=>hay('ocio1')&&hay('ocio2')&&hay('lampara3')],
  gato:['Aquí manda el gato','Castillo, alfombra huella y su caja',()=>hay('rascador3')&&hay('alfombra3')&&hay('caja')],
  estudiante:['Piso de estudiante','Colchón en el suelo, sofá de segunda pata, caja de sardinas y bombilla suelta',()=>hay('cama1')&&hay('sofa1')&&hay('mesa1')&&hay('lampara1')],
+ suite:['Suite con vistas','En el cuarto: cama real, alfombra real y cerezo',()=>S.sala==='cuarto'&&hay('cama3')&&hay('alfombra2')&&hay('planta3')],
+ verbena:['Verbena en las alturas','En la azotea: un sofá, una mesa, dos lámparas y la recreativa',()=>S.sala==='azotea'&&fam('sofa')&&fam('mesa')&&S.piso.m.filter(m=>m.n.startsWith('lampara')&&!m.emb).length>1&&hay('ocio2')],
  zen:['Menos es más','Un cerezo, una alfombra y cinco cosas en total, como mucho',()=>hay('planta3')&&fam('alfombra')&&nm()<=5],
  lleno:['No cabe un alfiler','Dieciséis muebles a la vez',()=>nm()>=16]};
 const PREMIO=60,actual=()=>Object.keys(E_).find(k=>E_[k][2]())||'',nombre=()=>E_[actual()]?.[0]||'';

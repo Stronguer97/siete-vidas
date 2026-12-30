@@ -107,7 +107,11 @@ Gabriel pidió el 30-12-2026 hacer todo lo del plan sin parar entre fases.
    - **Cámara y álbum:** 15 momentos que hay que pillar. 15 bigotes cada uno y 150 por completarlo. Las fotos se guardan solo en el móvil y no van en la copia de seguridad.
    - **Días señalados:** 12 fechas al año, más el cumplemés y el cumpleaños del gato. Banderines en la pared, y las visitas de ese día dejan regalo seguro.
    - **Boletín del humano:** el gato te pone nota en seis asignaturas. La primera, al día; después, cada semana. De 30 a 138 bigotes. Nunca regaña en serio.
-2. **Más habitaciones** (idea de Gabriel).
+2. **Más habitaciones** (idea de Gabriel). Hecha, falta que la pruebe.
+   - **El cuarto** (500 bigotes): armario, espejo y un banco en la ventana. **La azotea** (900): al aire libre, con palomar, tendedero, antena y bombillas; no tiene paredes ni suelo que cambiar, y si llueve, se moja.
+   - El gato va contigo de una a otra. Siempre se entra por el estudio, y las visitas, la paloma, las notas y la wifi pasan allí.
+   - Un mueble puesto en otra habitación se trae o se compra otra vez.
+   - Dos estilos más, uno para cada una. Algunas noches cae una estrella en la azotea: tocarla da 8 bigotes, hasta cinco al día.
 3. **Hasta tres gatos** (idea de Gabriel), que comparten comedero para no multiplicar las tareas.
 4. **Otro minijuego:** perseguir una luz. Y **ropa nueva**.
 
