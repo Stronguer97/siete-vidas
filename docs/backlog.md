@@ -4,7 +4,7 @@
 
 ![Las tres pantallas elegidas: el piso, decorar y cuidar](pantallas.webp)
 
-Son bocetos para decidir, no capturas del juego.
+Son bocetos para decidir, no capturas del juego. En el del piso todavía se ven las barras de arriba, que al final no van.
 
 ## La idea
 
