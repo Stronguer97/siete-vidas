@@ -141,7 +141,7 @@ const que=(X,Y,solo)=>{if(!solo&&window.Paloma?.toca(X,Y))return{pal:1};
  const l=S.piso.m.map(m=>({m,z:plano(m)?-1:centro(m)[1]})).sort((a,b)=>b.z-a.z);for(const{m}of l){const n=m.emb?'cajac':m.n,q=med(n).m;if(toca('piso/m/'+n,q[m.emb?0:m.g%q.length],X,Y,...centro(m)))return{m}}
  if(solo)return{};const Q=sa();for(const n of[...Q.pie.map(q=>q[0]),...Q.pared,...(Q.ven?['ventana']:[])]){const q=ME.fijos[n];if(toca('piso/f/'+n,q.slice(1),X,Y,n==='ventana'?Q.ven:q[0],0)){if(n==='cocina'){const x=mundo(X,Y)[0];return{f:x>2.72?'radio':x>1.95?'grifo':'olla'}}return{f:n}}}
  const[x0,y0]=Q.ven?px(Q.ven-1.3,3,0):px(0,1.1,0),[x1,y1]=Q.ven?px(Q.ven+1.3,1.2,0):px(AN,.1,0);if(X>x0&&X<x1&&Y>y0&&Y<y1)return{f:Q.ven?'ventana':'pretil'};
- const[x,z]=mundo(X,Y);return x>0&&x<AN&&z>0&&z<LA?{suelo:[x,z]}:Math.abs(x-AN/2)<.9&&z>=LA&&z<LA+.7?{f:'felpudo'}:{}};
+ const[x,z]=mundo(X,Y);return Math.abs(x-AN/2)<.9&&z>=LA-.22&&z<LA+.7?{f:'felpudo'}:x>0&&x<AN&&z>0&&z<LA?{suelo:[x,z]}:{}};
 const dedos=new Map();let ini=null,pinza=0,movido=false;
 const al=e=>Juego.viva==='piso'&&e;
 Juego.lienzo.addEventListener('pointerdown',e=>{if(!al(e))return;const p=punto(e);dedos.set(e.pointerId,p);try{Juego.lienzo.setPointerCapture(e.pointerId)}catch{}

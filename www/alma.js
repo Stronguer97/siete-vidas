@@ -66,6 +66,8 @@ const ESC=[
  ['oficio',()=>true,null,'f','Ha hecho la cuenta de lo que le debes en caricias. Prefiere cobrarlo hoy.',6],
  ['reflejo',()=>noche()>.6,'ventana','e','Se ha asustado de un gato muy guapo que había en el cristal.',8],
  ['alfombra',()=>hay('alfombra'),'alfombra','d','Ha arrugado la alfombra y la ha vuelto a estirar. Casi igual.',7],
+ ['voto',()=>S.gatos?.length>0,'cama','bola','Han votado quién duerme en la cama. Ha ganado quien ya estaba dentro.',9],
+ ['turnos',()=>S.gatos?.length>0,'cuenco','d','Han hecho turnos para vigilar el cuenco. Alguien se ha saltado el suyo. El cuenco lo sabe.',9],
  ['musica',()=>!!S.radio,null,'f','Ha llamado a la radio para pedir una canción. Le han colgado. Ha vuelto a llamar.',9]];
 const vuelve=h=>{if(!Salas.en('estudio')||h<1.5||S.queja||!S.gato||S.guia<3||$('dlg').open)return false;const p=ESC.filter(e=>e[1]());let l=p.filter(e=>!S.escenas.includes(e[0]));if(!l.length){S.escenas=S.escenas.slice(-3);l=p.filter(e=>!S.escenas.includes(e[0]))}const[id,,mu,pose,txt,b]=elige(l);S.escenas.push(id);S.vistas=(S.vistas||0)+1;const n=b+Math.min(12,Math.floor(h/2));S.big+=n;Juego.da('ani',4,{sin:1});guarda();
  setTimeout(()=>{if(Juego.viva!=='piso'&&Juego.viva!=='cerca')return Juego.marcador();Juego.ventana(`<h2 id="dt">Mientras no estabas</h2><canvas id="mE" class="escena" width="150" height="96" role="img" aria-label="Tu gato en casa"></canvas><p class="cuento">${txt}</p><button class="px oro mid" id="mO">Recoger ${BI(n)}</button>`,()=>{Juego.marcador(n);Sonido.monedas(6);Piso.di(elige(Frases[Juego.falta()||'hola']))});Sonido.campanilla();pinta($('mE'),mu,pose);$('mO').onclick=()=>Juego.cierra()},650);return true};
