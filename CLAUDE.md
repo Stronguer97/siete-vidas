@@ -16,7 +16,7 @@ Cuidas a tu gato y decoras su piso. Del género de Pou, pero decorar pesa tanto 
 - El gato del jugador usa desde el primer día el formato del apartado 7 de `universo.md`.
 - Identificador de la app: `com.stronguer97.sietevidas`. Clave de guardado: `sietevidas1`. No cambiarlos una vez publicada la primera versión: se perderían las partidas.
 - Este repositorio es público, porque la app se actualiza desde él. No subas aquí nada privado, ni copies la guía del universo, ni guardes la clave de firma.
-- Antes de publicar la primera versión hay que decidir con Gabriel si se firma con la misma clave que el casino.
+- Se firma con la misma clave que el casino. Va en el secreto `FIRMA` del repositorio: antes de publicar la primera versión, pide a Gabriel que la ponga en https://github.com/Stronguer97/siete-vidas/settings/secrets/actions/new. Nunca la pidas por el chat.
 - Nunca dinero real, anuncios ni marcas reales.
 
 ## Cómo trabajar con Gabriel
