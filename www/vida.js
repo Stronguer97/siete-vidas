@@ -16,7 +16,7 @@ const reclama=(pide,h)=>{S.quejas++;S.queja={pide:pide.slice(0,3),h:Math.round(h
 Juego.da=(k,n,o={})=>{const a=S.nec[k],n0=nivel();S.nec[k]=lim(a+n,4,100);const s=S.nec[k]-a;if(s>0){S.cari+=s/11;S.sobra=(S.sobra||0)+s/11;if(S.sobra>=1&&!o.sin){const b=Math.floor(S.sobra);S.sobra-=b;Juego.gana(b)}}
  if(S.queja&&n>0&&S.queja.pide.includes(k)&&(S.nec[k]>45||s>14)){S.queja.pide=S.queja.pide.filter(x=>x!==k);if(!S.queja.pide.length){S.queja=null;setTimeout(()=>{Sonido.premio(0);Juego.gana(10);Juego.dice('Reclamación archivada. Que no se repita.');Piso.g.feliz=2},500)}}
  const n1=nivel();if(n1>n0)setTimeout(()=>{const p=n1*12;Juego.gana(p);Sonido.premio(1,.2);Juego.aviso(`Cariño ${n1}: ${NIVEL[n1-1].toLowerCase()}. +${p} bigotes`,3600)},900);guarda();Juego.barras();return s};
-Juego.barras=()=>{const e=$('barras');if(e.hidden)return;for(const[k]of NEC){const i=e.querySelector(`[data-n=${k}]`);i.style.width=S.nec[k]+'%';i.parentNode.classList.toggle('poco',S.nec[k]<28)}const n=nivel(),a=Juego.corte(n),b=Juego.corte(n+1);$('nivT').textContent=`Cariño ${n}: ${NIVEL[n-1].toLowerCase()}`;$('nivB').style.width=(n>9?100:(S.cari-a)/(b-a)*100)+'%';$('humT').textContent=`Ahora mismo: ${Humor.n.n.toLowerCase()}. ${Humor.n.d||'No pide nada.'}`;window.Alma?.ficha?.($('mans'))};
+Juego.barras=()=>{const e=$('barras');if(e.hidden)return;for(const[k]of NEC){const i=e.querySelector(`[data-n=${k}]`);i.style.width=S.nec[k]+'%';i.parentNode.classList.toggle('poco',S.nec[k]<28)}const n=nivel(),a=Juego.corte(n),b=Juego.corte(n+1);$('nivT').textContent=`Cariño ${n}: ${NIVEL[n-1].toLowerCase()}`;$('nivB').style.width=(n>9?100:(S.cari-a)/(b-a)*100)+'%';$('humT').textContent=`Ahora mismo: ${Humor.n.n.toLowerCase()}. ${Humor.n.d||'No pide nada.'}`;{const e=window.Estilos?.nombre();$('estT').textContent=e?`Tu piso: ${e.toLowerCase()}`:'';$('estT').hidden=!e}window.Alma?.ficha?.($('mans'))};
 // A oscuras se duerme el doble de rápido
 Juego.aOscuras=()=>(Juego.noche()>.6||S.persiana>=1)&&!S.piso.m.some(m=>!m.emb&&m.on&&m.n.startsWith('lampara'));Juego.sueno=()=>Juego.aOscuras()?6:2.8;
 Juego.dice=t=>Juego.viva==='cerca'?Cerca.di(t):Piso.di(t);
@@ -39,6 +39,7 @@ window.Usos={
   else if(h==='alto'){habla('alto');Juego.da('ani',1.5,{sin:1})}
   else if(h==='ventana')habla('ventana',.3);
   else if(h==='encima')habla('alto',.15);
+  else if(h==='vitrina'){if(Math.random()<.6)Piso.di(elige(['Todo esto es basura. Mi basura.','Falta algo. Siempre falta algo.','Que nadie toque el botón.']))}
   else if(h==='olisquea')setTimeout(()=>Juego.viva==='piso'&&Math.random()<.5&&Piso.di('Ni lo pienses.'),700)},
  sigue(h,m,g,dt){tic+=dt;const cada=s=>tic>s&&(tic=0,true);
   if(h==='duerme'){S.nec.ene=Math.min(100,S.nec.ene+dt*Juego.sueno()*.6);if(g.hondo){if(S.nec.ene<95)g.t=Math.min(g.t,g.dura-1);else{g.hondo=0;S.nec.ham=Math.max(8,S.nec.ham-6);window.Capricho?.pasa('siesta');Humor.acierta('siesta')}}if(cada(1.5))Piso.suelta('z',g.x+.3,g.y+.7,g.z,1,{v:.6})}
@@ -62,6 +63,7 @@ window.Usos={
   if(n==='ocio1'){m.canal=((m.canal||0)+1)%5;m.on=m.canal>0?1:0;Sonido.estatica();window.Capricho?.pasa('tele',1,m.canal);if(m.on)Piso.di(['','Canal 1: peces.','Canal 2: una mosca. En directo.','Canal 3: la despensa de otro.','Canal 4: tú, mirando la tele.'][m.canal]);if(m.on&&g.haz!=='usa'&&g.pose===''&&!S.queja&&Math.random()<.7)Piso.usa(m);guarda();return}
   if(n==='ocio2'){m.on=!m.on;Sonido[m.on?'campanilla':'clic']();guarda();return}
   if(n==='cuenco'){if(S.lleno>30){Sonido.tic();return Piso.di('Ya hay. Por una vez.')}S.lleno=80;window.Capricho?.pasa('cuenco');Sonido.bocado();Sonido.plof(0,.1);guarda();if(S.nec.ham<72&&!S.queja){g.prisa=2.2;Piso.come(m)}return}
+  if(n==='vitrina')return Regalos.abre();
   if(n==='banera'){Sonido.chof();return Juego.pasa('cerca',{modo:'bana'})}
   if(n==='caja'){Sonido.carton();if(g.pose==='caja')return Piso.di(elige(Frases.caja));if(!S.queja&&Math.random()<.8)Piso.usa(m);return}
   if(n.startsWith('rascador')){Sonido.aranazo();if(!S.queja&&Math.random()<.6)Piso.usa(m);return}
@@ -76,7 +78,7 @@ window.Usos={
   else if(f==='ventana'){S.persiana=S.persiana<.3?.55:S.persiana<.8?1:0;Sonido.persiana();if(S.persiana>=1)window.Capricho?.pasa('persiana');guarda()}
   else if(f==='cuadro'){Sonido.tic();hablado=-99;habla('cuadro',1)}
   else if(f==='estante'){Sonido.toque();window.Estante?Estante.ofrece():Piso.di('Ahí hay muchas cosas. Demasiado quietas.')}
-  else if(f==='felpudo'){Sonido.campanilla();hablado=-99;habla('felpudo',1)}}};
+  else if(f==='felpudo'){if(window.Visitas?.felpudo())return;Sonido.campanilla();hablado=-99;habla('felpudo',1)}}};
 // De vez en cuando dice lo que le falta
 let prox=9;Juego.charla=dt=>{if(!S.gato||g.fuera||g.cogido||Piso.modo.panel)return;if((prox-=dt)>0)return;prox=azar(24,46);if($('dlg').open||g.pose==='bola')return;if(S.queja)return Piso.di(elige(Frases.enfado));const k=Juego.falta(),hu=Humor.frase();if(hu&&(!k||Math.random()<.5)){Piso.di(hu);if(Math.random()<.4)Sonido.miau()}else if(k){Piso.di(elige(Frases[k]));if(Math.random()<.5)Sonido.miau()}else if(Math.random()<.5){const c=Math.random()<.6&&window.Capricho?.pide();Piso.di(c||elige(Frases.bien))}};
 }

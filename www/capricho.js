@@ -25,6 +25,7 @@ const C={
  ropa:['casa','ropa','Otra ropa. Esta ya me la han visto.','Cámbialo de ropa',1,()=>S.tiene.length>0],
  llama:['casa','llama','Llámame. A la tercera, igual voy.','Toca el suelo para llamarlo',3],
  paloma:['casa','paloma','Que se vaya la paloma. Con desprecio.','Tócala cuando aparezca',1],
+ visita:['casa','visita','Que venga alguien. Me apetece despreciar.','Recibe una visita',1],
  tira:['juega','tira','Diez cosas al suelo. Discretamente.','Tira cosas en La estantería',10],
  racha:['juega','racha','Cinco seguidas sin despertar a la vecina.','Racha de 5 en La estantería',1,,5],
  guarda:['juega','guarda','Quince latas. Son por si acaso.','Guarda latas en Lluvia de latas',15],

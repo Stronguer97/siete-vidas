@@ -4,12 +4,12 @@ const{$,S,lim,guarda,BI,elige,carga}=Juego,{TODO,SECCION}=Catalogo,modo=Piso.mod
 const FIJAS=['cuenco','banera'];
 let sec='camas',nuevo=false,antes=null,prueba=null,dif=[0,0],arrastra=false,sel='';
 const mio=n=>S.piso.tiene.includes(n),puesto=n=>S.piso.m.find(m=>m.n===n),esPared=n=>/^(pared|suelo)/.test(n),capa=n=>n.startsWith('pared')?'pared':'suelo';
-const lista=()=>Object.keys(TODO).filter(n=>TODO[n].s===sec&&(n!=='caja'||puesto('caja')));
+const lista=()=>Object.keys(TODO).filter(n=>TODO[n].s===sec&&(n!=='caja'||puesto('caja'))&&(n!=='vitrina'||mio(n)));
 /* ---------- Panel ---------- */
 const mini=(c,n)=>{c.width=150;c.height=120;const x=c.getContext('2d');const pon=()=>{x.clearRect(0,0,150,120);if(esPared(n)){const i=Juego.img('piso/s/'+n);if(!i)return;n[0]==='p'?x.drawImage(i,i.width*.55,i.height*.06,i.width*.2,i.width*.16,0,0,150,120):x.drawImage(i,i.width*.3,i.height*.5,i.width*.3,i.width*.24,0,0,150,120)}else{const i=Juego.img('piso/m/'+n),m=MEDIDAS.piso.muebles[n].m[0];if(!i)return;const k=Math.min(142/m[1],114/m[2],.62);x.drawImage(i,m[0],0,m[1],m[2],75-m[1]*k/2,60-m[2]*k/2,m[1]*k,m[2]*k)}};carga(esPared(n)?'piso/s/'+n:'piso/m/'+n).then(pon)};
 const estado=n=>esPared(n)?S.piso[capa(n)]===+n.slice(5)&&!prueba?'Puesto':mio(n)?'Tuyo':BI(TODO[n].p):puesto(n)&&!(nuevo&&modo.lleva?.n===n)?'Puesto':mio(n)||n==='caja'?'Guardado':BI(TODO[n].p);
 const pinta=()=>{const e=$('panel'),y=e.querySelector('.cartas')?.scrollLeft||0,ty=e.querySelector('.tabs')?.scrollLeft||0,mismo=pinta.s===sec;pinta.s=sec;
- e.innerHTML=`<div class="hace" id="dHace"></div><div class="tabs" role="tablist">${Object.entries(SECCION).map(([k,n])=>`<button role="tab" data-s="${k}" aria-selected="${k===sec}">${n}</button>`).join('')}</div><div class="cartas">${lista().map(n=>`<button data-n="${n}" aria-pressed="${n===sel}"><canvas></canvas><b>${TODO[n].n}</b><small>${estado(n)}</small></button>`).join('')}</div>`;
+ e.innerHTML=`<div class="hace" id="dHace"></div><div class="tabs" role="tablist">${Object.entries({...SECCION,estilos:'Estilos'}).map(([k,n])=>`<button role="tab" data-s="${k}" aria-selected="${k===sec}">${n}</button>`).join('')}</div><div class="cartas">${sec==='estilos'?Estilos.cartas():lista().map(n=>`<button data-n="${n}" aria-pressed="${n===sel}"><canvas></canvas><b>${TODO[n].n}</b><small>${estado(n)}</small></button>`).join('')}</div>`;
  e.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{Sonido.toque();if(!suelta())return;sec=b.dataset.s;sel='';pinta();mandos()});e.querySelectorAll('[data-n]').forEach(b=>{mini(b.firstChild,b.dataset.n);b.onclick=()=>{Sonido.toque();coge(b.dataset.n)}});
  e.querySelector('.tabs').scrollLeft=ty;if(mismo)e.querySelector('.cartas').scrollLeft=y;const a=e.querySelector('[aria-selected=true]'),t=e.querySelector('.tabs');if(a.offsetLeft<t.scrollLeft||a.offsetLeft+a.offsetWidth>t.scrollLeft+t.offsetWidth)t.scrollLeft=a.offsetLeft-60;mandos()};
 const mandos=()=>{const e=$('dHace'),m=modo.lleva;if(!e)return;let h='';
@@ -45,6 +45,6 @@ const arriba=(p,q,mov)=>{const m=modo.lleva;if(m&&!arrastra&&!mov){const[a,b]=Pi
 /* ---------- Entrar y salir ---------- */
 const mide=()=>{modo.panel=$('panel').offsetHeight-(parseFloat(getComputedStyle($('panel')).paddingBottom)||0);Piso.mide()};
 const entra=()=>{if(!S.gato)return;R.dataset.piso='decora';Piso.zoom=1;sel='';$('bNom').textContent='Decorar';Inicio.pista('');pinta();mide();Piso.globoFuera()};
-const sale=()=>{suelta();modo.panel=0;R.dataset.piso='';Juego.nombre();Piso.mide();guarda()};
+const sale=()=>{suelta();modo.panel=0;R.dataset.piso='';Juego.nombre();Piso.mide();guarda();window.Estilos?.mira()};
 addEventListener('resize',()=>{if(modo.panel)mide()});
 return{entra,sale,abajo,mueve,arriba,desembala,coge,comprar,poner}})();

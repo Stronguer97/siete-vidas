@@ -31,6 +31,7 @@ const TODO={
  banera:M('Bañera',0,'gato','En medio del salón. Es un estudio, es lo que hay.',{usos:[{pose:'lado',x:1.3,y:0,z:.2,t:[2,4],hace:'olisquea',w:.35}]}),
  cuenco:M('Cuenco',0,'gato','El mueble más importante de la casa.',{usos:[]}),
  caja:M('Caja vacía',0,'gato','Gratis con cualquier compra. Su favorita.',{usos:[{pose:'caja',x:0,y:.05,z:0,t:[14,30],hace:'caja',w:3.4}]}),
+ vitrina:M('Vitrina',0,'ocio','Para cosas que no sirven. Con llave, por si acaso.',{usos:[{pose:'e',x:0,y:0,z:.7,t:[4,8],hace:'vitrina',w:.6}]}),
  pared1:M('Papel de siempre',0,'paredes','Crema. Como los yogures sin sabor.'),pared2:M('Papel verde',80,'paredes','Selva, pero sin bichos.'),pared3:M('Papel de teatro',170,'paredes','Se levanta el telón cada mañana.'),
  suelo1:M('Madera',0,'suelos','Cruje justo donde no debe.'),suelo2:M('Ajedrez',120,'suelos','El gato juega con las negras.'),suelo3:M('Azulejo azul',200,'suelos','Fresquito en verano. En invierno, también.')};
 const SECCION={camas:'Camas',sofas:'Sofás',mesas:'Mesas',luces:'Luces',plantas:'Plantas',ocio:'Ocio',gato:'Del gato',alfombras:'Alfombras',paredes:'Paredes',suelos:'Suelos'};
