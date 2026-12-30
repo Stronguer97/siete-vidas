@@ -30,7 +30,7 @@ const suelo=(x,z)=>{// lo llamas a un sitio: puede tener su opinión
 const toca=(n,m)=>{if(window.Secretos?.toca(n,m))return true;
  if(n==='grifo'&&tiene('agua')&&!S.queja&&Piso.grifo<=0){setTimeout(()=>{if(Juego.viva!=='piso'||g.cogido)return;Piso.sube('fregadero',()=>{g.pose='';g.ojos='cerrados';g.dura=5;g.uso={hace:'grifo'};Piso.abreGrifo(5);Sonido.grifo(4);Piso.di('Esto sí. Lo del cuenco es un charco.');Juego.da('ani',7,{sin:1});descubre('agua')})},60);Piso.abreGrifo(6);Sonido.grifo(3.6);return true}
  if(n==='radio'&&tiene('musica'))setTimeout(()=>{if(S.radio===suya()&&!S.queja&&Juego.viva==='piso'&&!g.cogido&&g.haz!=='salta'){baila();descubre('musica')}},900);
- if(n==='ventana'){if(pal.v){pal.v=0;pal.t=azar(25,50);Sonido.paloma();S.palomas=(S.palomas||0)+1;Piso.di(elige(['La tenía. La tenía y la has espantado.','Volverá. Siempre vuelve.','Se ha ido riéndose.']));window.Secretos?.paloma();return true}
+ if(n==='ventana'){if(pal.v){pal.v=0;pal.t=azar(25,50);Sonido.paloma();S.palomas=(S.palomas||0)+1;window.Capricho?.pasa('paloma');Piso.di(elige(['La tenía. La tenía y la has espantado.','Volverá. Siempre vuelve.','Se ha ido riéndose.']));window.Secretos?.paloma();return true}
   if(tiene('noche')&&!S.queja)setTimeout(()=>{if(S.persiana>=1&&Juego.viva==='piso'&&!g.cogido&&g.haz!=='salta'){Piso.baja()||0;setTimeout(()=>{if(Juego.viva!=='piso')return;Piso.di('¡Es de noche! ¡Corre!');Piso.loco(6);descubre('noche')},700)}},500)}
  return false};
 let bailando=0;const baila=()=>{bailando=5;const f=()=>{if(bailando<=0)return;g.haz='baila';g.t=0;g.dura=5;g.pose='';g.ojos='feliz'};if(g.y>.05||g.sobre){Piso.baja();setTimeout(f,700)}else{g.ruta=[];f()}Piso.di('Esta sí.');Juego.da('ani',6,{sin:1})};

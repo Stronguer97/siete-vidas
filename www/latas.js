@@ -1,0 +1,74 @@
+/* Minijuego: la paloma tira la despensa y el gato lo recoge haciendo una torre en la cabeza.
+   Cuanto más alta la torre, más vale al dejarla en la caja; un golpe la tira entera. */
+window.Latas=(()=>{
+const{$,S,lim,azar,elige,punto,suave,BI,guarda}=Juego,AN=120,E_=.82,CAB=36,PASO=10,MITAD=6;
+let w=0,h=0,z=3,al=260,arr=45,suelo=230,tope=10,t=0,cosas=[],part=[],letra=[],pila=[],vida=3,pts=0,fin=0,pausa=false,vuelta=0,inv=0,tiembla=0,prox=1,gana_=0,guardadas=0,mejor=0;
+let gx=60,meta=60,gv='f',anda=0,lad=0,pal={x:60,d:1,t:0,p:0},caja={l:-1,k:1};
+const O=(n,v,f,o={})=>({n,v,d:Gatos.sobre(Gatos.lienzo(20,22),()=>layer(f,'#0b0722',20,22)),...o});let COSA=null;
+const lata=(a,b,c)=>()=>{R(4,10,12,11,a);R(4,13,12,5,'#fff');E(9.5,15.5,3,1.5,c);P([[12,15],[15,13],[15,18]],c);R(4,10,12,1,b);R(4,20,12,1,b)};
+const de=()=>COSA??={buenas:[O('atún',1,lata('#58b0e8','#dfe8ff','#ff8a2a')),O('anchoas',1,lata('#e8305a','#ffc0cc','#58b0cb')),O('mejillones',1,lata('#2fb87a','#c8ffe0','#a24bff'))],oro:O('dorada',4,lata('#ffd23f','#fff6c0','#c8741e'),{oro:1}),
+ malas:[O('cactus',0,()=>{P([[4,15],[15,15],[13,21],[6,21]],'#c8602e');R(4,14,12,2,'#e8804a');E(10,9,4,6,'#3a9a5a');E(4.5,9,2,3,'#3a9a5a');E(15.5,8,2,3,'#3a9a5a');for(const[a,b]of[[8,6],[11,9],[9,12],[12,5]])px(a,b,'#fff');R(8,2,3,2,'#ff7ab8')},{mala:1}),
+  O('cubo',0,()=>{P([[3,8],[17,8],[15,21],[5,21]],'#8a94b8');R(3,7,14,2,'#dfe8ff');E(10,8,5.5,1.6,'#58c8f0');R(5,13,10,1,'#6a7498');R(6,17,8,1,'#6a7498')},{mala:1,agua:1})]};
+const mide=(a,b)=>{w=a;h=b;z=w/AN;al=h/z;if(al<190){z=h/190;al=190}mide.x=(w/z-AN)/2;arr=Math.max(Math.round(al*.2),Math.ceil(76/z)+24);suelo=Math.round(al-Math.max(16,al*.09));tope=lim(Math.floor((suelo-CAB-arr-46)/PASO),5,10)};
+const empieza=()=>{t=0;vida=3;pts=0;fin=0;pausa=false;vuelta=0;inv=0;tiembla=0;prox=1.1;guardadas=0;mejor=0;cosas=[];part=[];letra=[];pila=[];gx=meta=60;lad=0;pal={x:60,d:elige([-1,1]),t:0,p:0};caja={l:elige([-1,1]),k:1};mandos()};
+const di=(s,x,y,c='#fff',g=1)=>letra.push({s,x,y,c,t:0,g});
+const cajaX=()=>caja.l<0?9:AN-9;
+// Lo que valen n cosas de una vez: apilar tiene premio
+const vale=l=>l.reduce((a,o)=>a+o.v,0)+Math.floor(l.length**2/6);
+const alto=()=>suelo-CAB-pila.length*PASO;
+const suelta=()=>{const d=Math.min(1,t/80),l=de(),r=Math.random(),mala=t>4&&r<.16+d*.2,o=mala?elige(l.malas):r>.96?l.oro:elige(l.buenas);cosas.push({o,x:lim(pal.x,24,AN-24),y:arr-21,e:.34,v:0,g:(suelo-arr)*(1.15+d*.95),r:azar(-2.5,2.5)});prox=1.02-d*.56+azar(-.1,.14);pal.p=.3;if(Math.random()<.28)pal.d*=-1};
+const coge=c=>{pila.push(c.o);mejor=Math.max(mejor,pila.length);Sonido.marimba(330*2**(Math.min(pila.length,12)/8));Juego.vibrar(9);lad+=azar(-.12,.12);if(c.o.oro){Sonido.campanilla();di('¡Dorada!',c.x,c.y-6,'#ffd23f',1.15)}if(pila.length===tope)di('¡A la caja!',gx,alto()-8,'#ffd23f',1.3)};
+const deja=()=>{const v=vale(pila),n=pila.length;pts+=v;guardadas+=n;di(`+${v}`,cajaX()+(caja.l<0?12:-12),suelo-44,n>=5?'#ffd23f':'#8af0b8',n>=5?1.6:1.2);Sonido.carton();Sonido.monedas(Math.min(8,n),.05);if(n>=6)Sonido.premio(0,.1);Juego.vibrar([15,20,25]);window.Capricho?.pasa('guarda',n);window.Capricho?.pasa('torre',1,n===tope?99:n);window.Alma?.cuenta?.('torre',{n,tope});for(let i=0;i<n*2;i++)part.push({x:cajaX(),y:suelo-20,vx:azar(-30,30),vy:azar(-90,-40),t:0,d:.6,c:elige(['#ffd23f','#fff','#8af0b8'])});pila=[];caja.k=0;mandos()};
+const pega=c=>{vida--;inv=1.5;tiembla=.4;Juego.vibrar([70,40,90]);Sonido[c.o.agua?'chof':'bufido']();Sonido.golpe();di(c.o.agua?'¡Agua!':'¡Ay!',gx,suelo-54,'#ff5a7a',1.6);
+ pila.forEach((o,i)=>cosas.push({o,x:gx+azar(-4,4),y:suelo-CAB-i*PASO-20,e:0,v:azar(-60,-10),vx:azar(-55,55),g:260,r:azar(-6,6),rota:1}));pila=[];for(let i=0;i<10;i++)part.push({x:gx+azar(-6,6),y:suelo-30,vx:azar(-50,50),vy:azar(-80,-20),t:0,d:azar(.4,.8),c:c.o.agua?'#9adcf0':'#ffd23f'});if(vida<=0){fin=.01;Sonido.miau(1)}mandos()};
+const paso=dt=>{if(pausa)return;if(vuelta>0){vuelta-=dt;return}t+=dt;inv=Math.max(0,inv-dt);tiembla=Math.max(0,tiembla-dt);
+ for(const p of part){p.t+=dt;p.vy+=200*dt;p.x+=p.vx*dt;p.y=Math.min(suelo,p.y+p.vy*dt)}part=part.filter(p=>p.t<p.d);for(const q of letra)q.t+=dt;letra=letra.filter(q=>q.t<.95);
+ // la paloma va y viene por el estante
+ const d=Math.min(1,t/80);pal.t+=dt;pal.p=Math.max(0,pal.p-dt);if(!fin){if(pal.p<=0)pal.x+=pal.d*(30+d*58)*dt;if(pal.x<24){pal.x=24;pal.d=1}if(pal.x>AN-24){pal.x=AN-24;pal.d=-1}if((prox-=dt)<=0)suelta()}
+ // el gato sigue al dedo
+ if(!fin){const f=meta-gx,v=lim(f*14,-190,190)*dt,p=Math.abs(v)>Math.abs(f)?f:v;gx+=p;const q=p/dt;gv=Math.abs(q)<9?'f':q>0?'d':'i';anda=Math.abs(q)<9?0:anda+dt*11;lad+=(lim(-q/190,-1,1)*.9-lad)*Math.min(1,dt*7);if(anda&&Math.floor(anda)%2===0&&Math.floor(anda)!==paso.u){paso.u=Math.floor(anda);Sonido.paso(0,paso.u%4)}}
+ caja.k=Math.min(1,caja.k+dt*3);if(caja.k<.5&&!caja.c&&caja.k>0){caja.l*=-1;caja.c=1}if(caja.k>=1)caja.c=0;
+ if(!fin&&caja.k>=1&&pila.length&&Math.abs(gx-cajaX())<17)deja();
+ for(const c of cosas){if(c.e>0){c.e-=dt;if(c.e<=0)Sonido.pasada();continue}const y0=c.y;c.v+=c.g*dt;c.y+=c.v*dt;c.x+=(c.vx||0)*dt;c.a=(c.a||0)+dt;if(fin||c.rota)continue;const b=y0+21,q=c.y+21,top=alto()+3,dx=Math.abs(c.x-gx);
+  if(c.o.mala){if(inv<=0&&dx<MITAD+7&&q>top&&q<suelo+6){c.ya=1;pega(c);break}}
+  else if(b<=top+8&&q>=top&&dx<MITAD+8){if(pila.length<tope){c.ya=1;coge(c)}else{c.rota=1;c.vx=c.x<gx?-40:40;c.v=-60;Sonido.tic()}}}
+ cosas=cosas.filter(c=>{if(c.ya)return false;if(c.y+21>=suelo+2){if(c.o.agua)Sonido.chof();else Sonido[c.o.mala?'plof':'tic']();for(let i=0;i<4;i++)part.push({x:c.x,y:suelo,vx:azar(-30,30),vy:azar(-50,-15),t:0,d:azar(.3,.5),c:c.o.agua?'#9adcf0':'#d8d0ff'});return false}return true});
+ if(fin){fin+=dt;if(fin>1.4&&fin<50){fin=99;acaba()}}};
+const fondo={};const dibujaFondo=()=>{const k=[w,h,S.piso.pared,S.piso.suelo].join();if(fondo.k===k)return fondo.c;const W=Math.ceil(w/z),H=Math.ceil(al),o=Gatos.lienzo(W,H),X=Math.round(mide.x);Gatos.sobre(o,()=>{const[a,b,c]=[['#d8c8b8','#e8dccc','#c0a890'],['#2f7a5c','#6ac09a','#14503c'],['#6a1f6a','#8a3a8a','#4a1248']][S.piso.pared-1]||[];R(0,0,W,H,a);if(S.piso.pared===2)for(let y=6;y<suelo-20;y+=22)for(let x=(y/22|0)%2*9+2;x<W;x+=18){E(x+3,y+6,2.5,5,b);px(x+3,y,'#ffd23f')}else for(let x=0;x<W;x+=8)R(x,0,3,suelo,b);
+  // azulejos de cocina a media pared
+  const m=Math.round(suelo-52);for(let y=m;y<suelo-10;y+=10)for(let x=-((y-m)/10%2)*7;x<W;x+=14){R(x,y,13,9,'#e8f0ff');R(x,y,13,1,'#fff');R(x,y+8,13,1,'#b8c4e8')}R(0,m-2,W,2,'#ffd23f');R(0,suelo-10,W,10,c);R(0,suelo-11,W,1,'#ffd23f');
+  const[s1,s2]=[['#c87a3a','#8a4a1e'],['#4a3a6a','#e8e0ff'],['#3a6aa8','#284a80']][S.piso.suelo-1]||[];R(0,suelo,W,H-suelo,s1);for(let x=0;x<W;x+=20)for(let y=suelo;y<H;y+=10)if(S.piso.suelo===2?(x/20+(y-suelo)/10)%2<1:0)R(x,y,20,10,s2);if(S.piso.suelo!==2)for(let y=suelo+6;y<H;y+=9)R(0,y,W,1,s2);R(0,suelo,W,1,'#ffffff40');
+  // la despensa, con las puertas abiertas de par en par
+  const x0=X+12,x1=X+AN-12,y0=arr-44;R(x0-2,y0-3,x1-x0+4,arr-y0+3,'#8a3a28');R(x0+1,y0,x1-x0-2,arr-y0,'#3a1418');for(let x=x0+4;x<x1-4;x+=9)R(x,y0+2,1,arr-y0-2,'#4e1e20');for(const x of[x0-12,x1+2]){R(x,y0-3,10,arr-y0+8,'#a84a30');R(x+2,y0,6,arr-y0+2,'#7a3020');R(x+(x<X+50?1:8),arr-24,1,5,'#ffd23f')}R(x0-2,arr,x1-x0+4,5,'#8a3a28');R(x0-2,arr,x1-x0+4,1,'#c06040');R(x0-2,arr+4,x1-x0+4,1,'#3a1410')});fondo.k=k;fondo.c=o;return o};
+const TX=(c,s,x,y,k,col)=>{c.font=`${Math.round(k)}px "Jersey 10"`;c.textAlign='center';c.lineWidth=Math.max(3,k*.2);c.lineJoin='miter';c.strokeStyle='#0b0722';c.strokeText(s,x,y);c.fillStyle=col;c.fillText(s,x,y)};
+const pinta=c=>{c.imageSmoothingEnabled=false;const X=mide.x,mv=tiembla>0&&!suave.matches?Math.round(azar(-1.5,1.5))*z:0;c.save();c.translate(mv,0);c.drawImage(dibujaFondo(),0,0,Math.ceil(w/z)*z,Math.ceil(al)*z);const D=(o,x,y,a,b)=>c.drawImage(o,(X+x)*z,y*z,a*z,b*z),r=(x,y,a,b,k)=>{c.fillStyle=k;c.fillRect((X+x)*z,y*z,a*z,b*z)};
+ // la paloma
+ {const o=window.Secretos?.palomo?.()||Juego.paloma(),pi=pal.p>0?2:Math.floor(pal.t*7)%2;c.save();c.translate((X+pal.x)*z,(arr+1-pi)*z);if(pal.d<0)c.scale(-1,1);c.drawImage(o,-13*z,-o.height*1.2*z,26*z,o.height*1.2*z);c.restore()}
+ // la caja donde se guarda
+ {const s=caja.k<.5?caja.k*2:0,q=caja.k>=.5?(1-caja.k)*2:s,x=cajaX()+caja.l*q*34,llena=pila.length>0&&Math.sin(t*9)>0;r(x-14,suelo-17,28,19,'#0b0722');r(x-13,suelo-16,26,17,'#d8a060');r(x-13,suelo-16,26,3,'#8a5a2a');r(x-13,suelo-13,26,1,'#f0c890');r(x-2,suelo-12,4,13,'#e8c08a');if(llena&&caja.k>=1){r(x-1.5,suelo-32,3,6,'#ffd23f');r(x-4,suelo-27,8,2,'#ffd23f');r(x-2.5,suelo-25,5,2,'#ffd23f');r(x-1,suelo-23,2,2,'#ffd23f')}}
+ // el gato y su torre
+ c.fillStyle='#1a083060';c.beginPath();c.ellipse((X+gx)*z,(suelo+1)*z,13*z,2.6*z,0,0,7);c.fill();const parp=inv>0&&Math.floor(inv*12)%2;if(!parp||fin){const f=Gatos.foto(S.gato,gv,gv==='f'?0:Math.floor(anda)%4,fin?'cerrados':pila.length>4?'feliz':'',Math.sin(t*3),pinta.l??=Gatos.lienzo(44,54));D(f,gx-22*E_,suelo+1-53*E_,44*E_,54*E_)}
+ pila.forEach((o,i)=>{const k=(i+1)/tope,dx=lad*k*k*17+Math.sin(t*4+i*.4)*k*1.2;D(o.d,gx-10+dx,suelo-CAB-i*PASO-21+4,20,22)});
+ for(const q of cosas){const e=q.e>0?Math.sin(t*50)*.7:0;c.save();c.translate((X+q.x+e)*z,(q.y+11)*z);c.rotate(q.r*(q.a||0)*(q.rota?1:.35));c.drawImage(q.o.d,-10*z,-11*z,20*z,22*z);c.restore();
+  // sombra en el suelo: roja si hay que apartarse
+  if(!q.rota&&q.e<=0&&!fin){const k=lim((q.y-arr)/(suelo-arr));c.globalAlpha=.25+.5*k;r(q.x-7,suelo+3,14,2,q.o.mala?'#ff3b5c':'#fff');c.globalAlpha=1}}
+ for(const p of part)r(p.x,p.y-1,2,2,p.c);
+ if(pila.length>1&&!fin)TX(c,String(vale(pila)),lim((X+gx+(gx>AN/2?-20:20))*z,20,w-20),(suelo-24)*z,26,'#ffd23f');
+ for(const q of letra){const s=q.t/.95;c.globalAlpha=lim((1-s)*2.5);TX(c,q.s,lim((X+q.x)*z,60,w-60),(q.y-s*14)*z,q.g*28*Math.min(1,.5+q.t*6),q.c);c.globalAlpha=1}
+ c.restore();if(t<5&&!S.partL&&!fin){c.globalAlpha=lim(5-t);TX(c,'Mueve el dedo: el gato te sigue',w/2,(arr+34)*z,26,'#fff');TX(c,'Lleva la torre a la caja',w/2,(arr+34)*z+28,26,'#fff');c.globalAlpha=1}};
+const mandos=()=>{$('eVid').className='sv';$('eVid').setAttribute('aria-label',`Vidas: ${vida}`);$('eVid').innerHTML=[0,1,2].map(i=>`<i class="${i<vida?'s':''}"></i>`).join('');$('ePts').textContent=`${pts} ${pts===1?'punto':'puntos'}`};
+const acaba=()=>{const hoy=Juego.hoy();if(S.lat?.d!==hoy)S.lat={d:hoy,n:0};S.lat.n++;const media=S.lat.n>4,n=pts?Math.max(1,Math.min(60,Math.round(pts*Latas.K*(media?.5:1)))):0,rec=pts>(S.marcaL||0),una=!S.partL;S.partL=(S.partL||0)+1;if(rec)S.marcaL=pts;S.nec.ene=Math.max(5,S.nec.ene-8);S.nec.ham=Math.max(8,S.nec.ham-3);Juego.da('ani',10,{sin:1});S.big+=n;guarda();if(n)Sonido.monedas(Math.min(10,3+n/8),.3);if(rec&&!una)Sonido.premio(1,.4);
+ const cansado=S.nec.ene<14;let otra=0;Juego.ventana(`<h2 id="dt">${rec&&!una?'¡Récord!':elige(['La paloma, uno. Tú, cero','Despensa cerrada','Hasta aquí las latas'])}</h2><p class="gana">+${BI(n)}</p><ul class="cuen"><li>Puntos<b>${pts}</b></li><li>Latas en la caja<b>${guardadas}</b></li><li>Torre más alta<b>${mejor}</b></li><li>Tu récord<b>${S.marcaL||0}</b></li></ul><p>${media?'Desde la quinta partida del día se gana la mitad.':elige(['Ella dice que solo pasaba por allí.','El cactus no ha pedido perdón.','Las latas abolladas saben igual. Lo ha comprobado.','Mañana habrá más latas. Y más paloma.'])}</p><button class="px oro mid" id="eO"${cansado?' disabled':''}>${cansado?'Está agotado':'Otra vez'}</button><button class="px" data-x>Volver al piso</button>`,()=>{if(!otra){Juego.marcador(n);Juego.pasa('piso')}});$('eO').onclick=()=>{otra=1;Juego.cierra();Juego.marcador();empieza()}};
+const jugar=()=>{if(S.nec.ene<14){Sonido.no();return Piso.di('Estoy agotado. Primero, una siesta.')}Juego.pasa('latas')};
+const ofrece=()=>{if(S.queja){Sonido.no();return Piso.di(elige(Frases.enfado))}if(S.partL)return jugar();Juego.ventana(`<h2 id="dt">Lluvia de latas</h2><p>La paloma se ha colado en la despensa y lo está tirando todo.</p><p>Mueve el dedo y tu gato irá debajo. Las latas se le apilan en la cabeza: llévalas a la caja. Cuanto más alta sea la torre, más vale.</p><p>Aparta del cactus y del cubo de agua. Un golpe tira la torre entera, y al tercero se acaba.</p><button class="px oro mid" id="eJ">Empezar</button>`);$('eJ').onclick=()=>{Sonido.toque();Juego.cierra();jugar()}};
+const parar=()=>{if(fin||pausa)return;pausa=true;Juego.ventana(`<h2 id="dt">En pausa</h2><p>La paloma espera. Con mala cara.</p><button class="px oro mid" id="eS">Seguir</button><button class="px" id="eF">Dejarlo ya</button>`,()=>{if(pausa){pausa=false;vuelta=.6}});$('eS').onclick=()=>Juego.cierra();$('eF').onclick=()=>{pausa=false;fin=99;Juego.cierra();if(pts)acaba();else Juego.pasa('piso')}};
+// El dedo: vale tocar o arrastrar en cualquier sitio
+const yo=()=>Juego.viva==='latas';let baja=false;const va=e=>{meta=lim(punto(e)[0]/z-mide.x,12,AN-12)};
+Juego.lienzo.addEventListener('pointerdown',e=>{if(!yo())return;baja=true;va(e)});Juego.lienzo.addEventListener('pointermove',e=>{if(yo()&&baja)va(e)});for(const n of['pointerup','pointercancel'])Juego.lienzo.addEventListener(n,()=>baja=false);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&yo())parar()});
+Juego.E.latas={paso,pinta,mide,entra(){baja=false;empieza()},sale(){}};
+/* ---------- A qué jugar ---------- */
+const menu=()=>{if(S.queja){Sonido.no();return Piso.di(elige(Frases.enfado))}const l=[['estante','La estantería','Tira cosas sin despertar a la vecina',S.marca],['latas','Lluvia de latas','Haz una torre con lo que tira la paloma',S.marcaL]];Juego.ventana(`<h2 id="dt">¿A qué jugamos?</h2><div class="jue">${l.map(([k,n,d,m])=>`<button data-j="${k}"><canvas width="96" height="64"></canvas><b>${n}</b><span>${d}</span><small>${m?`Récord: ${m}`:'Sin estrenar'}</small></button>`).join('')}</div>`);
+ const D=$('dlg');D.querySelectorAll('[data-j]').forEach(b=>{const x=b.firstChild.getContext('2d'),k=b.dataset.j,o=Gatos.foto(S.gato,k==='latas'?'f':'d',0,k==='latas'?'feliz':'',0);Gatos.sobre(b.firstChild,()=>{R(0,0,96,64,k==='latas'?'#2a4a8a':'#5a2a6a');if(k==='estante'){R(0,50,96,14,'#8a3a28');R(0,50,96,2,'#c06040')}else{R(0,58,96,6,'#8a3a28');for(let i=0;i<9;i++)R(i*11,46,10,11,'#e8f0ff')}
+  const lata=(X,Y,c)=>{R(X-1,Y-1,14,13,'#0b0722');R(X,Y,12,11,c);R(X,Y+3,12,5,'#fff');R(X+3,Y+4,6,3,'#ff8a2a')};if(k==='latas'){lata(42,15,'#58b0e8');lata(43,4,'#e8305a');lata(70,20,'#2fb87a')}else{R(63,38,11,12,'#0b0722');R(64,39,9,10,'#e8305a');R(64,39,9,2,'#ff8fa8');R(80,20,11,12,'#0b0722');R(81,21,9,10,'#ffd23f')}});x.imageSmoothingEnabled=false;k==='latas'?x.drawImage(o,26,26,44,54):x.drawImage(o,18,-2);b.onclick=()=>{Sonido.toque();Juego.cierra();(k==='latas'?window.Latas:window.Estante).ofrece()}})};
+return{K:.36,ofrece,menu,jugar,pausa:parar,_est:()=>({t,cosas,pila,pal,caja,vida,pts,fin,gx,tope,cajaX:cajaX(),inv,guardadas,mejor}),_meta:v=>meta=lim(v,12,AN-12)}})();

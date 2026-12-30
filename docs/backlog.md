@@ -1,6 +1,6 @@
 # Siete Vidas: etapas e ideas
 
-**Estado: primera versión terminada y publicada el 30-12-2026.** Las cinco etapas están hechas. Lo siguiente es que Gabriel la pruebe, y con lo que diga se ajustan precios, ritmo y dificultad.
+**Estado: primera versión publicada el 30-12-2026 y probada por Gabriel.** Le gusta ver al gato moverse a su aire y que le vaya diciendo cosas: hay que conservarlo. Dos pegas suyas: hay poco que hacer, y cuidarlo se acaba con un gesto. Ver «Segunda versión».
 
 ![Las tres pantallas elegidas: el piso, decorar y cuidar](pantallas.webp)
 
@@ -67,21 +67,32 @@ Las cinco están hechas.
 - Con el juego cerrado baja poco y nunca del todo. La hoja de reclamaciones solo sale tras más de 14 horas sin entrar, si le faltan varias cosas.
 - El objetivo es amueblar medio piso en una semana. Está calculado, no comprobado.
 
+## Segunda versión
+
+En este orden:
+
+1. **Siempre hay algo que hacer.** Hecha.
+   - **Lluvia de latas:** la paloma tira la despensa y el gato hace una torre con las latas en la cabeza. Hasta 60 bigotes; desde la quinta partida del día, la mitad.
+   - **Tres caprichos al día:** uno de cuidarlo (16), uno de casa (12) y uno de jugar (22), y 40 más por los tres. Si no se hacen, no pasa nada.
+   - **La paloma entra a robar el pienso** cada pocos minutos. Siempre gana ella; si la tocas, pierde plumas.
+2. **Cuidarlo con más miga** (pedido por Gabriel, es lo primero): que no se llene todo con una caricia y un baño, y que jugar canse más.
+3. **Viene gente a casa:** visitas con opinión, regalos inútiles y pisos con estilo.
+4. **Visitas por wifi.**
+
 ## Más adelante
 
-**Segunda versión**
+**Detalle de la segunda versión**
 
 - **Visitas por wifi** (idea de Gabriel): dos móviles en la misma red, sin servidor. Los gatos juegan juntos y el tuyo vuelve con un recuerdo y cotilleos. Vuelve siempre, aunque se corte la conexión. Los dos necesitan Android y el juego abierto (los amigos de Gabriel tienen Android); Android pide un permiso y algunas wifis públicas no lo permiten. Hay que probarlo con dos móviles.
 - **Visitas con opinión:** Levi, Nami y los demás vienen según lo que tengas en casa, y critican.
 - **Regalos inútiles:** un botón o un calcetín ajeno, que se coleccionan en una vitrina.
-- **La paloma del alféizar:** su enemiga. Siempre gana ella.
 - **Pisos con estilo:** si combinas muebles, el piso recibe un título.
 
 **Después**
 
 - Hasta tres gatos (idea de Gabriel), que comparten comedero y arenero para no multiplicar las tareas.
 - Más habitaciones (idea de Gabriel).
-- Más minijuegos: perseguir una luz, atrapar latas.
+- Más minijuegos: perseguir una luz.
 - Notas de la vecina de abajo por debajo de la puerta.
 - Tirar cosas por casa: lo que dejas en un borde acaba en el suelo.
 - Álbum de fotos con posturas y momentos raros.
