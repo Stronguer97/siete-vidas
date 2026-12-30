@@ -30,7 +30,6 @@ Cuidas a tu gato y decoras su piso. Del género de Pou, pero decorar pesa tanto 
 ## Cómo trabajar con Gabriel
 
 - Publica siempre cada versión sin preguntarle: solo puede ver lo hecho una vez publicado.
-
 - No programa: explica las decisiones en lenguaje llano y breve.
 - Decide viendo. Enséñale imágenes o algo que pueda tocar, con varias opciones.
 - Pregunta todo junto al principio. Con el visto bueno a una etapa, avanza sin parar a preguntar en cada paso.
