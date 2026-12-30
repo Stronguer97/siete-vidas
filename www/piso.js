@@ -4,8 +4,10 @@ const{S,$,E,lim,azar,elige,ease,noche,punto,img,carga,suave}=Juego,{TODO}=Catalo
 /* ---------- Cámara: x, y en metros de dibujo ---------- */
 let w=0,h=0,base=50,zoom=1,k=50,cam=[AN/2,0],sigue=false,t=0;
 const Y0=-SA.al*CF-.15,Y1=LA*SF+.75;
-const mide=(a,b)=>{w=a;h=b;const hueco=h-(modo.panel||0)-150;base=Math.min(w/(AN+.75),hueco/(Y1-Y0));encaja()};
-const encaja=()=>{k=base*zoom;const mx=w/2/k,arriba=(modo.panel?78:104)/k,abajo=(modo.panel||96)/k;const an=AN+.75;cam[0]=an<=mx*2?AN/2:lim(cam[0],mx-.37,AN+.37-mx);const alto=Y1-Y0,vis=h/k-arriba-abajo;cam[1]=alto<=vis?Y0+alto/2-(arriba-abajo)/2:lim(cam[1],Y0-arriba+h/k/2,Y1+abajo-h/k/2)};
+// Lo que tapan los botones por arriba y por abajo, con las barras del móvil: el felpudo tiene que quedar a la vista
+let bar=[0,0];const barras=()=>{const e=$('sonda'),q=e&&getComputedStyle(e);bar=q?[parseFloat(q.paddingTop)||0,parseFloat(q.paddingBottom)||0]:[0,0]};
+const mide=(a,b)=>{w=a;h=b;barras();const hueco=modo.panel?h-modo.panel-150:h-208-bar[0]-bar[1];base=Math.min(w/(AN+.75),hueco/(Y1-Y0));encaja()};
+const encaja=()=>{k=base*zoom;const mx=w/2/k,arriba=(modo.panel?78:114+bar[0])/k,abajo=(modo.panel||94+bar[1])/k;const an=AN+.75;cam[0]=an<=mx*2?AN/2:lim(cam[0],mx-.37,AN+.37-mx);const alto=Y1-Y0,vis=h/k-arriba-abajo;cam[1]=alto<=vis?Y0+alto/2-(arriba-abajo)/2:lim(cam[1],Y0-arriba+h/k/2,Y1+abajo-h/k/2)};
 const px=(x,y,z)=>[w/2+(x-cam[0])*k,h/2+(z*SF-y*CF-cam[1])*k],mundo=(a,b)=>[(a-w/2)/k+cam[0],((b-h/2)/k+cam[1])/SF];
 /* ---------- Muebles ---------- */
 // m: {n nombre, x, z casilla de arriba a la izquierda, g giro, on encendido, emb sin abrir}

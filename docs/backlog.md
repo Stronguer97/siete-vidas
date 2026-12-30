@@ -85,7 +85,7 @@ En este orden:
    - **Unas cosas tiran de otras:** jugar cansa, da hambre y ensucia; dormir da hambre; comer mancha.
    - **En la gloria:** con todo bien a la vez, los minijuegos dan un cuarto más.
 3. **Viene gente a casa.** Hecha, falta que la pruebe.
-   - **Visitas:** cada 8 a 14 minutos de juego llaman a la puerta y se abre con el botón de abajo o tocando el felpudo. Si no se abre, se van sin más. Vienen Levi, Lumiere, Nami, Nobara, Isa o un vecino, nunca la misma raza que tu gato. Miran cuatro muebles, opinan, se sientan y ponen nota.
+   - **Visitas:** cada 8 a 14 minutos de juego llaman a la puerta y se abre tocando el felpudo o con el botón de las habitaciones. Si no se abre, se van sin más. Vienen Levi, Lumiere, Nami, Nobara, Isa o un vecino, nunca la misma raza que tu gato. Miran cuatro muebles, opinan, se sientan y ponen nota.
    - **La nota** son de 1 a 5 sardinas: una de salida y una por cada cosa que le gusta a esa visita. Sacarle algo de picar suma otra. Da 5 bigotes y 5 más por sardina. Al tocar a la visita se le puede preguntar qué le gusta.
    - **Regalos inútiles:** 18, sin repetir. El primero viene con la vitrina, y completarla da 200.
    - **Pisos con estilo:** nueve títulos por combinar muebles, con 60 bigotes la primera vez. Las pistas están en Decorar, en la pestaña Estilos.
