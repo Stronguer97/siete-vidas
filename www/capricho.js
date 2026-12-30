@@ -26,6 +26,8 @@ const C={
  llama:['casa','llama','Llámame. A la tercera, igual voy.','Toca el suelo para llamarlo',3],
  paloma:['casa','paloma','Que se vaya la paloma. Con desprecio.','Tócala cuando aparezca',1],
  visita:['casa','visita','Que venga alguien. Me apetece despreciar.','Recibe una visita',1],
+ cocina:['cuida','cocina','Algo caliente. Hecho por ti, qué remedio.','Cocina una receta: toca la olla',1,()=>S.nec.ham<92],
+ hierba:['casa','lleva','A mi hierba. Tengo que hablar con ella.','Llévalo en brazos a su hierba gatera',1,()=>hay('hierba'),'hierba'],
  tira:['juega','tira','Diez cosas al suelo. Discretamente.','Tira cosas en La estantería',10],
  racha:['juega','racha','Cinco seguidas sin despertar a la vecina.','Racha de 5 en La estantería',1,,5],
  guarda:['juega','guarda','Quince latas. Son por si acaso.','Guarda latas en Lluvia de latas',15],
@@ -39,7 +41,7 @@ const mira=()=>{if(!listo())return;if(!Array.isArray(S.cap?.l)||S.cap.l.some(c=>
 const hechos=()=>(S.cap?.l||[]).filter(c=>c.ok).length;
 // Algo ha pasado: que, cuántas veces y con qué
 const pasa=(que,n=1,con)=>{window.Diario?.apunta(que,n);window.Caracter?.apunta(que,n,con);window.Acogida?.cuida(que);if(S.guia>=3&&['siesta','bana','mimo','come'].includes(que)){S.cnt??={};S.cnt[que]=(S.cnt[que]||0)+1}if(!listo())return;mira();for(const c of S.cap.l){const d=C[c.k];if(c.ok||d[1]!==que)continue;const f=typeof d[6]==='function'?d[6](c):d[6];if(f!==undefined&&!(typeof f==='number'?con>=f:String(con||'').startsWith(f)))continue;c.n=Math.min(d[4],c.n+n);if(c.n>=d[4])cumple(c)}};
-let cola=0;const cumple=c=>{c.ok=1;S.caps=(S.caps||0)+1;const p=PREMIO[C[c.k][0]],todo=hechos()===3;S.big+=p+(todo?TODO:0);guarda();boton();const va=()=>{if(['estante','latas','luz'].includes(Juego.viva)||$('dlg').open)return setTimeout(va,700);Juego.marcador(p+(todo?TODO:0));Sonido.premio(todo?1:0);Juego.vibrar([20,40,60]);Juego.aviso(todo?`Los tres caprichos del día. +${p+TODO} bigotes`:`Capricho cumplido: ${hacer(c).toLowerCase()}. +${p} bigotes`,3800);Piso.g.feliz=2};setTimeout(va,1100+cola*4000);cola++;setTimeout(()=>cola--,4000)};
+let cola=0;const cumple=c=>{c.ok=1;S.caps=(S.caps||0)+1;const p=PREMIO[C[c.k][0]],todo=hechos()===3;S.big+=p+(todo?TODO:0);guarda();boton();const va=()=>{if(['estante','latas','luz','sueno'].includes(Juego.viva)||$('dlg').open)return setTimeout(va,700);Juego.marcador(p+(todo?TODO:0));Sonido.premio(todo?1:0);Juego.vibrar([20,40,60]);Juego.aviso(todo?`Los tres caprichos del día. +${p+TODO} bigotes`:`Capricho cumplido: ${hacer(c).toLowerCase()}. +${p} bigotes`,3800);Piso.g.feliz=2};setTimeout(va,1100+cola*4000);cola++;setTimeout(()=>cola--,4000)};
 const boton=()=>{const e=$('capr');e.hidden=!listo();if(!e.hidden){const n=hechos();e.innerHTML=`Capri-<br>chos<b>${n} de 3</b>`;e.setAttribute('aria-label',`Caprichos de hoy: ${n} de 3`);e.classList.toggle('ok',n===3)}};
 const abre=()=>{mira();if(!S.cap)return;const n=hechos();Sonido.carton();Juego.ventana(`<h2 id="dt">Caprichos de hoy</h2><ul class="capl">${S.cap.l.map(c=>{const d=C[c.k];return`<li class="${c.ok?'ok':''}"><b>${dice(c)}</b><span>${hacer(c)}${d[4]>1&&!c.ok?` (${c.n} de ${d[4]})`:''}</span><em>${c.ok?'Hecho':'+'+PREMIO[d[0]]}</em></li>`}).join('')}</ul><p>${n===3?'Mañana querrá otras cosas. Siempre quiere otras cosas.':`Si cumples los tres, ${TODO} bigotes más. Si no, lo entenderá. Fingirá que no.`}</p>`,null,{clase:'papel nota'})};
 $('capr').onclick=()=>abre();

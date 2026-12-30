@@ -19,6 +19,8 @@ const TODO={
  planta1:M('Cactus',20,'plantas','La única planta que se defiende.',{usos:[{pose:'lado',x:.45,y:0,z:.15,t:[1.6,2.4],hace:'cactus',w:.5}]}),
  planta2:M('Palmera',75,'plantas','Verde, frondosa y, para el gato, ensalada.',{usos:[{pose:'lado',x:.6,y:0,z:.3,t:[3,6],hace:'planta',w:.9}]}),
  planta3:M('Cerezo',230,'plantas','Florece todo el año. No hagas preguntas.',{usos:[{pose:'lado',x:.6,y:0,z:.3,t:[3,6],hace:'planta',w:.9}]}),
+ hierba:M('Hierba gatera',45,'plantas','Una maceta y un gato que ve colores.',{usos:[{pose:'panza',x:0,y:.3,z:.12,t:[9,16],hace:'hierba',w:1.5},{pose:'lado',x:.6,y:0,z:.2,t:[3,5],hace:'planta',w:.7}]}),
+ arbol:M('Árbol de Navidad',0,'luces','Con bolas. A la altura de la pata. ¿Qué podría salir mal?',{luz:[1.2,3.2,'255,200,140'],usos:[{pose:'lado',x:.62,y:0,z:.25,t:[3,6],hace:'bolas',w:1.3}]}),
  ocio1:M('Tele con nieve',60,'ocio','Coge cuatro canales, todos para gatos.',{enc:1,luz:[.95,2.6,'120,180,255'],usos:[{pose:'e',x:0,y:0,z:1.05,t:[10,20],hace:'tele',w:1.6}]}),
  ocio2:M('Recreativa Miau',220,'ocio','Un vidrio, unos botones y cero dignidad.',{enc:1,luz:[1.1,2.4,'170,120,255'],usos:[{pose:'e',x:0,y:0,z:.75,t:[8,14],hace:'arcade',w:1.4}]}),
  ocio3:M('Acuario',420,'ocio','Para verlo durante horas. Promete no comérselos.',{enc:1,luz:[1.1,3,'90,210,255'],usos:[{pose:'e',x:0,y:0,z:.75,t:[10,20],hace:'peces',w:1.8}]}),
