@@ -24,7 +24,7 @@ setInterval(()=>{$('hoja').hidden=!S.queja},300);
 let dentro=false;const saluda=()=>{const v=Juego.vuelta();if(!S.gato)return Inicio.empieza();window.Alma?.vuelve?.(v)||setTimeout(()=>{if(Juego.viva!=='piso')return;Piso.di(Juego.elige(S.queja?Frases.enfado:Frases[Juego.falta()||'hola']));Inicio.empieza()},700)};
 $('eGo').onclick=async()=>{if($('eGo').disabled)return;$('eGo').disabled=true;Sonido.entrar();Juego.vibrar(20);await Promise.all([Piso.carga(),Cerca.carga()]);await Juego.pasa('piso',null,260);$('eGo').disabled=false;saluda()};
 for(const c of['portada','piso','cerca','estante']){const v=Juego.E[c],a=v.entra;v.entra=o=>{barras(false);Inicio.pista('');a(o);if(c==='piso'&&S.gato&&S.guia===1)setTimeout(()=>Juego.viva==='piso'&&Inicio.pista('Tócalo para acercarte'),500)}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){S.t=Date.now();guarda();window.Avisos?.prepara?.()}else if(Juego.viva!=='portada'){const h=Juego.vuelta();if(h>.5)window.Alma?.vuelve?.(h)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){S.t=Date.now();guarda();window.Avisos?.prepara?.()}else{window.Avisos?.quita?.();if(Juego.viva==='portada')return;const h=Juego.vuelta();if(h>.5)window.Alma?.vuelve?.(h)}});
 addEventListener('pagehide',()=>guarda());
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').open)Juego.atras()});
 addEventListener('contextmenu',e=>e.preventDefault());

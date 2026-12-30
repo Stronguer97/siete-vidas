@@ -67,7 +67,7 @@ L.addEventListener('pointerdown',e=>{if(!yo())return;try{L.setPointerCapture(e.p
  if(bola&&Math.hypot(X-bola.x,Y-bola.y)<z*12){toques++;bola.vx=(bola.x-X)*4+azar(-.4,.4)*w;bola.vy=-h*azar(.62,.8);Sonido.marimba(440*2**(toques/6));Juego.vibrar(14);sube('huellas',2,bola.x,bola.y,'#ff9ac0');$('utiles').querySelector('p').textContent=`${toques} de 8`;if(toques>=8){Juego.da('ani',45);S.nec.ene=Math.max(8,S.nec.ene-9);window.Alma?.cuenta?.('ovillo');fin(elige(Frases.juego))}return}
  if(modo==='duerme')return;const[a,b]=lugar(X,Y);if(!modo&&!come&&a>6&&a<38&&b>2&&b<54){aplasta=.05;Sonido.toque()}});
 L.addEventListener('pointermove',e=>{if(!yo()||!ult)return;const p=punto(e),d=Math.hypot(p[0]-ult[0],p[1]-ult[1]);ult=p;const[a,b]=lugar(...p);if(a<4||a>40||b<1||b>55){zona='';return}roce+=d;mano=performance.now();
- if(modo==='bana'){if(!prog&&roce>z*2.4){roce=0;espuma.push({x:p[0]+azar(-z*2,z*2),y:p[1]+azar(-z*2,z*2),r:z*azar(1.5,3.6)});if(espuma.length%3===0)Sonido.burbuja();if(espuma.length%9===0)Sonido.frota();Juego.vibrar(5,1);if(espuma.length>=48){prog=.01;$('utiles').querySelector('p').textContent='Y ahora, a aclarar';Sonido.grifo(0,1.9)}}return}
+ if(modo==='bana'){if(!prog&&roce>z*2.4){roce=0;espuma.push({x:p[0]+azar(-z*2,z*2),y:p[1]+azar(-z*2,z*2),r:z*azar(1.5,3.6)});if(espuma.length%3===0)Sonido.burbuja();if(espuma.length%9===0)Sonido.frota();Juego.vibrar(5,1);if(espuma.length>=48){prog=.01;$('utiles').querySelector('p').textContent='Y ahora, a aclarar';Sonido.grifo(1.9)}}return}
  if(modo||come||mal>0)return;zona=donde(a,b);const Z=window.Alma?.zona?.(zona)||zona;
  if(roce>z*13){roce=0;caricia(Z)}});
 const caricia=Z=>{if(S.queja&&S.queja.pide[0]!=='ani'){mal=.3;return di('Primero, lo que pone en la hoja.')}

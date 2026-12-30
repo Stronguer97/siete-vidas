@@ -26,9 +26,9 @@ const tira=q=>{if(fin||pausa)return;cosas=cosas.filter(o=>o!==q);const f=BALDA[q
 const cae=c=>{hechas++;const x=c.x,y=suelo-4;if(c.o.b){Sonido.plof();const v=1;pts+=v;di('Blandito',x,y-14,'#ffb0d0');return}
  for(let i=0;i<9;i++)part.push({x,y,vx:azar(-42,42),vy:azar(-70,-20),t:0,d:azar(.4,.8),c:elige(['#fff','#d8e0ff','#ffd23f','#ff8fa8'])});
  const r=ron.find(r=>t>=r.a-.07&&t<=r.b+.07);if(r){const m=Math.abs(t-(r.a+r.b)/2)<(r.b-r.a)*.17;combo++;mejor=Math.max(mejor,combo);const v=c.o.v+Math.min(3,Math.floor(combo/5))+(m?1:0);pts+=v;gordo+=m?1:0;Sonido.golpe();Sonido.marimba(392*2**(Math.min(combo,14)/7),.02);Juego.vibrar(16);r.ok=1;tiembla=.12;di(m?`¡Justo! +${v}`:`+${v}`,x,y-14,m?'#ffd23f':'#8af0b8',m?1.15:1);if(combo%5===0){di(`${combo} seguidas`,65,by[0]-34,'#ffd23f',1.5);Sonido.campanilla(0)}}
- else{vida--;combo=0;tiembla=.45;luz=1.1;escoba=.9;Sonido.cristal();Sonido.escoba(0);Juego.vibrar([70,50,90]);di('¡PUM!',x,y-16,'#ff5a7a',1.6);if(vida<=0){fin=.01;Sonido.miau(0,1)}}mandos()};
+ else{vida--;combo=0;tiembla=.45;luz=1.1;escoba=.9;Sonido.cristal();Sonido.escoba(0);Juego.vibrar([70,50,90]);di('¡PUM!',x,y-16,'#ff5a7a',1.6);if(vida<=0){fin=.01;Sonido.miau(1)}}mandos()};
 const paso=dt=>{if(pausa)return;if(vuelta>0){vuelta-=dt;return}t+=dt;vel=46+Math.min(26,t*.35);
- while(ron[ron.length-1].b<t+5)sigue();ron=ron.filter(r=>r.b>t-1);for(const r of ron)if(!r.s&&t>=r.a&&!fin){r.s=1;Sonido.ronquido(0,Math.min(1.3,(r.b-r.a)*.8))}
+ while(ron[ron.length-1].b<t+5)sigue();ron=ron.filter(r=>r.b>t-1);for(const r of ron)if(!r.s&&t>=r.a&&!fin){r.s=1;Sonido.ronquido(Math.min(1.3,(r.b-r.a)*.8))}
  for(const c of caen){c.t+=dt;c.y=c.y0+(suelo-18-c.y0)*lim(c.t/c.f)**2}const l=caen.filter(c=>c.t>=c.f);caen=caen.filter(c=>c.t<c.f);l.forEach(c=>!fin&&cae(c));
  for(const p of part){p.t+=dt;p.vy+=190*dt;p.x+=p.vx*dt;p.y=Math.min(suelo,p.y+p.vy*dt)}part=part.filter(p=>p.t<p.d);for(const q of letra)q.t+=dt;letra=letra.filter(q=>q.t<.95);for(const c of cosas)c.en=Math.min(1,c.en+dt*4);
  gato.t+=dt;escoba=Math.max(0,escoba-dt);luz=Math.max(0,luz-dt);tiembla=Math.max(0,tiembla-dt);if(!cosas.length&&!caen.length&&!fin){pts+=5;di('¡Vacía! +5',65,by[1]-10,'#ffd23f',1.6);Sonido.premio(0);llena();mandos()}
