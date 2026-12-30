@@ -1,0 +1,18 @@
+{
+  "name": "siete-vidas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cuida a tu gato y decora su piso. Sin conexión, sin anuncios y sin dinero real",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/local-notifications": "^9.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}

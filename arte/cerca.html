@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>De cerca</title>
+<script type="importmap">{"imports":{"three":"/arte/node_modules/three/build/three.module.js"}}</script>
+<script src="/www/universo.js"></script>
+<script type="module">
+/* El mismo piso de frente, para cuidar al gato. El origen es el pie de la pared, en el centro. */
+import{H,tx,mt,col,bx,pl,cil,bola,suelo,oro,mad,pieza,luz,camara,foto,recorta,guarda,medidas,exposicion,semilla,r}from'./taller.js';
+import{MUEBLES,PARED,ZOCALO,SUELO}from'./muebles.js';
+const U=184,W=960,HH=2000,cx=480,cy=1090;exposicion(1.12);
+luz(new H.HemisphereLight('#ffffff','#d8b8a8',2.6));
+const sol=new H.DirectionalLight('#fff2e0',1.5);sol.position.set(-6,11,12);sol.castShadow=true;Object.assign(sol.shadow.camera,{left:-7,right:7,top:9,bottom:-9,near:1,far:40});sol.shadow.mapSize.set(4096,4096);sol.shadow.bias=-.0008;sol.shadow.normalBias=.02;luz(sol);
+const cam=camara(20,U,W,HH,cx,cy);Object.assign(medidas,{u:U,w:W,h:HH,ox:cx,oy:cy,p:{}});
+const saca=(n,g,o={})=>{const q=recorta(foto([g],cam,o),cx,cy);guarda(n,q.c);medidas.p[n]=[q.c.width,q.c.height,q.ox,q.oy]};
+PARED.forEach((f,i)=>{semilla(5);const g=pieza(()=>{pl(6,7,mt(tx(48,48,f,2,2.33)),0,3.5,0);bx(6,.5,.06,col(ZOCALO[i][0]),0,.25,.03);bx(6,.05,.09,col(ZOCALO[i][1]),0,.52,.03)});guarda('pared'+(i+1),foto([g],cam,{suelo:false}))});
+SUELO.forEach((f,i)=>{semilla(9);const g=pieza(()=>suelo(6,15,mt(tx(64,64,f,2,3.75)),0,0,7.5));guarda('suelo'+(i+1),foto([g],cam,{suelo:false}))});
+saca('ventana',pieza(()=>{for(const[w,h,x,y]of[[2.7,.14,0,2.96],[2.7,.14,0,1.26],[.14,1.8,-1.28,2.1],[.14,1.8,1.28,2.1],[.07,1.6,0,2.1]])bx(w,h,.14,oro(),x,y,.06);bx(2.8,.08,.42,oro(),0,1.22,.2)}),{suelo:false});
+const en=(n,x,z,g=0)=>{semilla(5);const m=pieza(MUEBLES[n].f);m.position.set(x,0,z);m.rotation.y=g;return m};
+for(const i of[1,2,3]){saca('alfombra'+i,en('alfombra'+i,0,2.3),{suelo:false});const l=en('lampara'+i,-1.62,.6);saca('lampara'+i,l);saca('lampara'+i+'-luz',l,{modo:'luz'});saca('planta'+i,en('planta'+i,1.65,.5))}
+saca('cuenco',en('cuenco',-1.05,2.75));saca('cuenco0',en('cuenco0',-1.05,2.75));
+// La bañera por delante del gato: solo el frente, el borde y la espuma
+saca('banera',pieza(()=>{const b=col('#f4eeff',{roughness:.3}),x=2.9,z=2.9;bx(x,1,.12,b,0,.6,z);bx(x+.2,.13,.24,b,0,1.13,z);for(const k of[-1,1]){bx(.14,1,.9,b,k*x/2,.6,z-.45);bx(.24,.13,1,b,k*(x/2+.03),1.13,z-.45);bola(.14,oro(),k*1.15,.1,z)}for(let i=0;i<30;i++)bola(.1+r()*.14,col('#ffffff'),-1.25+r()*2.5,1.12+r()*.1,z-.35+r()*.2)}));
+// Un cojín grande para dormir
+saca('cojin',pieza(()=>{cil(1.15,1.2,.24,col('#6a58b8'),0,.14,2.4,28);cil(1,1.1,.12,col('#8a74e0'),0,.3,2.4,28)}));
+window.listo=true;
+</script>

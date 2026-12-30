@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Siete Vidas</string>
+    <string name="title_activity_main">Siete Vidas</string>
+    <string name="package_name">com.stronguer97.sietevidas</string>
+    <string name="custom_url_scheme">com.stronguer97.sietevidas</string>
+</resources>

@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><title>La entrada</title>
+<script type="importmap">{"imports":{"three":"/arte/node_modules/three/build/three.module.js"}}</script>
+<script src="/www/universo.js"></script>
+<script type="module">
+/* La fachada del edificio, de día y de noche. El cielo, el interior, el gato y las letras se pintan en el juego. */
+import{H,S,tx,mt,col,bx,pl,cil,bola,spr,oro,mad,neon,pieza,luz,camara,foto,guarda,medidas,exposicion,luces,r,semilla}from'./taller.js';
+const U=200,W=1000,HH=2000,cx=500,cy=1240,cam=camara(9,U,W,HH,cx,cy);
+Object.assign(medidas,{u:U,w:W,h:HH,ox:cx,oy:cy});
+const ladrillo=(a,b,c)=>tx(48,48,()=>{semilla(7);R(0,0,48,48,b);for(let y=0;y<48;y+=6)for(let x=-12;x<48;x+=12){const X=x+(y/6%2)*6,k=r();R(X+1,y+1,11,5,k>.8?c:k<.15?b:a);R(X+1,y+1,11,1,k>.5?c:a)}});
+const hueco=(x,y,w,h,cr)=>{bx(w+.22,.12,.2,oro(),x,y+h/2+.06,.06);bx(w+.3,.14,.36,oro(),x,y-h/2-.06,.12);for(const k of[-1,1])bx(.12,h,.2,oro(),x+k*(w/2+.05),y,.06);if(cr){pl(w,h,cr,x,y,.01);bx(.06,h,.08,oro(),x,y,.05)}};
+const cristal=on=>on?neon('#ffc06a',.95):col('#3a3a78',{roughness:.2});
+const casa=noche=>pieza(()=>{
+ const m=mt(ladrillo('#8a4a8a','#5a2c68','#a45ea0')),A=6,cw=2.5,ch=2.2,wy=1.15;m.map.repeat.set(1,1);
+ // la pared deja el hueco de la ventana grande
+ const trozo=(x0,x1,y0,y1)=>{const w=x1-x0,h=y1-y0,g=new H.PlaneGeometry(w,h),uv=g.attributes.uv,p=g.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,(p.getX(i)+(x0+x1)/2)/1.6,(p.getY(i)+(y0+y1)/2)/1.6);g.translate((x0+x1)/2,(y0+y1)/2,0);const q=pl(1,1,m,0,0,0);q.geometry=g};
+ const a=cw/2,b=wy-ch/2,c=wy+ch/2,te=4.42;trozo(-A,-a,-6,te);trozo(a,A,-6,te);trozo(-a,a,-6,b);trozo(-a,a,c,te);
+ // cornisa y tejado
+ bx(12,.2,.5,col('#c87a9a'),0,te+.06,.15);bx(12,.14,.7,oro(),0,te+.22,.2);for(let x=-5.6;x<5.8;x+=.8)bx(.2,.22,.3,col('#c87a9a'),x,te-.12,.14);
+ cil(.02,.02,1.1,col('#8a86a8'),1.55,te+.8,0,5);for(const[y,w]of[[1.2,.6],[1.02,.44],[.84,.3]])bx(w,.03,.03,col('#8a86a8'),1.55,te+y,0);bx(.5,.75,.4,mt(ladrillo('#8a4a8a','#5a2c68','#a45ea0')),-1.5,te+.6,-.1);bx(.62,.1,.5,oro(),-1.5,te+1,-.1);
+ // rótulo
+ bx(3.5,1.34,.16,col('#1a1040'),0,3.42,.12);bx(3.66,.09,.24,oro(),0,4.1,.14);bx(3.66,.09,.24,oro(),0,2.74,.14);for(const k of[-1,1])bx(.09,1.4,.24,oro(),k*1.79,3.42,.14);
+ // ventana grande
+ hueco(0,wy,cw,ch);bx(cw+.5,.1,.62,oro(),0,b-.1,.28);
+ // jardinera
+ bx(1.15,.26,.34,col('#c8502e'),-.6,b+.08,.42);
+ // toldo de rayas
+ for(let i=0;i<12;i++){const q=bx((cw+.3)/12,.04,.62,col(i%2?'#ffffff':'#e8305a'),-a-.15+(i+.5)*(cw+.3)/12,c+.12,.34);q.rotation.x=.55;bx((cw+.3)/12,.14,.02,col(i%2?'#ffffff':'#e8305a'),-a-.15+(i+.5)*(cw+.3)/12,c-.1,.6)}
+ // ventanas de los vecinos y tubería
+ hueco(-2.55,1.2,.9,1.7,cristal(0));hueco(2.55,1.2,.9,1.7,cristal(noche));hueco(-2.55,-2,.9,1.7,cristal(noche));hueco(2.55,-2,.9,1.7,cristal(0));
+ cil(.07,.07,10,col('#4fb8a8'),1.72,-.8,.1,10);for(const y of[3.6,.2,-2.6])cil(.1,.1,.08,oro(),1.72,y,.1,10);
+ bx(12,.16,.2,col('#c87a9a'),0,-.62,.08);
+});
+semilla(3);
+luz(new H.HemisphereLight('#ffffff','#e0b0c8',2.3));const sol=new H.DirectionalLight('#fff0d0',2);sol.position.set(-6,9,9);sol.castShadow=true;Object.assign(sol.shadow.camera,{left:-7,right:7,top:8,bottom:-8,near:1,far:40});sol.shadow.mapSize.set(4096,4096);sol.shadow.normalBias=.02;luz(sol);
+exposicion(1);guarda('dia',foto([casa(false)],cam,{suelo:false}));
+luces.forEach(l=>S.remove(l));luz(new H.HemisphereLight('#8a7aff','#3a1a5a',1.5));const lu=new H.DirectionalLight('#8a9aff',.7);lu.position.set(6,9,8);luz(lu);
+const p=(c,i,x,y,z,d)=>{const l=new H.PointLight(c,i,d,1.6);l.position.set(x,y,z);luz(l)};p('#ffb05a',16,0,1.1,1.5,6);p('#ff5a9a',9,0,3.4,1.3,5);p('#ffb05a',5,2.55,1.1,1,3);
+exposicion(1);guarda('noche',foto([casa(true)],cam,{suelo:false}));
+window.listo=true;
+</script>
