@@ -94,7 +94,7 @@ const decide=()=>{ocupa();const l=[],q=(w,f)=>w>0&&l.push([w,f]),n=S.nec,cu=de('
  q(2.4,()=>ve(azar(.5,AN-.5),azar(1.6,LA-.4)));q(1.3,()=>quieto(azar(2,5)));q(.8,()=>{quieto(2.4);g.haz='lame';g.ojos='cerrados';g.v='f'});if(n.ene>55)q(.5,()=>loco())}
  let s=Math.random()*l.reduce((a,b)=>a+b[0],0);for(const[w,f]of l)if((s-=w)<=0)return f();quieto()};
 // La carrera de las once, a cualquier hora
-const loco=(n=5)=>{if(n<1){quieto(2);Sonido.miau(0,1);return}g.prisa=2.6;ve(azar(.5,AN-.5),azar(1.6,LA-.4),()=>loco(n-1))};
+const loco=(n=5)=>{if(n<1){quieto(2);Sonido.miau(1);return}g.prisa=2.6;ve(azar(.5,AN-.5),azar(1.6,LA-.4),()=>loco(n-1))};
 const come=m=>{const[x,z]=centro(m);ve(x+(g.x<x?-.42:.42),z+.02,()=>{g.haz='come';g.t=0;g.dura=3.2;g.v=x>g.x?'d':'i';g.boc=0})};
 const pide=m=>{const[x,z]=centro(m);ve(x+(g.x<x?-.42:.42),z+.1,()=>{quieto(4);g.v='f';di(elige(Frases.cuenco));Sonido.miau()})};
 const paso=dt=>{t+=dt;if(S.gato)Juego.nec?.(dt);const q=Piso.pers??=S.persiana;Piso.pers=Math.abs(S.persiana-q)<.02?S.persiana:q+(S.persiana-q)*Math.min(1,dt*9);

@@ -42,7 +42,7 @@ window.Usos={
   if(h==='duerme'){S.nec.ene=Math.min(100,S.nec.ene+dt*2.2);if(cada(1.5))Piso.suelta('z',g.x+.3,g.y+.7,g.z,1,{v:.6})}
   else if(h==='rasca'){if(cada(.55))rasca(m,g);if(g.t>g.dura-.1){Juego.da('ani',3,{sin:1});habla('rasca',.4)}}
   else if(h==='lampara'){if(cada(.7)){m.tiembla=.2;g.aplasta=.08;Sonido.tic()}if(g.t>g.dura-.06&&!g.dado){g.dado=1;m.on=!m.on;Sonido[m.on?'encender':'clic']();habla('lampara',.6)}}
-  else if(h==='cactus'){if(g.t>1&&!g.dado){g.dado=1;m.tiembla=.4;Sonido.miau(0,1);Piso.suelta('chispas',g.x,.9,g.z,4,{c:'#fff'});Piso.di(elige(Frases.cactus));g.t=9;const q=Piso.libre(g.x-1.2,g.z+.4);if(q)Piso.brinca(q[0],0,q[1])}}
+  else if(h==='cactus'){if(g.t>1&&!g.dado){g.dado=1;m.tiembla=.4;Sonido.miau(1);Piso.suelta('chispas',g.x,.9,g.z,4,{c:'#fff'});Piso.di(elige(Frases.cactus));g.t=9;const q=Piso.libre(g.x-1.2,g.z+.4);if(q)Piso.brinca(q[0],0,q[1])}}
   else if(h==='planta'){if(cada(.8)){m.tiembla=.25;Sonido.bocado();g.aplasta=.06;Piso.suelta('mota',g.x+(g.v==='d'?.4:-.4),.7,g.z,3,{c:m.n==='planta3'?'#ffb0d0':'#4fb84f',g:2})}if(g.t>g.dura-.1)habla('planta',.5)}
   else if(h==='taza'){if(cada(1.4)){m.tiembla=.2;Sonido.cristal();g.aplasta=.06}if(g.t>g.dura-.1)habla('taza',.6)}
   else if(h==='arcade'){if(cada(.5+Math.random()*.5)){Sonido.marimba(elige([392,440,523,659,784]));g.aplasta=.06}}
@@ -68,7 +68,7 @@ window.Usos={
   if((n.startsWith('cama')||n.startsWith('sofa'))&&!S.queja&&g.pose!=='bola'&&Math.random()<.55)Piso.usa(m)},
  fijo(f){if(window.Alma?.toca?.(f))return;
   if(f==='radio'){const l=['','siesta','luna','vals','rumba'],i=(l.indexOf(S.radio)+1)%l.length;S.radio=l[i];Sonido.clic();Juego.suena();Juego.aviso(['Radio apagada','Radio Siesta','Radio Luna','Radio Vals','Radio Rumba'][i],1600);guarda();if(i)habla('radio',.4)}
-  else if(f==='grifo'){if(Piso.grifo>0){Piso.abreGrifo(0);Sonido.clic()}else{Piso.abreGrifo(4);Sonido.grifo(0,3.6);if(!S.queja&&Math.random()<.7)Piso.sube('fregadero',()=>{g.pose='';g.ojos='';g.dura=4;g.uso={hace:'grifo'};Piso.di(elige(Frases.grifo))})}}
+  else if(f==='grifo'){if(Piso.grifo>0){Piso.abreGrifo(0);Sonido.clic()}else{Piso.abreGrifo(4);Sonido.grifo(3.6);if(!S.queja&&Math.random()<.7)Piso.sube('fregadero',()=>{g.pose='';g.ojos='';g.dura=4;g.uso={hace:'grifo'};Piso.di(elige(Frases.grifo))})}}
   else if(f==='olla'){Sonido.golpe();habla('olla',1)}
   else if(f==='nevera'){Sonido.golpe();hablado=-99;habla('nevera',1);if(!S.queja&&g.haz!=='salta'&&Math.random()<.5&&S.nec.ham<80)Piso.ve(1,1.4,()=>{Piso.quieto(3);g.v='i'})}
   else if(f==='ventana'){S.persiana=S.persiana<.3?.55:S.persiana<.8?1:0;Sonido.persiana();guarda()}
