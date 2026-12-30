@@ -29,11 +29,11 @@ const V={
   bien:'Se lo voy a contar a toda la escalera.',mal:'Bueno. Ya tengo de qué hablar.'}};
 const SEC={camas:'cama',sofas:'sofa',mesas:'mesa',luces:'luz',plantas:'planta',ocio:'ocio',alfombras:'alfombra'},tipo=m=>m.n.startsWith('rascador')?'gato':SEC[Catalogo.TODO[m.n].s];
 const est=()=>S.vis??={prox:Date.now()+15e4,ult:'',n:{}};
-let v=null,fase='',t=0,golpes=0;
+let v=null,fase='',t=0,golpes=0,abriendo=0;
 const nombre=k=>V[k].nombre||Gatos.RAZA[k].n,ocupada=()=>!!v||fase==='llama';
 const puede=()=>S.gato&&window.Salas?.en('estudio')&&S.guia>=3&&!S.queja&&!Piso.modo.panel&&!window.Paloma?.a.on&&!$('dlg').open&&!Juego.enRed;
 const quien=()=>{const l=Object.keys(V).filter(k=>k!==S.gato.de&&k!==est().ult&&!(S.gatos||[]).some(g=>g.gato?.de===k)),w=l.map(k=>k==='cliente'?.7:1.2+V[k].va.filter(f=>f()).length*.35);let s=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<l.length;i++)if((s-=w[i])<=0)return l[i];return l[0]};
-const llama=()=>{fase='llama';t=0;golpes=1;Sonido.campanilla();Sonido.campanilla(0,.5);Juego.vibrar([30,60,30]);Juego.aviso('Llaman a la puerta. Toca el felpudo para abrir.',4200);window.Salas?.boton();Piso.di(elige(['La puerta. Ve tú.','¿Esperas a alguien? Yo no.','Si es el cartero, no estoy.']))};
+const llama=()=>{fase='llama';t=0;golpes=1;Sonido.campanilla();Sonido.campanilla(0,.5);Juego.vibrar([30,60,30]);Juego.aviso('Llaman a la puerta. Toca el felpudo para abrir.',4200);window.Salas?.boton();Piso.di(elige(['La puerta. Ve tú.','¿Esperas a alguien? Yo no.','Si es el cartero, no estoy.']));window.Caracter?.puerta()};
 const entra=k=>{k??=quien();const q=V[k],G=typeof q.G==='function'?q.G():{nombre:'',...q.G};fase='dentro';t=0;Inicio.pista('');Sonido.cerrar();
  const a=Otros.crea(G,{x:Piso.AN/2,z:Piso.LA-.25,v:'e',alfa:1});v={k,q,a,ped:0,pic:0,notas:[],cola:[]};a.toca=()=>charla();
  // Lo que va a mirar: una cosa de cada tipo, con preferencia por lo mejor
@@ -55,7 +55,7 @@ const charla=()=>{if(!v||fase!=='dentro')return;const k=v.k,q=v.q;Sonido.miau(1)
  $('vP').onclick=e=>{if(!Juego.paga(4)){Juego.sacude(e.currentTarget);return Juego.aviso('Te faltan bigotes para la sardina')}v.pic=1;Sonido.bocado();Juego.cierra();v.a.feliz=3;v.a.di(q.muda?'(Ya no hay sardina. Nadie la ha visto comérsela.)':elige(['Con esto cambio de opinión. Un poco.','Así se recibe a la gente.','No tenías que molestarte. Otra.']));Piso.suelta('corazon',v.a.x,1.4,v.a.z,3,{c:'#ff3b6c'})};
  $('vQ').onclick=()=>{Sonido.toque();v.ped=1;charla()};$('vA').onclick=()=>{Sonido.toque();Juego.cierra();sale()}};
 const felpudo=()=>{if(fase==='llama'){entra();return true}return false};
-const paso=dt=>{const e=S.gato&&S.guia>=3?est():null;if(!e)return;if(fase==='llama'){t+=dt;if(t>golpes*13){golpes++;if(golpes>3){fase='';window.Salas?.boton();e.prox=Date.now()+azar(4,7)*6e4;Piso.di('Se ha ido. Hemos ganado.');return}Sonido.campanilla();Juego.vibrar(30)}return}
+const paso=dt=>{const e=S.gato&&S.guia>=3?est():null;if(!e)return;if(fase==='llama'){t+=dt;if(t>8&&!abriendo&&window.Trucos?.portero()){abriendo=1;const g=Piso.g;Piso.ocupa();g.prisa=2;Piso.ve(Piso.AN/2,Piso.LA-.6,()=>{Piso.quieto(3);g.v='f';if(fase!=='llama')return;Sonido.clic();Piso.di(elige(['Ya abro yo.','Pase, pase. El humano estaba a punto. Siempre está a punto.','He abierto. ¿Ves qué fácil?']));setTimeout(()=>fase==='llama'&&Juego.viva==='piso'&&!$('dlg').open&&!Piso.modo.panel&&entra(),1100)});setTimeout(()=>abriendo=0,9000)}if(t>golpes*13){golpes++;if(golpes>3){fase='';window.Salas?.boton();e.prox=Date.now()+azar(4,7)*6e4;Piso.di('Se ha ido. Hemos ganado.');return}Sonido.campanilla();Juego.vibrar(30)}return}
  if(v){t+=dt;if(Piso.modo.panel&&fase==='dentro'&&t>70)sale();return}if(Date.now()>e.prox&&puede())llama()};
 // El felpudo brilla mientras llaman
 const brilla=(c,k,T)=>{if(fase!=='llama')return;const[X,Y]=Piso.px(Piso.AN/2,.02,Piso.LA+.1),a=.35+.3*Math.sin(T*7);c.globalAlpha=a;c.fillStyle='#ffe98a';c.fillRect(X-k*.8,Y-k*.24,k*1.6,k*.48);c.globalAlpha=1;const y=Y-k*(.62+.1*Math.abs(Math.sin(T*6))),z=k*.06;c.fillStyle='#0b0722';c.fillRect(X-z*3,y-z*4,z*6,z*7);c.fillStyle='#ffd23f';c.fillRect(X-z*2,y-z*3,z*4,z*3);c.fillRect(X-z,y+z,z*2,z)};

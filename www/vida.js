@@ -56,7 +56,7 @@ window.Usos={
  acaba(h,m,g){g.dado=0;if(h==='duerme'){g.aplasta=-.12;Sonido.miau()}},
  // Lo llamas: viene si le apetece
  llama(x,z){if(!S.queja&&g.haz!=='salta'&&window.Alma?.suelo?.(x,z))return;if(S.queja){g.v='e';if(!g.sobre&&g.haz==='anda')Piso.quieto(3);return Piso.di(elige(Frases.enfado))}
-  if(g.haz==='salta')return;const p=(g.pose==='bola'?.35:.82)*(S.nec.ham<20?.7:1)+nivel()*.02;if(Math.random()>p){if(g.pose!=='bola')g.v='f';return Piso.di(elige(Frases.noViene))}
+  if(g.haz==='salta')return;const p=(g.pose==='bola'?.35:.82)*(S.nec.ham<20?.7:1)+nivel()*.02+Caracter.viene();if(Math.random()>p){if(g.pose!=='bola')g.v='f';return Piso.di(elige(Frases.noViene))}
   window.Capricho?.pasa('llama');Piso.ocupa();if(Math.random()<.3)Sonido.miau();g.prisa=1.9;Piso.ve(x,z,()=>{Piso.quieto(3);g.v='f'})},
  tocaGato(){Sonido.miau();Juego.vibrar(12);g.feliz=1;Juego.pasa('cerca')},
  mueble(m){const T=Catalogo.TODO[m.n],n=m.n;if(m.emb)return window.Decorar?.desembala?Decorar.desembala(m):Inicio.caja(m);
@@ -82,5 +82,5 @@ window.Usos={
   else if(f==='estante'){Sonido.toque();window.Estante?Estante.ofrece():Piso.di('Ahí hay muchas cosas. Demasiado quietas.')}
   else if(f==='felpudo'){if(!Salas.en('estudio'))return Salas.ir('estudio');if(window.Visitas?.felpudo())return;Sonido.campanilla();if(window.Amigos&&S.guia>=3)return Amigos.abre();hablado=-99;habla('felpudo',1)}}};
 // De vez en cuando dice lo que le falta
-let prox=9;Juego.charla=dt=>{if(!S.gato||g.fuera||g.cogido||Piso.modo.panel)return;if((prox-=dt)>0)return;prox=azar(24,46);if($('dlg').open||g.pose==='bola')return;if(S.queja)return Piso.di(elige(Frases.enfado));const k=Juego.falta(),hu=Humor.frase();if(hu&&(!k||Math.random()<.5)){Piso.di(hu);if(Math.random()<.4)Sonido.miau()}else if(k){Piso.di(elige(Frases[k]));if(Math.random()<.5)Sonido.miau()}else if(Math.random()<.5){const c=Math.random()<.6&&window.Capricho?.pide();Piso.di(c||elige(Frases.bien))}};
+let prox=9;Juego.charla=dt=>{if(!S.gato||g.fuera||g.cogido||Piso.modo.panel)return;if((prox-=dt)>0)return;prox=azar(24,46);if($('dlg').open||g.pose==='bola')return;if(S.queja)return Piso.di(elige(Frases.enfado));const co=Caracter.frase();if(co&&!Juego.falta())return Piso.di(co);const k=Juego.falta(),hu=Humor.frase();if(hu&&(!k||Math.random()<.5)){Piso.di(hu);if(Math.random()<.4)Sonido.miau()}else if(k){Piso.di(elige(Frases[k]));if(Math.random()<.5)Sonido.miau()}else if(Math.random()<.5){const c=Math.random()<.6&&window.Capricho?.pide();Piso.di(c||elige(Frases.bien))}};
 }

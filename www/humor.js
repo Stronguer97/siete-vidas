@@ -28,4 +28,4 @@ const hace=(q,P)=>{const g=P.g;switch(k()){
  case'dormilon':{const m=P.familia('cama')[0]||P.familia('sofa')[0];if(m)q(9,()=>P.usa(m,Catalogo.TODO[m.n].usos.find(u=>u.hace==='duerme')));break}
  case'tragon':q(8,()=>P.ve(1,1.4,()=>{P.quieto(5);g.v='e'}));break;
  case'grunon':q(10,()=>P.ve(Math.random()<.5?.5:P.AN-.5,azar(3,P.LA-1),()=>{P.quieto(8);g.v='e'}))}};
-return{H,k,acierta,paso,hace,gloria:()=>gloria(),partida,cambia,pon,frase:()=>H[k()].di?elige(H[k()].di):'',get n(){return H[k()]}}})();
+return{H,k,acierta,paso,hace,gloria:()=>gloria(),partida,cambia,pon,frase:()=>H[k()].di?elige(Caracter.humor(k(),H[k()].di)):'',get n(){return H[k()]}}})();
