@@ -1,11 +1,12 @@
 /* Une las piezas: botones, volver, hoja de reclamaciones y arranque. */
 {
 const{$,S,ico,IC,guarda}=Juego,R=document.documentElement;
-$('bAtras').innerHTML=ico(IC.atras);$('bAj').innerHTML=ico(IC.tuerca);
-$('barras').innerHTML=Juego.NEC.map(([k,n,c])=>`<div>${n}<span><i data-n="${k}" style="background:${c}"></i></span></div>`).join('')+'<div class="todo" id="humT"></div><div class="todo" id="estT" hidden></div><div class="todo"><div id="nivT"></div><span><i id="nivB" style="background:#5cf08a"></i></span></div><div class="todo" id="mans"></div>';
+$('bAtras').innerHTML=ico(IC.atras);$('bAj').innerHTML=ico(IC.tuerca);$('foto').innerHTML=ico(IC.foto,40);
+$('barras').innerHTML=Juego.NEC.map(([k,n,c])=>`<div>${n}<span><i data-n="${k}" style="background:${c}"></i></span></div>`).join('')+'<div class="todo" id="humT"></div><div class="todo" id="estT" hidden></div><div class="todo"><div id="nivT"></div><span><i id="nivB" style="background:#5cf08a"></i></span></div><div class="todo" id="mans"></div><div class="todo dos"><button class="px" id="bAlb">Álbum</button><button class="px" id="bBol">Boletín</button></div>';
 Juego.nombre=()=>$('bNom').textContent=S.gato?Gatos.nombre(S.gato):'Siete Vidas';Juego.nombre();Juego.marcador();
 const barras=v=>{const e=$('barras');e.hidden=!v;$('bNom').setAttribute('aria-expanded',!!v);if(v)Juego.barras()};
 $('bNom').onclick=()=>{if(!S.gato||Piso.modo.panel)return;Sonido.toque();barras($('barras').hidden)};
+$('bAlb').onclick=()=>{Sonido.toque();barras(false);Diario.album()};$('bBol').onclick=()=>{barras(false);Diario.ver()};
 $('bAj').onclick=()=>{Sonido.toque();barras(false);Ajustes.abre()};
 $('bAtras').onclick=()=>{Sonido.toque();Juego.atras()};
 // Un solo «atrás» para el botón de la pantalla y el del móvil

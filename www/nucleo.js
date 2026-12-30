@@ -28,7 +28,7 @@ const suena=()=>{Sonido.si=S.snd;Sonido.volumen(S.vol.fx);Musica.volumen(S.vol.m
 
 /* ---------- Iconos de 12 × 12 ---------- */
 const ico=(d,z=28)=>`<svg viewBox="0 0 12 12" width="${z}" height="${z}" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
-const IC={atras:'M7 1h2v10H7zM5 3h2v6H5zM3 5h2v2H3z',tuerca:'M5 0h2v2H5zM5 10h2v2H5zM0 5h2v2H0zM10 5h2v2h-2zM2 2h2v2H2zM8 2h2v2H8zM2 8h2v2H2zM8 8h2v2H8zM4 2h4v2H4zM4 8h4v2H4zM2 4h2v4H2zM8 4h2v4H8z',si:'M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5zM7 4h1v4H7zM9 2h1v1H9zM10 3h1v6h-1zM9 9h1v1H9z',no:'M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5zM7 4h1v1H7zM8 5h1v1H8zM9 6h1v1H9zM10 7h1v1h-1zM10 4h1v1h-1zM9 5h1v1H9zM8 6h1v1H8zM7 7h1v1H7z'};
+const IC={foto:'M1 3h3V2h4v1h3v7H1zM5 4v1H4v3h1v1h2V8h1V5H7V4z',atras:'M7 1h2v10H7zM5 3h2v6H5zM3 5h2v2H3z',tuerca:'M5 0h2v2H5zM5 10h2v2H5zM0 5h2v2H0zM10 5h2v2h-2zM2 2h2v2H2zM8 2h2v2H8zM2 8h2v2H2zM8 8h2v2H8zM4 2h4v2H4zM4 8h4v2H4zM2 4h2v4H2zM8 4h2v4H8z',si:'M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5zM7 4h1v4H7zM9 2h1v1H9zM10 3h1v6h-1zM9 9h1v1H9z',no:'M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5zM7 4h1v1H7zM8 5h1v1H8zM9 6h1v1H9zM10 7h1v1h-1zM10 4h1v1h-1zM9 5h1v1H9zM8 6h1v1H8zM7 7h1v1H7z'};
 const pinta=(c,o)=>{c.width=o.width;c.height=o.height;c.getContext('2d').drawImage(o,0,0);return c};
 const sacude=b=>{Sonido.no();if(!b)return;b.classList.remove('vibra');void b.offsetWidth;b.classList.add('vibra')};
 

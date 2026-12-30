@@ -30,7 +30,7 @@ const coge=n=>{suelta();if(esPared(n)){const c=capa(n),i=+n.slice(5);sel=n;carga
  const p=puesto(n);carga('piso/m/'+n);if(Piso.med(n).l)carga('piso/m/'+n+'-luz');if(p){if(p.emb)return Juego.aviso('Está en su caja. Ábrela primero.');return levanta(p)}
  const m={n,x:0,z:0,g:0,on:TODO[n].luz?1:0};Piso.ocupa();let q=null;for(let g=0;g<4&&!q;g++){m.g=g;q=Piso.hueco(m,Piso.CX/2,Piso.CZ/2)}if(!q){m.g=0;q=[4,9]}[m.x,m.z]=q;nuevo=!mio(n)&&n!=='caja';sel=n;modo.lleva=m;if(!nuevo)antes={x:m.x,z:m.z,g:m.g};Piso.ocupa();pinta()};
 const comprar=b=>{const n=sel,t=TODO[n],m=modo.lleva;if(m&&!Piso.cabe(m)){Juego.sacude(b);return Juego.aviso('Ahí no cabe. Busca sitio en verde.')}if(S.big<t.p){Juego.sacude(b);return Juego.aviso(`Te faltan ${BI(t.p-S.big)}. Se ganan jugando.`)}
- S.piso.tiene.push(n);S.compras=(S.compras||0)+1;Juego.paga(t.p);Sonido.caja();Juego.vibrar([20,40,40]);
+ S.piso.tiene.push(n);S.compras=(S.compras||0)+1;window.Diario?.apunta('compra');Juego.paga(t.p);Sonido.caja();Juego.vibrar([20,40,40]);
  if(!m){prueba=null;carga('cerca/'+n);guarda();Juego.aviso('Ya lo tienes puesto');return pinta()}
  modo.lleva=null;nuevo=false;antes=null;sel='';S.piso.m.push(m);if(Piso.plano(m)){m.bota=.4;Sonido.golpe();aparta();guarda();window.Alma?.cuenta?.('compra');return pinta()}
  m.emb=1;m.cae=7;aparta();guarda();sale();setTimeout(()=>Inicio.pista('Ha llegado tu pedido. Toca la caja.'),700)};
