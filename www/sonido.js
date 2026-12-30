@@ -14,6 +14,9 @@ const nota=(f,t,d,v,o={})=>{const q=ac.createOscillator();q.type=o.w||'sine';q.f
 const soplo=(t,d,v,f0,f1,o={})=>{const q=ac.createBufferSource(),b=ac.createBiquadFilter();q.buffer=ruido;q.loop=true;b.type=o.w||'bandpass';b.Q.value=o.q||1;b.frequency.setValueAtTime(f0,t);b.frequency.exponentialRampToValueAtTime(f1,t+d);q.connect(b).connect(env(t,v,o.a||.003,d,o.eco??1));q.start(t,Math.random()*.5);q.stop(t+d+.2)};
 // Campanita: fundamental y dos parciales
 const campana=(f,t,v=.12,d=.7)=>{nota(f,t,d,v);nota(f*2.01,t,d*.5,v*.35);nota(f*3.02,t,d*.25,v*.16)};
+// El ronroneo entero: coge aire, suelta aire, y un temblor suave de unas 25 veces por segundo
+let gr,grDe;const ronco=()=>{if(gr&&grDe===ac)return gr;const f=ac.sampleRate,D=1.9,n=f*D|0,b=ac.createBuffer(1,n,f),d=b.getChannelData(0);let q=0,l1=0,l2=0,h=0,m=0;for(let i=0;i<n;i++){const u=i/n,sube=u<.45,v=sube?u/.45:(u-.45)/.55;q+=(sube?27:23)/f;const c=.5+.5*Math.cos(6.2832*q),x=Math.random()*2-1;l1+=.075*(x-l1);l2+=.075*(l1-l2);h+=.018*(l2-h);d[i]=((l2-h)*3+.16*Math.sin(6.2832*q*9)+.1*Math.sin(6.2832*q*14))*(.12+.88*c*c)*(.1+.9*Math.sin(Math.PI*v)**.7)*(sube?.8:1);m=Math.max(m,Math.abs(d[i]))}for(let i=0;i<n;i++)d[i]/=m;
+ const s=ac.createBufferSource(),p=ac.createBiquadFilter();s.buffer=b;s.loop=true;p.type='lowpass';p.frequency.value=750;gr=ac.createGain();gr.gain.value=0;s.connect(p).connect(gr).connect(bus);s.start();grDe=ac;return gr};
 const S={
  // de casa
  grifo(t,d=1.6){soplo(t,d,.13,2600,2100,{q:.6,a:.08,eco:0});for(let i=0;i<d*9;i++)nota(700+Math.random()*900,t+i*.11,.05,.025,{f:1500,eco:0})},
@@ -37,7 +40,8 @@ const S={
  entrar(t){nota(110,t,.22,.45,{f:55});soplo(t+.02,.9,.16,300,2600,{q:.7,a:.35});[523,659,784,1047,1319].forEach((f,i)=>campana(f,t+.1+i*.075,.1,.7));[523,784,1047,1568].forEach(f=>campana(f,t+.62,.06,1.3))},
  aviso(t){campana(784,t,.09,.4);campana(1175,t+.11,.1,.6)},
  miau(t,alto){const f=alto?640:430,q=ac.createOscillator(),b=ac.createBiquadFilter(),c=ac.createBiquadFilter();q.type='sawtooth';q.frequency.setValueAtTime(f*.82,t);q.frequency.linearRampToValueAtTime(f*1.25,t+.12);q.frequency.linearRampToValueAtTime(f*.78,t+.46);b.type='bandpass';b.Q.value=3.5;b.frequency.setValueAtTime(700,t);b.frequency.linearRampToValueAtTime(1900,t+.16);b.frequency.linearRampToValueAtTime(800,t+.46);c.type='lowpass';c.frequency.value=3200;q.connect(b).connect(c).connect(env(t,.4,.06,.42,1));q.start(t);q.stop(t+.7)},
- ronroneo(t){for(let i=0;i<18;i++)soplo(t+i*.042,.03,.55+.2*Math.sin(i/5),170,120,{q:1.5,a:.008,eco:0})},
+ // Un solo ronroneo que entra y se va despacio: cada caricia lo alarga en vez de sumar otro encima
+ ronroneo(t,d=.9){const g=ronco();g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(.085,t,.16);g.gain.setTargetAtTime(0,t+.3+d,.28)},
  paso(t,k){soplo(t,.03,.07,k?520:430,260,{eco:0});nota(k?150:135,t,.035,.05,{f:90,eco:0})},
  monedas(t,n=8){for(let i=0;i<n;i++)campana(1800+Math.random()*1500,t+i*.05+Math.random()*.03,.035,.16)},
  pasada(t){soplo(t,.2,.24,900,4200,{q:2,a:.05,eco:0})},

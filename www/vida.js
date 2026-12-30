@@ -27,7 +27,7 @@ const habla=(k,p=.35)=>{if(Piso.t-hablado<14||Math.random()>p||Juego.viva!=='pis
 const rasca=(m,g)=>{Sonido.aranazo();m.tiembla=.25;g.aplasta=.1;Piso.suelta('mota',g.x+(g.v==='d'?.4:-.4),.8,g.z,2,{c:'#d8b078',g:3})};
 window.Usos={
  empieza(h,m,g){tic=0;window.Alma?.usa?.(h,m);
-  if(h==='duerme'){Sonido.ronroneo();habla('cama',.2)}
+  if(h==='duerme'){Sonido.ronroneo(2.5);habla('cama',.2)}
   else if(h==='sofa'){habla('sofa');if(!Piso.familia('rascador').length&&Math.random()<.5)setTimeout(()=>g.haz==='usa'&&rasca(m,g),900)}
   else if(h==='caja'){m.bota=.5;Sonido.carton();habla('caja',.4);Juego.da('ani',6,{sin:1})}
   else if(h==='tele'){if(!m.on){m.on=1;m.bota=.3;Sonido.estatica()}habla('tele')}
