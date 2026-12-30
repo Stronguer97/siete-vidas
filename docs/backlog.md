@@ -85,7 +85,7 @@ En este orden:
    - **Unas cosas tiran de otras:** jugar cansa, da hambre y ensucia; dormir da hambre; comer mancha.
    - **En la gloria:** con todo bien a la vez, los minijuegos dan un cuarto más.
 3. **Viene gente a casa.** Hecha, falta que la pruebe.
-   - **Visitas:** cada 8 a 14 minutos de juego llaman a la puerta y se abre con el botón de abajo o tocando el felpudo. Si no se abre, se van sin más. Vienen Levi, Lumiere, Nami, Nobara, Isa o un vecino, nunca la misma raza que tu gato. Miran cuatro muebles, opinan, se sientan y ponen nota.
+   - **Visitas:** cada 8 a 14 minutos de juego llaman a la puerta y se abre tocando el felpudo o con el botón de las habitaciones. Si no se abre, se van sin más. Vienen Levi, Lumiere, Nami, Nobara, Isa o un vecino, nunca la misma raza que tu gato. Miran cuatro muebles, opinan, se sientan y ponen nota.
    - **La nota** son de 1 a 5 sardinas: una de salida y una por cada cosa que le gusta a esa visita. Sacarle algo de picar suma otra. Da 5 bigotes y 5 más por sardina. Al tocar a la visita se le puede preguntar qué le gusta.
    - **Regalos inútiles:** 18, sin repetir. El primero viene con la vitrina, y completarla da 200.
    - **Pisos con estilo:** nueve títulos por combinar muebles, con 60 bigotes la primera vez. Las pistas están en Decorar, en la pestaña Estilos.
@@ -117,7 +117,9 @@ Gabriel pidió el 30-12-2026 hacer todo lo del plan sin parar entre fases.
    - Se cuida de cerca a uno cada vez; al tocar a otro, pasa a ser él. Cada uno tiene su cariño, sus manías, su ropa y su humor.
    - Los demás van a su aire, comen del mismo cuenco, bajan muy despacio, nunca del todo, y no reclaman. Hablan entre ellos.
    - Al ir a casa de un amigo va solo el que estás cuidando.
-4. **Otro minijuego:** perseguir una luz. Y **ropa nueva**.
+4. **Otro minijuego y ropa nueva.** Hecha, falta que la pruebe.
+   - **El punto de luz:** el dedo lleva la luz y el gato la persigue. Hay que pasearlo por encima de las polillas sin que la pille ni pise charcos ni el aspirador. Si salta, pasa por encima. Seguidas valen más.
+   - **Ropa de andar por casa:** 14 prendas solo de este juego (su nombre interno empieza por `vidas_`): rulos, gorro de ducha, pepino en los ojos, bata, nido con paloma y demás.
 
 ## Descartado
 
