@@ -71,7 +71,7 @@ Las cinco están hechas.
 
 **Segunda versión**
 
-- **Visitas por wifi** (idea de Gabriel): dos móviles en la misma red, sin servidor. Los gatos juegan juntos y el tuyo vuelve con un recuerdo y cotilleos. Vuelve siempre, aunque se corte la conexión. Los dos necesitan Android y el juego abierto; Android pide un permiso y algunas wifis públicas no lo permiten. Hay que probarlo con dos móviles.
+- **Visitas por wifi** (idea de Gabriel): dos móviles en la misma red, sin servidor. Los gatos juegan juntos y el tuyo vuelve con un recuerdo y cotilleos. Vuelve siempre, aunque se corte la conexión. Los dos necesitan Android y el juego abierto (los amigos de Gabriel tienen Android); Android pide un permiso y algunas wifis públicas no lo permiten. Hay que probarlo con dos móviles.
 - **Visitas con opinión:** Levi, Nami y los demás vienen según lo que tengas en casa, y critican.
 - **Regalos inútiles:** un botón o un calcetín ajeno, que se coleccionan en una vitrina.
 - **La paloma del alféizar:** su enemiga. Siempre gana ella.

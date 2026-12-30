@@ -25,6 +25,7 @@ Cuidas a tu gato y decoras su piso. Del género de Pou, pero decorar pesa tanto 
 - `catalogo.js` tiene nombres, precios y usos de los muebles. `frases.js`, lo que dice el gato.
 - `arte/` dibuja los muebles: `sh arte/generar.sh` rehace `www/img` y `www/medidas.js`. El icono, con `node arte/icono.js`.
 - Al subir a `main` se publica una versión, y el mensaje del commit sale como novedades: escríbelo para quien juega. Los cambios que solo tocan `.md` o `arte/` no publican.
+- Sigue la guía del universo hasta su commit `a230376`.
 - `secretos.js`: no se lo cuentes a Gabriel, quiere encontrarlos.
 
 ## Cómo trabajar con Gabriel

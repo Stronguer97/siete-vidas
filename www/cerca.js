@@ -60,20 +60,20 @@ const agarra=(b,k,d)=>{b.onpointerdown=e=>{if(come||e.button>0)return;const p=pu
 const usa=(k,b)=>{if(COMIDA[k]){const m=COMIDA[k];if(S.nec.ham>96)return Juego.sacude(b),di(elige(Frases.lleno));const gratis=k==='lata'&&!S.pistas.lata;if(m[1]&&!gratis&&!Juego.paga(m[1]))return Juego.sacude(b),di('Sin bigotes no hay '+m[0].toLowerCase()+'. El pienso es gratis.');if(k==='lata')S.pistas.lata=1;if(m[1]&&!gratis)Sonido.caja();come={k,t:0,m:0};modo='';util();return}
  if(k==='come')return pon('elige');pon(k)};
 const pon=m=>{if(m==='bana'&&S.nec.hig>95){Sonido.no();return di(elige(Frases.yaLimpio))}if(m==='duerme'&&S.nec.ene>95){Sonido.no();return di(elige(Frases.sinSueno))}if(m==='juega'&&S.nec.ene<14){Sonido.no();return di(elige(Frases.cansado))}
- modo=m;prog=0;espuma=[];come=null;toques=0;bola=m==='juega'?{x:w*.25,y:h*.3,vx:w*.3,vy:0}:null;util();if(m==='bana'){Sonido.chof();di(elige(Frases.bano))}if(m==='duerme'){Sonido.ronroneo();$('globo').classList.remove('v');dicho=0;Musica.en('sueno')}else Musica.en('casa')};
+ modo=m;prog=0;espuma=[];come=null;toques=0;bola=m==='juega'?{x:w*.25,y:h*.3,vx:w*.3,vy:0}:null;util();if(m==='bana'){Sonido.chof();di(elige(Frases.bano))}if(m==='duerme'){Sonido.ronroneo(4);$('globo').classList.remove('v');dicho=0;Musica.en('sueno')}else Musica.en('casa')};
 /* ---------- El dedo ---------- */
 const L=Juego.lienzo,yo=()=>Juego.viva==='cerca';
 L.addEventListener('pointerdown',e=>{if(!yo())return;try{L.setPointerCapture(e.pointerId)}catch{}ult=punto(e);roce=0;const[X,Y]=ult;
  if(bola&&Math.hypot(X-bola.x,Y-bola.y)<z*12){toques++;bola.vx=(bola.x-X)*4+azar(-.4,.4)*w;bola.vy=-h*azar(.62,.8);Sonido.marimba(440*2**(toques/6));Juego.vibrar(14);sube('huellas',2,bola.x,bola.y,'#ff9ac0');$('utiles').querySelector('p').textContent=`${toques} de 8`;if(toques>=8){Juego.da('ani',45);S.nec.ene=Math.max(8,S.nec.ene-9);window.Alma?.cuenta?.('ovillo');fin(elige(Frases.juego))}return}
- if(modo==='duerme')return;const[a,b]=lugar(X,Y);if(!modo&&!come&&a>6&&a<38&&b>2&&b<54){aplasta=.05;Sonido.toque()}});
+ if(modo==='duerme')return;const[a,b]=lugar(X,Y);if((!modo||modo==='elige')&&!come&&a>6&&a<38&&b>2&&b<54){aplasta=.05;Sonido.toque()}});
 L.addEventListener('pointermove',e=>{if(!yo()||!ult)return;const p=punto(e),d=Math.hypot(p[0]-ult[0],p[1]-ult[1]);ult=p;const[a,b]=lugar(...p);if(a<4||a>40||b<1||b>55){zona='';return}roce+=d;mano=performance.now();
  if(modo==='bana'){if(!prog&&roce>z*2.4){roce=0;espuma.push({x:p[0]+azar(-z*2,z*2),y:p[1]+azar(-z*2,z*2),r:z*azar(1.5,3.6)});if(espuma.length%3===0)Sonido.burbuja();if(espuma.length%9===0)Sonido.frota();Juego.vibrar(5,1);if(espuma.length>=48){prog=.01;$('utiles').querySelector('p').textContent='Y ahora, a aclarar';Sonido.grifo(1.9)}}return}
- if(modo||come||mal>0)return;zona=donde(a,b);const Z=window.Alma?.zona?.(zona)||zona;
- if(roce>z*13){roce=0;caricia(Z)}});
+ if(modo&&modo!=='elige'||come||mal>0)return;zona=donde(a,b);const Z=window.Alma?.zona?.(zona)||zona;
+ if(roce>z*(S.guia===2?6:13)){roce=0;caricia(Z)}});
 const caricia=Z=>{if(S.queja&&S.queja.pide[0]!=='ani'){mal=.3;return di('Primero, lo que pone en la hoja.')}
  if(Z==='patas'||Z==='cola'){mal=.35;Sonido.no();return di(elige(Frases[Z]),1.6)}
- hace=.7;Sonido.ronroneo();Juego.vibrar([12,20,12],1);if(S.nec.ani>=98){sube('corazon',1);if(Math.random()<.2)di(elige(Frases.bastante));return}
- const f=Z===favorita(),n=Juego.da('ani',f?7:Z==='barriga'?2:3.5);sube('corazon',f?4:2,x,suelo-z*36,f?'#ffd23f':'#ff3b6c');S.roces=(S.roces||0)+1;Inicio.paso?.('mimo');if(dicho<=0&&Math.random()<(f?.4:.14))di(elige(f?Frases.favorito:Frases.mimo));window.Alma?.mimo?.(Z)};
+ hace=.7;Sonido.ronroneo();Juego.vibrar([12,20,12],1);Inicio.paso?.('mimo');if(S.nec.ani>=98){sube('corazon',1);if(Math.random()<.2)di(elige(Frases.bastante));return}
+ const f=Z===favorita(),n=Juego.da('ani',f?7:Z==='barriga'?2:3.5);sube('corazon',f?4:2,x,suelo-z*36,f?'#ffd23f':'#ff3b6c');S.roces=(S.roces||0)+1;if(dicho<=0&&Math.random()<(f?.4:.14))di(elige(f?Frases.favorito:Frases.mimo));window.Alma?.mimo?.(Z)};
 const suelta=()=>{ult=null;zona='';barr=0;previa=0};L.addEventListener('pointerup',suelta);L.addEventListener('pointercancel',suelta);
 Juego.E.cerca={paso,pinta,mide,entra(o={}){x=0;modo='';come=null;bola=null;espuma=[];part=[];lleva=null;feliz=0;dicho=0;util();x=cx;Object.keys(ME.p);if(o.modo)setTimeout(()=>pon(o.modo),200);else setTimeout(()=>{if(!yo()||dicho>0)return;if(S.queja)return di(elige(Frases.enfado));if(Inicio.guia?.())return;const k=Juego.falta();di(elige(Frases[k||'bien']))},380)},sale(){$('globo').classList.remove('v');dicho=0;modo='';ult=null;lleva=null;Juego.guarda();Musica.en('casa')}};
 return{di,pon,usa,carga:()=>Promise.all(['pared'+S.piso.pared,'suelo'+S.piso.suelo,'ventana','cojin','banera'].map(n=>carga('cerca/'+n))),get modo(){return modo},donde,
