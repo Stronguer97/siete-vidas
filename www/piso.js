@@ -92,10 +92,10 @@ const decide=()=>{g.llevado=0;ocupa();const l=[],q=(w,f)=>w>0&&l.push([w,f]),n=S
  if(cu&&n.ham<70&&S.lleno>0)q(n.ham<45?30:8,()=>come(cu));if(cu&&n.ham<40&&S.lleno<=0)q(3,()=>pide(cu));
  for(const m of S.piso.m)if(!m.emb)for(const u of TODO[m.n].usos||[]){let w=u.w;if(u.hace==='duerme')w*=n.ene<35?6:n.ene<65?1.4:.35;if(u.hace==='tele'&&!m.on)w*=.12;if(['sofa','caja'].includes(u.hace)&&n.ani<50)w*=1.3;w*=window.Alma?.gusto?.(m.n,u.hace,m)??1;q(w,()=>usa(m,u))}
  q(1.6,()=>sube('ventana'));q(.7,()=>sube('nevera'));q(n.ene<60?.7:.15,()=>sube('fregadero'));
- q(2.4,()=>ve(azar(.5,AN-.5),azar(1.6,LA-.4)));q(1.3,()=>quieto(azar(2,5)));q(.8,()=>{quieto(2.4);g.haz='lame';g.ojos='cerrados';g.v='f'});if(n.ene>55)q(.5,()=>loco())}
+ q(2.4,()=>ve(azar(.5,AN-.5),azar(1.6,LA-.4)));q(1.3,()=>quieto(azar(2,5)));q(.8,()=>{quieto(2.4);g.haz='lame';g.ojos='cerrados';g.v='f'});if(n.ene>55)q(.5,()=>loco());window.Humor?.hace(q,Piso)}
  let s=Math.random()*l.reduce((a,b)=>a+b[0],0);for(const[w,f]of l)if((s-=w)<=0)return f();quieto()};
 // La carrera de las once, a cualquier hora
-const loco=(n=5)=>{if(n<1){quieto(2);Sonido.miau(1);return}g.prisa=2.6;ve(azar(.5,AN-.5),azar(1.6,LA-.4),()=>loco(n-1))};
+const loco=(n=5)=>{S.nec.ene=Math.max(8,S.nec.ene-.7);S.nec.hig=Math.max(6,S.nec.hig-.5);if(n<1){quieto(2);Sonido.miau(1);return}g.prisa=2.6;ve(azar(.5,AN-.5),azar(1.6,LA-.4),()=>loco(n-1))};
 const come=m=>{const[x,z]=centro(m);ve(x+(g.x<x?-.42:.42),z+.02,()=>{g.haz='come';g.t=0;g.dura=3.2;g.v=x>g.x?'d':'i';g.boc=0})};
 const pide=m=>{const[x,z]=centro(m);ve(x+(g.x<x?-.42:.42),z+.1,()=>{quieto(4);g.v='f';di(elige(Frases.cuenco));Sonido.miau()})};
 const paso=dt=>{t+=dt;if(S.gato)Juego.nec?.(dt);const q=Piso.pers??=S.persiana;Piso.pers=Math.abs(S.persiana-q)<.02?S.persiana:q+(S.persiana-q)*Math.min(1,dt*9);
@@ -103,7 +103,7 @@ const paso=dt=>{t+=dt;if(S.gato)Juego.nec?.(dt);const q=Piso.pers??=S.persiana;P
  for(const m of S.piso.m){if(m.bota>0)m.bota-=dt;if(m.tiembla>0)m.tiembla-=dt;if(m.cae>0&&(m.cae-=dt*11)<=0){m.cae=0;m.bota=.45;Sonido.golpe();Juego.vibrar(40);const[x,z]=centro(m);suelta('mota',x,.1,z,8,{c:'#e8d0a8'})}}
  for(const p of part){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=p.g*dt}part=part.filter(p=>p.t<p.d);
  if(S.radio&&Sonido.si&&Math.random()<dt*.8)suelta('notas',2.98,1.5,.3,1,{c:elige(['#4fe3ec','#c89aff','#ffd23f']),v:.6});
- if(S.gato&&!g.fuera)gatoPaso(dt);window.Alma?.paso?.(dt,t);window.Paloma?.paso(dt);window.Capricho?.paso(dt);
+ if(S.gato&&!g.fuera)gatoPaso(dt);window.Alma?.paso?.(dt,t);window.Paloma?.paso(dt);window.Capricho?.paso(dt);window.Humor?.paso(dt);if(S.gato&&S.nec.hig<30&&!g.fuera&&Math.random()<dt*1.6)suelta('mota',g.x,1.1,g.z,1,{c:elige(['#9ab83a','#6a8a2a']),v:.7});
  if(sigue&&zoom>1.05&&!g.cogido){const Y=g.z*SF-g.y*CF-.5,v=Math.min(1,dt*2.5);cam[0]+=(g.x-cam[0])*v;cam[1]+=(Y-cam[1])*v;encaja()}
  if(globo.t>0&&(globo.t-=dt)<=0)$('globo').classList.remove('v')};
 const gatoPaso=dt=>{g.ciego-=dt;if(g.ciego<-.13)g.ciego=azar(2,5.5);g.feliz=Math.max(0,g.feliz-dt);g.aplasta=(g.aplasta||0)*Math.max(0,1-dt*10);
@@ -149,7 +149,7 @@ const sueltaGato=(X,Y,ya)=>{g.cogido=false;ocupa();const q=que(X,Y+k*.5,1).m||qu
    g.llevado=1;const u=(TODO[q.n].usos||[]).slice().sort((a,b)=>(b.y||0)-(a.y||0)||b.w-a.w).find(u=>u.hace!=='duerme'||S.nec.ene<85)||TODO[q.n].usos?.[0];if(u){const l=libre(cx,cz+.7)||[3.5,6];const[dx,dz]=gira(q,u.x,u.z);[g.x,g.z]=u.y>0?[cx+dx,cz+dz]:l;g.y=u.y>0?u.y+.3:0;if(u.y>0){brinca(cx+dx,u.y,cz+dz,()=>{g.sobre={m:q,dz:Math.max(0,-dz)+.03};g.haz='usa';g.t=0;g.dura=azar(...u.t);g.obj=q;g.uso=u;g.pose=u.pose==='bola'||u.pose==='caja'?u.pose:'';g.v='f';g.ojos=g.pose==='bola'?'cerrados':'';Usos.empieza(u.hace,q,g)});return}return usa(q,u)}}
  const[x,z]=mundo(X,Y+k*.9),l=libre(lim(x,.3,AN-.3),lim(z,.8,LA-.3))||[3.5,6];g.x=l[0];g.z=l[1];g.y=0;g.alza=0;quieto(1.6);if(Math.random()<.4)di(elige(Frases.suelto))};
 const pulsa=(q,p)=>{Juego.vibrar(6,1);if(q.pal)return Paloma.susto();if(q.gato)return Usos.tocaGato();if(q.m)return Usos.mueble(q.m);if(q.f)return Usos.fijo(q.f);if(q.suelo&&S.gato&&!g.fuera){const[x,z]=q.suelo;Sonido.toque();suelta('mota',x,.05,z,5,{c:'#ffe98a',v:.6});Usos.llama(x,z)}};
-const entra=()=>{ocupa();encaja();document.documentElement.dataset.piso='';if(S.gato&&g.haz==='quieto')g.t=0;Musica.en('casa')};
+const entra=()=>{ocupa();encaja();document.documentElement.dataset.piso='';if(S.gato&&g.haz==='quieto')g.t=0;if(Juego.sigueDormido){Juego.sigueDormido=0;const m=familia('cama')[0]||familia('sofa')[0];if(m){const u=TODO[m.n].usos.find(u=>u.hace==='duerme'),[a,b]=centro(m),[dx,dz]=gira(m,u.x,u.z);Object.assign(g,{x:a+dx,y:u.y,z:b+dz,haz:'usa',t:0,dura:30,obj:m,uso:u,pose:'bola',v:'f',ojos:'cerrados',ruta:[],salto:null,luego:null,alza:0,hondo:1,sobre:{m,dz:Math.max(0,-dz)+.03}})}}Musica.en('casa')};
 E.piso={paso,pinta,mide,entra,sale(){$('globo').classList.remove('v');globo.t=0;dedos.clear();ini=null;if(g.cogido){g.cogido=false;quieto()}}};
 // Todas las imágenes del piso, antes de entrar
 const lista=()=>[...['suelo'+S.piso.suelo,'pared'+S.piso.pared,'marco'].map(n=>'piso/s/'+n),...Object.keys(ME.fijos).map(n=>'piso/f/'+n),...['caja','cajac','cajad','cuenco','cuenco0'].map(n=>'piso/m/'+n),...S.piso.m.flatMap(m=>['piso/m/'+m.n,...(med(m.n).l?['piso/m/'+m.n+'-luz']:[])])];

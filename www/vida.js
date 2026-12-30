@@ -16,7 +16,9 @@ const reclama=(pide,h)=>{S.quejas++;S.queja={pide:pide.slice(0,3),h:Math.round(h
 Juego.da=(k,n,o={})=>{const a=S.nec[k],n0=nivel();S.nec[k]=lim(a+n,4,100);const s=S.nec[k]-a;if(s>0){S.cari+=s/11;S.sobra=(S.sobra||0)+s/11;if(S.sobra>=1&&!o.sin){const b=Math.floor(S.sobra);S.sobra-=b;Juego.gana(b)}}
  if(S.queja&&n>0&&S.queja.pide.includes(k)&&(S.nec[k]>45||s>14)){S.queja.pide=S.queja.pide.filter(x=>x!==k);if(!S.queja.pide.length){S.queja=null;setTimeout(()=>{Sonido.premio(0);Juego.gana(10);Juego.dice('Reclamación archivada. Que no se repita.');Piso.g.feliz=2},500)}}
  const n1=nivel();if(n1>n0)setTimeout(()=>{const p=n1*12;Juego.gana(p);Sonido.premio(1,.2);Juego.aviso(`Cariño ${n1}: ${NIVEL[n1-1].toLowerCase()}. +${p} bigotes`,3600)},900);guarda();Juego.barras();return s};
-Juego.barras=()=>{const e=$('barras');if(e.hidden)return;for(const[k]of NEC){const i=e.querySelector(`[data-n=${k}]`);i.style.width=S.nec[k]+'%';i.parentNode.classList.toggle('poco',S.nec[k]<28)}const n=nivel(),a=Juego.corte(n),b=Juego.corte(n+1);$('nivT').textContent=`Cariño ${n}: ${NIVEL[n-1].toLowerCase()}`;$('nivB').style.width=(n>9?100:(S.cari-a)/(b-a)*100)+'%';window.Alma?.ficha?.($('mans'))};
+Juego.barras=()=>{const e=$('barras');if(e.hidden)return;for(const[k]of NEC){const i=e.querySelector(`[data-n=${k}]`);i.style.width=S.nec[k]+'%';i.parentNode.classList.toggle('poco',S.nec[k]<28)}const n=nivel(),a=Juego.corte(n),b=Juego.corte(n+1);$('nivT').textContent=`Cariño ${n}: ${NIVEL[n-1].toLowerCase()}`;$('nivB').style.width=(n>9?100:(S.cari-a)/(b-a)*100)+'%';$('humT').textContent=`Ahora mismo: ${Humor.n.n.toLowerCase()}. ${Humor.n.d||'No pide nada.'}`;window.Alma?.ficha?.($('mans'))};
+// A oscuras se duerme el doble de rápido
+Juego.aOscuras=()=>(Juego.noche()>.6||S.persiana>=1)&&!S.piso.m.some(m=>!m.emb&&m.on&&m.n.startsWith('lampara'));Juego.sueno=()=>Juego.aOscuras()?6:2.8;
 Juego.dice=t=>Juego.viva==='cerca'?Cerca.di(t):Piso.di(t);
 // Lo que más falta le hace ahora
 Juego.falta=()=>{const l=NEC.map(n=>n[0]).filter(k=>S.nec[k]<38).sort((a,b)=>S.nec[a]-S.nec[b]);return l[0]||''};
@@ -29,24 +31,24 @@ window.Usos={
  empieza(h,m,g){tic=0;if(g.llevado){g.llevado=0;window.Capricho?.pasa('lleva',1,m?.n)}window.Alma?.usa?.(h,m);
   if(h==='duerme'){Sonido.ronroneo(2.5);habla('cama',.2)}
   else if(h==='sofa'){habla('sofa');if(!Piso.familia('rascador').length&&Math.random()<.5)setTimeout(()=>g.haz==='usa'&&rasca(m,g),900)}
-  else if(h==='caja'){m.bota=.5;Sonido.carton();habla('caja',.4);Juego.da('ani',6,{sin:1})}
+  else if(h==='caja'){m.bota=.5;Sonido.carton();habla('caja',.4);Juego.da('ani',2,{sin:1})}
   else if(h==='tele'){if(!m.on){m.on=1;m.bota=.3;Sonido.estatica()}habla('tele')}
   else if(h==='peces'){m.on=1;habla('peces')}
   else if(h==='arcade'){m.on=1;Sonido.clic();habla('arcade')}
   else if(h==='lava'){m.on=1;habla('lava')}
-  else if(h==='alto'){habla('alto');Juego.da('ani',3,{sin:1})}
+  else if(h==='alto'){habla('alto');Juego.da('ani',1.5,{sin:1})}
   else if(h==='ventana')habla('ventana',.3);
   else if(h==='encima')habla('alto',.15);
   else if(h==='olisquea')setTimeout(()=>Juego.viva==='piso'&&Math.random()<.5&&Piso.di('Ni lo pienses.'),700)},
  sigue(h,m,g,dt){tic+=dt;const cada=s=>tic>s&&(tic=0,true);
-  if(h==='duerme'){S.nec.ene=Math.min(100,S.nec.ene+dt*2.2);if(cada(1.5))Piso.suelta('z',g.x+.3,g.y+.7,g.z,1,{v:.6})}
-  else if(h==='rasca'){if(cada(.55))rasca(m,g);if(g.t>g.dura-.1){Juego.da('ani',3,{sin:1});habla('rasca',.4)}}
+  if(h==='duerme'){S.nec.ene=Math.min(100,S.nec.ene+dt*Juego.sueno()*.6);if(g.hondo){if(S.nec.ene<95)g.t=Math.min(g.t,g.dura-1);else{g.hondo=0;S.nec.ham=Math.max(8,S.nec.ham-6);window.Capricho?.pasa('siesta');Humor.acierta('siesta')}}if(cada(1.5))Piso.suelta('z',g.x+.3,g.y+.7,g.z,1,{v:.6})}
+  else if(h==='rasca'){if(cada(.55))rasca(m,g);if(g.t>g.dura-.1){Juego.da('ani',1.5,{sin:1});habla('rasca',.4)}}
   else if(h==='lampara'){if(cada(.7)){m.tiembla=.2;g.aplasta=.08;Sonido.tic()}if(g.t>g.dura-.06&&!g.dado){g.dado=1;m.on=!m.on;Sonido[m.on?'encender':'clic']();habla('lampara',.6)}}
   else if(h==='cactus'){if(g.t>1&&!g.dado){g.dado=1;m.tiembla=.4;Sonido.miau(1);Piso.suelta('chispas',g.x,.9,g.z,4,{c:'#fff'});Piso.di(elige(Frases.cactus));g.t=9;const q=Piso.libre(g.x-1.2,g.z+.4);if(q)Piso.brinca(q[0],0,q[1])}}
   else if(h==='planta'){if(cada(.8)){m.tiembla=.25;Sonido.bocado();g.aplasta=.06;Piso.suelta('mota',g.x+(g.v==='d'?.4:-.4),.7,g.z,3,{c:m.n==='planta3'?'#ffb0d0':'#4fb84f',g:2})}if(g.t>g.dura-.1)habla('planta',.5)}
   else if(h==='taza'){if(cada(1.4)){m.tiembla=.2;Sonido.cristal();g.aplasta=.06}if(g.t>g.dura-.1)habla('taza',.6)}
   else if(h==='arcade'){if(cada(.5+Math.random()*.5)){Sonido.marimba(elige([392,440,523,659,784]));g.aplasta=.06}}
-  else if(['tele','peces','lava'].includes(h))S.nec.ani=Math.min(100,S.nec.ani+dt*.5);
+  else if(['tele','peces','lava'].includes(h))S.nec.ani=Math.min(100,S.nec.ani+dt*.03);
   if(g.t<.1)g.dado=0},
  acaba(h,m,g){g.dado=0;if(h==='duerme'){g.aplasta=-.12;Sonido.miau()}},
  // Lo llamas: viene si le apetece
@@ -76,5 +78,5 @@ window.Usos={
   else if(f==='estante'){Sonido.toque();window.Estante?Estante.ofrece():Piso.di('Ahí hay muchas cosas. Demasiado quietas.')}
   else if(f==='felpudo'){Sonido.campanilla();hablado=-99;habla('felpudo',1)}}};
 // De vez en cuando dice lo que le falta
-let prox=9;Juego.charla=dt=>{if(!S.gato||g.fuera||g.cogido||Piso.modo.panel)return;if((prox-=dt)>0)return;prox=azar(24,46);if($('dlg').open||g.pose==='bola')return;if(S.queja)return Piso.di(elige(Frases.enfado));const k=Juego.falta();if(k){Piso.di(elige(Frases[k]));if(Math.random()<.5)Sonido.miau()}else if(Math.random()<.5){const c=Math.random()<.6&&window.Capricho?.pide();Piso.di(c||elige(Frases.bien))}};
+let prox=9;Juego.charla=dt=>{if(!S.gato||g.fuera||g.cogido||Piso.modo.panel)return;if((prox-=dt)>0)return;prox=azar(24,46);if($('dlg').open||g.pose==='bola')return;if(S.queja)return Piso.di(elige(Frases.enfado));const k=Juego.falta(),hu=Humor.frase();if(hu&&(!k||Math.random()<.5)){Piso.di(hu);if(Math.random()<.4)Sonido.miau()}else if(k){Piso.di(elige(Frases[k]));if(Math.random()<.5)Sonido.miau()}else if(Math.random()<.5){const c=Math.random()<.6&&window.Capricho?.pide();Piso.di(c||elige(Frases.bien))}};
 }
