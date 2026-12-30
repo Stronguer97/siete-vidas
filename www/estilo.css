@@ -122,3 +122,8 @@ dialog.nota{background:#fff6c8;border-color:#c8741e}.nota h2{color:#8a3a10}.pape
 .pola canvas{display:block;width:100%;image-rendering:pixelated}
 .papel.carta .cuento{font-size:25px;line-height:1.08}
 @media(max-width:350px){.jugs{grid-template-columns:1fr 1fr}}
+/* Salidas e historias */
+.lug{display:grid;gap:14px;padding:4px;margin-bottom:12px}.lug button{background:#2a1e60;box-shadow:0 0 0 4px #5a48a8;display:grid;grid-template-columns:120px 1fr;gap:0 12px;text-align:left;align-items:center;padding:8px}.lug canvas{grid-row:1/3;width:120px;image-rendering:pixelated}.lug b{font:400 26px/1 var(--pix);color:#ffd23f;align-self:end}.lug span{font-size:14px;line-height:1.2;align-self:start}.lug [aria-pressed=true]{box-shadow:0 0 0 4px #ffd23f}
+.jugs.tres{grid-template-columns:repeat(3,1fr)}.pasos .mal{background:#8a4a6a}
+.cap{font-size:15px;margin:0 0 10px;opacity:.8}.papel.relato .cuento{font-size:25px;line-height:1.08}.mision{background:#2a1e60;box-shadow:0 0 0 4px #5a48a8;padding:10px 12px;margin:4px 4px 16px}.mision h3{margin:0 0 4px}.mision p{margin:0}.papel .mision{background:#fffbe8;box-shadow:0 0 0 3px #e0c070}
+.fal{font:400 22px/1 var(--pix);color:#8a7ac8;text-align:center;padding:10px;box-shadow:0 0 0 3px #3a2c78}
