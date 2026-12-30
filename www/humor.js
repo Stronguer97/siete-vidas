@@ -18,7 +18,7 @@ let ac=0;const paso=dt=>{if((ac+=dt)<3)return;ac=0;if(!listo())return;const m=mi
 const acierta=q=>{const m=H[k()];if(m.quiere!==q)return false;const t=elige(m.si);pon('tranquilo',azar(2.5,4.5));S.cari+=3;S.aciertos=(S.aciertos||0)+1;setTimeout(()=>{Juego.gana(10);Sonido.premio(0);Juego.dice(t)},1500);return true};
 /* En la gloria: comido, descansado, limpio y contento a la vez. Los minijuegos dan un cuarto más */
 let era=null;const esta=()=>!!S.gato&&S.guia>=3&&!S.queja&&Object.values(S.nec).every(v=>v>=68);
-const gloria=avisa=>{const v=esta();if(avisa&&v!==era){const e=Juego.$('bNom');e.classList.toggle('glo',v);if(v&&era===false&&Juego.viva!=='estante'&&Juego.viva!=='latas'&&Juego.viva!=='luz'){Juego.aviso('Está en la gloria. Los minijuegos dan un cuarto más.',3600);Sonido.premio(1);Piso.g.feliz=3}era=v}return v};
+const gloria=avisa=>{const v=esta();if(avisa&&v!==era){const e=Juego.$('bNom');e.classList.toggle('glo',v);if(v&&era===false&&Juego.viva!=='estante'&&Juego.viva!=='latas'&&Juego.viva!=='luz'&&Juego.viva!=='sueno'){Juego.aviso('Está en la gloria. Los minijuegos dan un cuarto más.',3600);Sonido.premio(1);Piso.g.feliz=3}era=v}return v};
 // Lo que cansa una partida
 const partida=()=>{const n=S.nec;n.ene=Math.max(5,n.ene-15);n.ham=Math.max(8,n.ham-7);n.hig=Math.max(6,n.hig-6);acierta('juego')};
 // Cómo se le nota por casa: opciones de más para cuando decide qué hacer

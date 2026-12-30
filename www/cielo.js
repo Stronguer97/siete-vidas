@@ -20,4 +20,4 @@ const dibuja=(w,h,suelo)=>{const o=document.createElement('canvas');o.width=w;o.
 return{llueve,tonos,mez,
  // Un lienzo de w × h píxeles, que se repinta cada pocos minutos
  de(w,h){const k=w+'x'+h,m=Math.floor(hora()*12)+(llueve()?'l':'');if(guardado[k]?.m!==m)guardado[k]={m,c:dibuja(w,h)};return guardado[k].c},
- gotas(c,x,y,w,h,t,n=26){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle='#d8e8ff90';for(let i=0;i<n;i++){const a=(i*97.3)%w,v=.8+(i%5)*.12;c.fillRect(x+(a+t*20*v)%w,y+((i*53.7+t*h*1.6*v)%(h+14))-14,1.5,9)}c.restore()}}})();
+ gotas(c,x,y,w,h,t,n=26){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();if(window.Estaciones?.nieva()){c.fillStyle='#ffffffe0';for(let i=0;i<n*1.6;i++){const v=.12+(i%5)*.035,q=w>120?2+i%3:1.5+i%2,a=(i*97.3)%w;c.fillRect(x+(a+Math.sin(t*.9+i)*7+w)%w,y+((i*53.7+t*h*v)%(h+8))-6,q,q)}c.restore();return}c.fillStyle='#d8e8ff90';for(let i=0;i<n;i++){const a=(i*97.3)%w,v=.8+(i%5)*.12;c.fillRect(x+(a+t*20*v)%w,y+((i*53.7+t*h*1.6*v)%(h+14))-14,1.5,9)}c.restore()}}})();

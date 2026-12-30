@@ -34,8 +34,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #zarpa{position:absolute;inset:0;pointer-events:none;opacity:0;display:block}#zarpa b{position:absolute;left:18%;top:40%;width:70%;height:12px;background:#ff3b5c;rotate:-38deg;clip-path:polygon(0 50%,30% 0,100% 40%,30% 100%)}#zarpa b:nth-child(2){top:47%}#zarpa b:nth-child(3){top:54%}#zarpa.v{animation:zarpa .5s}@keyframes zarpa{0%{opacity:1;transform:translate(-20px,20px)}30%{transform:none}100%{opacity:0}}
 /* qué se ve en cada sitio */
 #arriba,#abajo,#utiles,#panel,#mini,#portada{visibility:hidden}
-[data-v=piso] :is(#arriba,#abajo),[data-v=cerca] :is(#arriba,#utiles),[data-v=portada] #portada,[data-v=estante] #mini,[data-v=latas] #mini,[data-v=luz] #mini,[data-piso=decora][data-v=piso] #panel{visibility:visible}
-[data-piso=decora] :is(#abajo,#hoja),[data-piso=nuevo] :is(#arriba,#abajo),[data-v=portada] :is(#hoja,#pista,#barras),[data-v=estante] :is(#hoja,#pista,#barras),[data-v=latas] :is(#hoja,#pista,#barras),[data-v=luz] :is(#hoja,#pista,#barras),:root:not([data-v=piso]) :is(#capr,#foto,#puerta),[data-piso=decora] :is(#capr,#foto,#puerta),[data-piso=nuevo] :is(#capr,#foto,#puerta){visibility:hidden!important}
+[data-v=piso] :is(#arriba,#abajo),[data-v=cerca] :is(#arriba,#utiles),[data-v=portada] #portada,[data-v=estante] #mini,[data-v=latas] #mini,[data-v=luz] #mini,[data-v=sueno] #mini,[data-piso=decora][data-v=piso] #panel{visibility:visible}
+[data-piso=decora] :is(#abajo,#hoja),[data-piso=nuevo] :is(#arriba,#abajo),[data-v=portada] :is(#hoja,#pista,#barras),[data-v=estante] :is(#hoja,#pista,#barras),[data-v=latas] :is(#hoja,#pista,#barras),[data-v=luz] :is(#hoja,#pista,#barras),[data-v=sueno] :is(#hoja,#pista,#barras),:root:not([data-v=piso]) :is(#capr,#foto,#puerta),[data-piso=decora] :is(#capr,#foto,#puerta),[data-piso=nuevo] :is(#capr,#foto,#puerta){visibility:hidden!important}
 [data-v=piso]:not([data-piso=decora]) #bAtras,[data-v=cerca] #bAj,[data-piso=decora] #bAj{display:none}
 /* portada */
 #portada{position:absolute;left:0;right:0;bottom:calc(26px + var(--sb));padding:0 26px;display:grid;gap:18px;max-width:440px;margin:auto}.fila{display:flex;gap:18px}.fila>.px{flex:1 1 0}#eGo{font-size:46px;min-height:74px;padding-bottom:10px}
@@ -127,3 +127,12 @@ dialog.nota{background:#fff6c8;border-color:#c8741e}.nota h2{color:#8a3a10}.pape
 .jugs.tres{grid-template-columns:repeat(3,1fr)}.pasos .mal{background:#8a4a6a}
 .cap{font-size:15px;margin:0 0 10px;opacity:.8}.papel.relato .cuento{font-size:25px;line-height:1.08}.mision{background:#2a1e60;box-shadow:0 0 0 4px #5a48a8;padding:10px 12px;margin:4px 4px 16px}.mision h3{margin:0 0 4px}.mision p{margin:0}.papel .mision{background:#fffbe8;box-shadow:0 0 0 3px #e0c070}
 .fal{font:400 22px/1 var(--pix);color:#8a7ac8;text-align:center;padding:10px;box-shadow:0 0 0 3px #3a2c78}
+/* Averías, cocina, sueños y concurso */
+.plomos{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:16px 12px;background:#c8c8d8;box-shadow:0 0 0 4px #0b0722;margin:6px 4px 14px}.plomos button{height:92px;background:#5a6488;box-shadow:inset 0 0 0 4px #0b0722;position:relative}.plomos i{position:absolute;left:9px;right:9px;bottom:9px;height:36px;background:#e8305a}.plomos .s i{bottom:auto;top:9px;background:#5cf08a}
+.jugs.cuatro{grid-template-columns:repeat(4,1fr)}@media(max-width:350px){.jugs.cuatro{grid-template-columns:repeat(3,1fr)}}
+.recs{list-style:none;margin:0;padding:0;display:grid;gap:8px}.recs li{background:#2a1e60;padding:8px 12px;font-size:14px}.recs b{display:block;font:400 22px/1.1 var(--pix);color:#ffd23f}
+.barra2{position:relative;height:34px;background:#0d0828;box-shadow:0 0 0 4px #5a48a8;margin:6px 4px 14px}.barra2 i{position:absolute;top:0;bottom:0;background:#2fb87a}.barra2 b{position:absolute;top:-6px;bottom:-6px;width:8px;margin-left:-4px;background:#ffd23f;box-shadow:0 0 0 3px #0b0722}
+.nue{font:400 24px/1 var(--pix);color:#5cf08a;margin:0 0 8px}
+.jur{display:grid;gap:10px;margin:0 4px 14px}.jur div{display:grid;grid-template-columns:1fr auto;gap:0 12px;background:#2a1e60;padding:9px 12px;opacity:0;transform:translateY(8px);transition:.2s}.jur .v{opacity:1;transform:none}.jur b{font:400 20px/1.1 var(--pix);color:#c8b8ff}.jur span{font-size:14px;line-height:1.25}.jur strong{grid-row:1/3;grid-column:2;align-self:center;font:400 44px/1 var(--pix);color:#ffd23f}.cuen .mia{color:#5cf08a}ol.cuen{counter-reset:none}
+#oR[hidden]{display:none}
+.par2{display:flex;gap:10px;justify-content:center;align-items:center}

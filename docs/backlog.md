@@ -162,11 +162,11 @@ Gabriel pidió el 30-12-2026 hacer todas estas ideas, en este orden, y publicar 
 3. **Historias y salidas nocturnas.** Hecho (30-12-2026): seis historias de cuatro capítulos con tres finales, y una salida por noche con cinco sitios y quince tesoros. Queda ajustar jugando cuánto tarda cada capítulo.
    - **Pequeñas historias:** los vecinos y las visitas traen líos que duran varios días, con un final distinto según lo que hagas.
    - **Salidas nocturnas:** se va por la azotea y vuelve con una historia, un objeto o un problema. Tú eliges qué se lleva.
-4. **El resto.**
+4. **El resto.** Hecho (30-12-2026): cuatro sueños, dieciséis recetas, tres averías, las cuatro estaciones con Navidad y diez temas de concurso. Queda ajustar jugando la dificultad de los sueños, cada cuánto hay averías y lo que puntúan los rivales.
    - **Sus sueños:** al dormir, un sueño corto y absurdo que se juega.
    - **Cocinar para él:** mezclar ingredientes y descubrir recetas, algunas asquerosas que le encantan.
    - **Averías:** una gotera, un apagón o una mosca imposible.
    - **Estaciones:** lluvia, calor y Navidad cambian el piso y lo que le apetece.
    - **Concurso del barrio:** cada semana, un tema para decorar, y los vecinos votan con mala idea.
-   - **Huerto en la azotea:** por decidir. Cultivar es de Campo Miau. Propuesta: macetas de hierba gatera como mueble, sin sembrar ni cosechar.
+   - **Huerto en la azotea:** cultivar es de Campo Miau, así que aquí es una maceta de hierba gatera: un mueble más, sin sembrar ni cosechar. Gabriel puede cambiarlo.
 5. **Juegos de dos por wifi.** Al final, porque se prueban con dos móviles.

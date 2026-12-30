@@ -26,11 +26,11 @@ const de=n=>S.piso.m.find(m=>m.n===n&&!m.emb),familia=n=>S.piso.m.filter(m=>m.n.
 const modo={panel:0,lleva:null,rejilla:0};
 const sprite=(c,ruta,q,x,y,z,sx=1,sy=1)=>{const i=img(ruta);if(!i)return;const[a,b,an,ox,oy]=q.length===5?[q[0],q[1],q[2],q[3],q[4]]:[0,...q],[X,Y]=px(x,y,z),e=k/U;c.drawImage(i,a,0,b,an,X-ox*e*sx,Y-oy*e*sy,b*e*sx,an*e*sy)};
 const mueble=(c,m,luz)=>{const n=m.emb?'cajac':m.n==='cuenco'&&S.lleno<=0?'cuenco0':m.n,q=med(n),a=(luz?q.l:q.m);if(!a)return;const[x,z]=centro(m);let sx=1,sy=1;if(m.bota>0){const v=Math.sin(m.bota*18)*m.bota*.35;sx=1+v;sy=1-v}sprite(c,'piso/m/'+n+(luz?'-luz':''),a[m.emb?0:m.g%a.length],x+(m.tiembla>0?Math.sin(t*60)*.03:0),m.cae||0,z,sx,sy)};
-const enciende=m=>m.on&&!m.emb&&(TODO[m.n].luz||TODO[m.n].enc);
+const enciende=m=>m.on&&!window.Averias?.oscuro&&!m.emb&&(TODO[m.n].luz||TODO[m.n].enc);
 const VEN=ME.fijos.ventana,luzC=document.createElement('canvas'),lx=luzC.getContext('2d');
 const foco=(x,y,z,r,rgb,a)=>{const[X,Y]=px(x,y,z),q=r*k*LZ,g=lx.createRadialGradient(X*LZ,Y*LZ,0,X*LZ,Y*LZ,q);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(.45,`rgba(${rgb},${a*.5})`);g.addColorStop(1,`rgba(${rgb},0)`);lx.fillStyle=g;lx.fillRect(X*LZ-q,Y*LZ-q,q*2,q*2)};
 const LZ=1/6;
-const ambiente=()=>{const n=noche(),d=sa().aire?0:S.persiana*(1-n),v=[[255,252,246],[112,96,170]],a=i=>v[0][i]*(1-n)+v[1][i]*n;let f=[a(0),a(1),a(2)].map((q,i)=>q*(1-d*[.45,.42,.32][i]));if(Cielo.llueve()&&n<.6)f=f.map((q,i)=>q*[.82,.86,.95][i]);return f.map(Math.round)};
+const ambiente=()=>{if(window.Averias?.oscuro)return[34,30,70];const n=noche(),d=sa().aire?0:S.persiana*(1-n),v=[[255,252,246],[112,96,170]],a=i=>v[0][i]*(1-n)+v[1][i]*n;let f=[a(0),a(1),a(2)].map((q,i)=>q*(1-d*[.45,.42,.32][i]));if(Cielo.llueve()&&n<.6)f=f.map((q,i)=>q*[.82,.86,.95][i]);return f.map(Math.round)};
 const ilumina=c=>{const W=Math.ceil(w*LZ),HH=Math.ceil(h*LZ);if(luzC.width!==W||luzC.height!==HH){luzC.width=W;luzC.height=HH}lx.globalCompositeOperation='source-over';lx.fillStyle=`rgb(${ambiente()})`;lx.fillRect(0,0,W,HH);const n=noche();lx.globalCompositeOperation='lighter';
  // la ventana deja un charco de luz en el suelo
  const v0=sa().ven;if(v0&&S.persiana<1){const a=1-S.persiana;if(n>.4)foco(v0+.25,0,2.6,2.6,'90,110,220',.35*a*n);else foco(v0+.45,0,2.8,3,'255,236,190',.16*a)}
@@ -60,7 +60,7 @@ const pinta=(c)=>{const e=k/U;c.imageSmoothingEnabled=false;const ci=Cielo.de(Ma
  c.imageSmoothingEnabled=true;s('marco');
  ilumina(c);c.imageSmoothingEnabled=true;c.globalCompositeOperation='lighter';c.globalAlpha=1;
  rec();for(const m of S.piso.m)if(enciende(m)&&med(m.n).l&&m!==modo.lleva&&!tapaGato(m)){c.globalCompositeOperation='source-over';c.globalAlpha=.55+.45*noche();mueble(c,m,1);c.globalCompositeOperation='lighter';const[y,,rgb]=TODO[m.n].luz,[x,z]=centro(m),[A,B]=px(x,y,z),r=k*(.5+.5*noche());c.globalAlpha=.4*noche();const q=c.createRadialGradient(A,B,0,A,B,r);q.addColorStop(0,`rgba(${rgb},.9)`);q.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=q;c.fillRect(A-r,B-r,r*2,r*2)}c.restore();
- c.globalAlpha=1;c.globalCompositeOperation='source-over';if(modo.lleva)fantasma(c);motas(c);if(g.cogido)gatoEn(c);globoEn();window.Visitas?.brilla(c,k,t);window.Acogida?.encima(c,k,t);if(sa().aire)Salas.bombillas(c,k,t);if(sa().aire&&Cielo.llueve())Cielo.gotas(c,0,0,w,h,t,60);window.Amigos?.pinta(c,k,t);window.Otros?.globos(k,w)};
+ c.globalAlpha=1;c.globalCompositeOperation='source-over';if(modo.lleva)fantasma(c);motas(c);if(g.cogido)gatoEn(c);globoEn();window.Visitas?.brilla(c,k,t);window.Acogida?.encima(c,k,t);window.Averias?.encima(c,k,t);if(sa().aire)Salas.bombillas(c,k,t);if(sa().aire&&Cielo.llueve())Cielo.gotas(c,0,0,w,h,t,60);window.Amigos?.pinta(c,k,t);window.Otros?.globos(k,w)};
 // Si el gato está justo delante, lo encendido no se pinta encima de él
 const tapaGato=m=>{if(!S.gato||g.fuera)return false;const[x,z]=centro(m);return g.z>z&&g.z-z<1.6&&Math.abs(g.x-x)<.75&&med(m.n).l&&TODO[m.n].enc};
 const rejilla=c=>{c.globalAlpha=.3*modo.rejilla;c.fillStyle='#fff';for(let i=0;i<=CX;i++){const[x,y]=px(i/2,0,0);c.fillRect(x-.5,y,1,LA*SF*k)}for(let i=0;i<=CZ;i++){const[x,y]=px(0,0,i/2);c.fillRect(x,y-.5,AN*k,1)}c.globalAlpha=1};
