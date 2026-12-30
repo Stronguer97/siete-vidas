@@ -5,7 +5,7 @@ $('bAtras').innerHTML=ico(IC.atras);$('bAj').innerHTML=ico(IC.tuerca);
 $('barras').innerHTML=Juego.NEC.map(([k,n,c])=>`<div>${n}<span><i data-n="${k}" style="background:${c}"></i></span></div>`).join('')+'<div class="todo"><div id="nivT"></div><span><i id="nivB" style="background:#5cf08a"></i></span></div><div class="todo" id="mans"></div>';
 Juego.nombre=()=>$('bNom').textContent=S.gato?Gatos.nombre(S.gato):'Siete Vidas';Juego.nombre();Juego.marcador();
 const barras=v=>{const e=$('barras');e.hidden=!v;$('bNom').setAttribute('aria-expanded',!!v);if(v)Juego.barras()};
-$('bNom').onclick=()=>{if(!S.gato)return;Sonido.toque();barras($('barras').hidden)};
+$('bNom').onclick=()=>{if(!S.gato||Piso.modo.panel)return;Sonido.toque();barras($('barras').hidden)};
 $('bAj').onclick=()=>{Sonido.toque();barras(false);Ajustes.abre()};
 $('bAtras').onclick=()=>{Sonido.toque();Juego.atras()};
 // Un solo «atrás» para el botón de la pantalla y el del móvil
@@ -23,7 +23,7 @@ setInterval(()=>{$('hoja').hidden=!S.queja},300);
 /* ---------- Entrar ---------- */
 let dentro=false;const saluda=()=>{const v=Juego.vuelta();if(!S.gato)return Inicio.empieza();window.Alma?.vuelve?.(v)||setTimeout(()=>{if(Juego.viva!=='piso')return;Piso.di(Juego.elige(S.queja?Frases.enfado:Frases[Juego.falta()||'hola']));Inicio.empieza()},700)};
 $('eGo').onclick=async()=>{if($('eGo').disabled)return;$('eGo').disabled=true;Sonido.entrar();Juego.vibrar(20);await Promise.all([Piso.carga(),Cerca.carga()]);await Juego.pasa('piso',null,260);$('eGo').disabled=false;saluda()};
-for(const c of['portada','piso','cerca']){const v=Juego.E[c],a=v.entra;v.entra=o=>{barras(false);Inicio.pista('');a(o);if(c==='piso'&&S.gato&&S.guia===1)setTimeout(()=>Juego.viva==='piso'&&Inicio.pista('Tócalo para acercarte'),500)}}
+for(const c of['portada','piso','cerca','estante']){const v=Juego.E[c],a=v.entra;v.entra=o=>{barras(false);Inicio.pista('');a(o);if(c==='piso'&&S.gato&&S.guia===1)setTimeout(()=>Juego.viva==='piso'&&Inicio.pista('Tócalo para acercarte'),500)}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){S.t=Date.now();guarda();window.Avisos?.prepara?.()}else if(Juego.viva!=='portada'){const h=Juego.vuelta();if(h>.5)window.Alma?.vuelve?.(h)}});
 addEventListener('pagehide',()=>guarda());
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').open)Juego.atras()});
