@@ -142,10 +142,31 @@ En el commit `5108ec1` del repositorio público `casino-sinblanca`; después se 
 
 Las que vaya contando Gabriel se apuntan aquí.
 
-### Próximas ideas
+### Tercera versión
 
-Propuestas el 30-12-2026, al acabar el plan. A Gabriel le gustan las tres, pero todavía no ha dicho que se empiecen ni en qué orden, y ha pedido más ideas.
+Gabriel pidió el 30-12-2026 hacer todas estas ideas, en este orden, y publicar cada parte. Los caracteres y la acogida a fondo son ideas suyas.
 
-- **Que el gato cambie contigo.** Empieza desconfiado y, según lo trates, coge confianza, costumbres y gestos nuevos. Lo que más le gustó a Gabriel fue verlo vivir a su aire.
-- **Pequeñas historias.** Los vecinos y las visitas traen líos que duran varios días, con un final distinto según lo que hagas.
-- **Cosas para hacer con amigos.** Minijuegos de dos por wifi. Ahora solo hay la visita y el ovillo.
+1. **Que el gato cambie contigo.** Hecho (30-12-2026). Queda ajustar jugando lo que cuesta aprender cada truco y cada cuánto coge una costumbre.
+   - **Un carácter por gato** (idea de Gabriel): Levi es valiente y chulo; Nobara, amorosa y tonta; Isa, miedosa pero cariñosa; Nami, curiosa y valiente; Lumière, esquiva y borde. Se nota en lo que hace, en lo que dice y en lo que le cuesta fiarse. El gato a medida también tiene el suyo.
+   - **Confianza y costumbres:** nueve gestos que llegan con el cariño y hasta tres costumbres según lo trates.
+   - **Trucos:** dar la pata, traer el ovillo, abrir la puerta. Aprende a su ritmo y a veces hace a propósito el que no toca.
+   - **Su diario:** cada noche escribe su versión del día.
+2. **Gatos de acogida** (Gabriel la quiere a fondo). Llega un gato unos días, lo cuidas y le buscas casa.
+   - Cada uno tiene que ser único: mucha más variedad al crear gatos, por fuera y de carácter.
+   - Se guardan para siempre en un álbum de acogidos, y mandan fotos de su nueva vida según la casa que les buscaste y cómo los cuidaste.
+   - **Llegan con un problema:** no sale de debajo del sofá, roba comida, odia al tuyo. Ayudarlo es el juego.
+   - **Elegir familia:** varios vecinos lo quieren y decides por pistas. El que parece perfecto quizá no lo sea.
+   - **Relaciones entre gatos:** amigos, rivales o cómplices según sus caracteres.
+   - **Reencuentros:** uno vuelve de visita meses después, mayor y con sus manías.
+   - **La despedida:** le preparas una maleta con un juguete, que luego sale en sus fotos.
+3. **Historias y salidas nocturnas.**
+   - **Pequeñas historias:** los vecinos y las visitas traen líos que duran varios días, con un final distinto según lo que hagas.
+   - **Salidas nocturnas:** se va por la azotea y vuelve con una historia, un objeto o un problema. Tú eliges qué se lleva.
+4. **El resto.**
+   - **Sus sueños:** al dormir, un sueño corto y absurdo que se juega.
+   - **Cocinar para él:** mezclar ingredientes y descubrir recetas, algunas asquerosas que le encantan.
+   - **Averías:** una gotera, un apagón o una mosca imposible.
+   - **Estaciones:** lluvia, calor y Navidad cambian el piso y lo que le apetece.
+   - **Concurso del barrio:** cada semana, un tema para decorar, y los vecinos votan con mala idea.
+   - **Huerto en la azotea:** por decidir. Cultivar es de Campo Miau. Propuesta: macetas de hierba gatera como mueble, sin sembrar ni cosechar.
+5. **Juegos de dos por wifi.** Al final, porque se prueban con dos móviles.

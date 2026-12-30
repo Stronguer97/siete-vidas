@@ -71,12 +71,13 @@ const fantasma=c=>{const m=modo.lleva,[a,b]=talla(m),ok=cabe(m);for(let z=0;z<b;
 // Piezas sueltas que otros archivos añaden al piso: {paso, lista, dentro, toca, entra}
 const extra=[];
 const g={x:3.5,y:0,z:6,v:'f',paso:0,ojos:'',cola:0,haz:'quieto',t:0,dura:1.5,ruta:[],sobre:null,cogido:false,salto:null,ciego:2,fuera:false,feliz:0,estira:0};
-let hoja=null,hojaDe='',bolas=null;const alGato=()=>{const s=JSON.stringify(S.gato);if(s!==hojaDe&&S.gato){hojaDe=s;hoja=Gatos.hoja(S.gato);bolas=[Poses.bola(S.gato,0),Poses.bola(S.gato,1)]}return hoja};
+let hoja=null,hojaDe='',bolas=null,panzas=null;const alGato=()=>{const s=JSON.stringify(S.gato);if(s!==hojaDe&&S.gato){hojaDe=s;hoja=Gatos.hoja(S.gato);bolas=[Poses.bola(S.gato,0),Poses.bola(S.gato,1)];panzas=[Poses.panza(S.gato,0),Poses.panza(S.gato,1)]}return hoja};
 const gatoEn=c=>{alGato();const e=ALTO*k/54,[X,Y]=px(g.x,g.y,g.z),tam=Gatos.raza(S.gato).tam||1;c.imageSmoothingEnabled=false;
  if(g.cogido){const o=Poses.cuelga(S.gato,g.estira),q=e*1.12;c.save();c.translate(g.px,g.py);c.rotate(g.giro||0);c.drawImage(o,-22*q,-12*q,44*q,o.height*q);c.restore();return}
  c.globalAlpha=.4;c.fillStyle='#1a0830';const s=1-Math.min(.5,(g.alza||0)*.4);if(g.pose!=='caja'){c.beginPath();c.ellipse(X,Y,k*.36*s,k*.15*s,0,0,7);c.fill()}c.globalAlpha=1;
  const y=Y-(g.alza||0)*CF*k;
  if(g.pose==='bola'){const o=bolas[Math.sin(t*2)>0?1:0],a=e*1.02*tam;c.drawImage(o,X-23*a,y-31*a,44*a,34*a);return}
+ if(g.pose==='panza'){const o=panzas[Math.sin(t*4)>0?1:0],a=e*1.05*tam;c.drawImage(o,X-23*a,y-31*a,44*a,34*a);return}
  const v={f:0,e:1,d:2,i:3}[g.v],col=g.haz==='anda'?[0,1,2,3][Math.floor(g.paso)%4]:g.feliz>0||g.ojos==='feliz'?7:g.ojos==='cerrados'||g.ciego<0?6:Math.sin(t*2.1)>.3?4:Math.sin(t*2.1)<-.3?5:0;
  if(g.pose==='caja'){const b=e*tam;c.drawImage(hoja,col*44,0,44,36,X-22*b,y-34*b+(g.asoma||0)*b,44*b,36*b);const m=g.sobre?.m;if(m){const q=med('cajad');c.imageSmoothingEnabled=true;const[x,z]=centro(m);sprite(c,'piso/m/cajad',q.m[0],x,0,z)}return}
  const b=e*tam,ap=g.aplasta||0;c.drawImage(hoja,col*44,v*54,44,54,X-22*b*(1+ap),y-52.5*b*(1-ap),44*b*(1+ap),54*b*(1-ap))};
@@ -102,11 +103,11 @@ const SITIO={ventana:{x:2.0,y:.95,z:.62,v:'e',pose:'',t:[8,16],hace:'ventana'},f
  pretil:{x:5.2,y:1.05,z:-.02,v:'e',pose:'',t:[10,18],hace:'tejados'},palomar:{x:1.25,y:2.38,z:.45,v:'f',pose:'',t:[7,13],hace:'palomar'}};
 const VAN={estudio:[['ventana',1.6],['nevera',.7],['fregadero',0]],cuarto:[['banco',1.2],['mira',1.5],['armario',.8]],azotea:[['pretil',2],['palomar',1.3]]};
 const sube=(n,luego)=>{const u=SITIO[n];ve(u.x,1.35,()=>brinca(u.x,u.y,u.z,()=>{g.sobre={dz:.05};g.haz='usa';g.t=0;g.dura=azar(...u.t);g.obj=null;g.uso=u;g.sitio=n;g.pose=u.pose;g.v=u.v;g.ojos=u.pose==='bola'?'cerrados':'';Usos.empieza(u.hace,null,g);luego?.()}))};
-const decide=()=>{g.llevado=0;ocupa();if(window.Amigos?.fijo())return;const l=[],q=(w,f)=>w>0&&l.push([w,f]),n=S.nec,cu=de('cuenco');if(modo.panel){q(2,()=>quieto(3));q(1,()=>ve(azar(.6,AN-.6),azar(1.5,LA-.5)))}else{
+const decide=()=>{g.llevado=0;if(g.pose==='panza'){g.pose='';g.ojos=''}ocupa();if(window.Amigos?.fijo())return;const l=[],q=(w,f)=>w>0&&l.push([w,f]),n=S.nec,cu=de('cuenco');if(modo.panel){q(2,()=>quieto(3));q(1,()=>ve(azar(.6,AN-.6),azar(1.5,LA-.5)))}else{
  if(cu&&n.ham<70&&S.lleno>0)q(n.ham<45?30:8,()=>come(cu));if(cu&&n.ham<40&&S.lleno<=0)q(3,()=>pide(cu));
- for(const m of S.piso.m)if(!m.emb)for(const u of TODO[m.n].usos||[]){let w=u.w;if(u.hace==='duerme')w*=n.ene<35?6:n.ene<65?1.4:.35;if(u.hace==='tele'&&!m.on)w*=.12;if(['sofa','caja'].includes(u.hace)&&n.ani<50)w*=1.3;w*=window.Alma?.gusto?.(m.n,u.hace,m)??1;q(w,()=>usa(m,u))}
+ for(const m of S.piso.m)if(!m.emb)for(const u of TODO[m.n].usos||[]){let w=u.w;if(u.hace==='duerme')w*=n.ene<35?6:n.ene<65?1.4:.35;if(u.hace==='tele'&&!m.on)w*=.12;if(['sofa','caja'].includes(u.hace)&&n.ani<50)w*=1.3;w*=(window.Alma?.gusto?.(m.n,u.hace,m)??1)*Caracter.gusto(m.n,u.hace);q(w,()=>usa(m,u))}
  for(const[s,p]of VAN[S.sala]||VAN.estudio)q(s==='fregadero'?n.ene<60?.7:.15:s==='banco'&&n.ene<60?p*2:p,()=>sube(s));
- q(2.4,()=>ve(azar(.5,AN-.5),azar(1.6,LA-.4)));q(1.3,()=>quieto(azar(2,5)));q(.8,()=>{quieto(2.4);g.haz='lame';g.ojos='cerrados';g.v='f'});if(n.ene>55)q(.5,()=>loco());window.Humor?.hace(q,Piso);window.Trastos?.hace(q);window.Amigos?.hace(q)}
+ q(2.4,()=>ve(azar(.5,AN-.5),azar(1.6,LA-.4)));q(1.3,()=>quieto(azar(2,5)));q(.8,()=>{quieto(2.4);g.haz='lame';g.ojos='cerrados';g.v='f'});if(n.ene>55)q(.5,()=>loco());window.Humor?.hace(q,Piso);window.Caracter?.hace(q,Piso);window.Trucos?.hace(q,Piso);window.Trastos?.hace(q);window.Amigos?.hace(q)}
  let s=Math.random()*l.reduce((a,b)=>a+b[0],0);for(const[w,f]of l)if((s-=w)<=0)return f();quieto()};
 // La carrera de las once, a cualquier hora
 const loco=(n=5)=>{S.nec.ene=Math.max(8,S.nec.ene-.7);S.nec.hig=Math.max(6,S.nec.hig-.5);if(n<1){quieto(2);Sonido.miau(1);return}g.prisa=2.6;ve(azar(.5,AN-.5),azar(1.6,LA-.4),()=>loco(n-1))};
@@ -132,13 +133,13 @@ const gatoPaso=dt=>{g.ciego-=dt;if(g.ciego<-.13)g.ciego=azar(2,5.5);g.feliz=Math
 const rastro=()=>{const r=S.gato.lleva?.ras,p=r&&Gatos.ROPA[r];if(p)suelta(r,g.x,.05,g.z,1,{c:elige(p.c),v:.2,an:.4})};
 /* ---------- Lo que dice ---------- */
 const globo={t:0};const di=(txt,s=2.8)=>{if(window.Otros?.l.some(a=>a.dicho>0))return;window.Amigos?.dice(txt);const e=$('globo');e.textContent=txt;globo.t=s+txt.length*.025;e.classList.remove('v');void e.offsetWidth;e.classList.add('v')};
-const globoEn=()=>{if(globo.t<=0)return;const e=$('globo'),al=g.pose==='bola'?.8:g.pose==='caja'?1.15:1.6,[X,Y]=g.cogido?[g.px,g.py-10]:px(g.x,g.y,g.z).map((v,i)=>i?v-(al+(g.alza||0)*CF)*k*(Gatos.raza(S.gato).tam||1):v),a=e.offsetWidth/2+8,x=lim(X,a,w-a);e.style.transform=`translate(${Math.round(x-a+8)}px,${Math.round(Math.max(70,Y-e.offsetHeight-14))}px)`;e.style.setProperty('--dx',Math.round(lim(X-x,-a+26,a-26))+'px')};
+const globoEn=()=>{if(globo.t<=0)return;const e=$('globo'),al=g.pose==='bola'||g.pose==='panza'?.8:g.pose==='caja'?1.15:1.6,[X,Y]=g.cogido?[g.px,g.py-10]:px(g.x,g.y,g.z).map((v,i)=>i?v-(al+(g.alza||0)*CF)*k*(Gatos.raza(S.gato).tam||1):v),a=e.offsetWidth/2+8,x=lim(X,a,w-a);e.style.transform=`translate(${Math.round(x-a+8)}px,${Math.round(Math.max(70,Y-e.offsetHeight-14))}px)`;e.style.setProperty('--dx',Math.round(lim(X-x,-a+26,a-26))+'px')};
 /* ---------- Tocar ---------- */
 const lz=document.createElement('canvas');lz.width=lz.height=1;const lc=lz.getContext('2d',{willReadFrequently:true});
 const toca=(ruta,q,X,Y,x,z)=>{const i=img(ruta);if(!i)return false;const[a,b,al,ox,oy]=q.length===5?q:[0,...q],[A,B]=px(x,0,z),e=U/k,u=(X-A)*e+ox,v=(Y-B)*e+oy;if(u<0||v<0||u>=b||v>=al)return false;lc.clearRect(0,0,1,1);lc.drawImage(i,a+u|0,v|0,1,1,0,0,1,1);return lc.getImageData(0,0,1,1).data[3]>190};
 const que=(X,Y,solo)=>{if(!solo&&window.Paloma?.toca(X,Y))return{pal:1};
  if(!solo)for(const x of extra){const f=x.toca?.(X,Y,k);if(f)return{ex:f}}
- if(!solo&&S.gato&&!g.fuera){const[a,b]=px(g.x,g.y,g.z),al=(g.pose==='bola'?.9:1.5)*k;if(Math.abs(X-a)<k*.55+6&&Y<b+10&&Y>b-al-8)return{gato:1}}
+ if(!solo&&S.gato&&!g.fuera){const[a,b]=px(g.x,g.y,g.z),al=(g.pose==='bola'||g.pose==='panza'?.9:1.5)*k;if(Math.abs(X-a)<k*.55+6&&Y<b+10&&Y>b-al-8)return{gato:1}}
  {const a=!solo&&window.Otros?.toca(X,Y,k);if(a)return{otro:a}}
  const l=S.piso.m.map(m=>({m,z:plano(m)?-1:centro(m)[1]})).sort((a,b)=>b.z-a.z);for(const{m}of l){const n=m.emb?'cajac':m.n,q=med(n).m;if(toca('piso/m/'+n,q[m.emb?0:m.g%q.length],X,Y,...centro(m)))return{m}}
  if(solo)return{};const Q=sa();for(const n of[...Q.pie.map(q=>q[0]),...Q.pared,...(Q.ven?['ventana']:[])]){const q=ME.fijos[n];if(toca('piso/f/'+n,q.slice(1),X,Y,n==='ventana'?Q.ven:q[0],0)){if(n==='cocina'){const x=mundo(X,Y)[0];return{f:x>2.72?'radio':x>1.95?'grifo':'olla'}}return{f:n}}}
