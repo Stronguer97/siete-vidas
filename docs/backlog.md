@@ -84,7 +84,11 @@ En este orden:
    - **Dormir:** a oscuras, el doble de rápido. A veces sueña con lo que se le va a antojar. Si sales, sigue durmiendo en su cama.
    - **Unas cosas tiran de otras:** jugar cansa, da hambre y ensucia; dormir da hambre; comer mancha.
    - **En la gloria:** con todo bien a la vez, los minijuegos dan un cuarto más.
-3. **Viene gente a casa:** visitas con opinión, regalos inútiles y pisos con estilo.
+3. **Viene gente a casa.** Hecha, falta que la pruebe.
+   - **Visitas:** cada 8 a 14 minutos de juego llaman a la puerta y se abre tocando el felpudo. Si no se abre, se van sin más. Vienen Levi, Lumiere, Nami, Nobara, Isa o un vecino, nunca la misma raza que tu gato. Miran cuatro muebles, opinan, se sientan y ponen nota.
+   - **La nota** son de 1 a 5 sardinas: una de salida y una por cada cosa que le gusta a esa visita. Sacarle algo de picar suma otra. Da 5 bigotes y 5 más por sardina. Al tocar a la visita se le puede preguntar qué le gusta.
+   - **Regalos inútiles:** 18, sin repetir. El primero viene con la vitrina, y completarla da 200.
+   - **Pisos con estilo:** nueve títulos por combinar muebles, con 60 bigotes la primera vez. Las pistas están en Decorar, en la pestaña Estilos.
 4. **Visitas por wifi.**
 
 ## Más adelante
@@ -92,9 +96,6 @@ En este orden:
 **Detalle de la segunda versión**
 
 - **Visitas por wifi** (idea de Gabriel): dos móviles en la misma red, sin servidor. Los gatos juegan juntos y el tuyo vuelve con un recuerdo y cotilleos. Vuelve siempre, aunque se corte la conexión. Los dos necesitan Android y el juego abierto (los amigos de Gabriel tienen Android); Android pide un permiso y algunas wifis públicas no lo permiten. Hay que probarlo con dos móviles.
-- **Visitas con opinión:** Levi, Nami y los demás vienen según lo que tengas en casa, y critican.
-- **Regalos inútiles:** un botón o un calcetín ajeno, que se coleccionan en una vitrina.
-- **Pisos con estilo:** si combinas muebles, el piso recibe un título.
 
 **Después**
 

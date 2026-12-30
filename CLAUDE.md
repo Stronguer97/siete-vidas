@@ -21,7 +21,7 @@ Cuidas a tu gato y decoras su piso. Del género de Pou, pero decorar pesa tanto 
 
 ## Cómo está hecho
 
-- `www/` es el juego: canvas 2D y JavaScript sin librerías ni compilación. `nucleo.js` guarda la partida y mueve las escenas (`Juego.E`: portada, piso, cerca, estante y latas); `piso.js` es el piso y el gato que anda solo; `vida.js`, necesidades y lo que hace cada mueble; `humor.js`, su humor y lo que cansa jugar; `cerca.js`, cuidarlo; `decorar.js`, `ropero.js` y `estante.js`, lo que dicen; `latas.js`, el otro minijuego y el menú de jugar; `capricho.js`, los tres encargos del día; `paloma.js`, la que entra a robar; `alma.js`, manías y «mientras no estabas»; `novedades.js`, el actualizador.
+- `www/` es el juego: canvas 2D y JavaScript sin librerías ni compilación. `nucleo.js` guarda la partida y mueve las escenas (`Juego.E`: portada, piso, cerca, estante y latas); `piso.js` es el piso y el gato que anda solo; `vida.js`, necesidades y lo que hace cada mueble; `humor.js`, su humor y lo que cansa jugar; `cerca.js`, cuidarlo; `decorar.js`, `ropero.js` y `estante.js`, lo que dicen; `latas.js`, el otro minijuego y el menú de jugar; `capricho.js`, los tres encargos del día; `paloma.js`, la que entra a robar; `otros.js`, los demás gatos que andan por el piso; `visitas.js`, quién llama y qué opina; `regalos.js`, la vitrina; `estilos.js`, los títulos del piso; `alma.js`, manías y «mientras no estabas»; `novedades.js`, el actualizador.
 - `catalogo.js` tiene nombres, precios y usos de los muebles. `frases.js`, lo que dice el gato.
 - `arte/` dibuja los muebles: `sh arte/generar.sh` rehace `www/img` y `www/medidas.js`. El icono, con `node arte/icono.js`.
 - Al subir a `main` se publica una versión, y el mensaje del commit sale como novedades: escríbelo para quien juega. Los cambios que solo tocan `.md` o `arte/` no publican.
@@ -33,6 +33,6 @@ Cuidas a tu gato y decoras su piso. Del género de Pou, pero decorar pesa tanto 
 - Publica siempre cada versión sin preguntarle: solo puede ver lo hecho una vez publicado.
 - No programa: explica las decisiones en lenguaje llano y breve.
 - Decide viendo. Enséñale imágenes o algo que pueda tocar, con varias opciones.
-- Pregunta todo junto al principio. Con el visto bueno a una etapa, avanza sin parar a preguntar en cada paso.
-- Una etapa cada vez. Si pide algo de otra etapa, apúntalo en el backlog y recuérdaselo.
+- Pregunta todo junto al principio. No pares a preguntar en cada paso.
+- Una etapa cada vez, pero sin parar entre ellas ni pedirle permiso para seguir: publica y empieza la siguiente (30-12-2026). Si pide algo de otra etapa, apúntalo en el backlog y recuérdaselo.
 - De la técnica del casino (Capacitor, PixiJS, APK con GitHub Actions y botón Actualizar) se puede copiar lo que sirva: su repositorio es público.

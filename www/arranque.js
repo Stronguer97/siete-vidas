@@ -2,7 +2,7 @@
 {
 const{$,S,ico,IC,guarda}=Juego,R=document.documentElement;
 $('bAtras').innerHTML=ico(IC.atras);$('bAj').innerHTML=ico(IC.tuerca);
-$('barras').innerHTML=Juego.NEC.map(([k,n,c])=>`<div>${n}<span><i data-n="${k}" style="background:${c}"></i></span></div>`).join('')+'<div class="todo" id="humT"></div><div class="todo"><div id="nivT"></div><span><i id="nivB" style="background:#5cf08a"></i></span></div><div class="todo" id="mans"></div>';
+$('barras').innerHTML=Juego.NEC.map(([k,n,c])=>`<div>${n}<span><i data-n="${k}" style="background:${c}"></i></span></div>`).join('')+'<div class="todo" id="humT"></div><div class="todo" id="estT" hidden></div><div class="todo"><div id="nivT"></div><span><i id="nivB" style="background:#5cf08a"></i></span></div><div class="todo" id="mans"></div>';
 Juego.nombre=()=>$('bNom').textContent=S.gato?Gatos.nombre(S.gato):'Siete Vidas';Juego.nombre();Juego.marcador();
 const barras=v=>{const e=$('barras');e.hidden=!v;$('bNom').setAttribute('aria-expanded',!!v);if(v)Juego.barras()};
 $('bNom').onclick=()=>{if(!S.gato||Piso.modo.panel)return;Sonido.toque();barras($('barras').hidden)};

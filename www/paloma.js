@@ -2,7 +2,7 @@
 window.Paloma=(()=>{
 const{S,$,azar,elige,lim,ease,guarda}=Juego,g=Piso.g,VEN=[2.3,1.35,.35];
 const a={on:0,f:'',x:0,y:0,z:0,t:0,v:1,pl:0,bot:0,de:null,a:null,d:1,luego:null,gato:0};let esp=azar(45,80);
-const puede=()=>S.guia>=3&&!S.queja&&!Piso.modo.panel&&!g.cogido&&!g.fuera&&S.persiana<.5&&!$('dlg').open;
+const puede=()=>S.guia>=3&&!S.queja&&!Piso.modo.panel&&!g.cogido&&!g.fuera&&S.persiana<.5&&!$('dlg').open&&!window.Visitas?.ocupada()&&!Juego.enRed;
 const vuela=(x,y,z,luego,al=.7)=>{const d=Math.hypot(x-a.x,z-a.z);a.f='vuela';a.t=0;a.de=[a.x,a.y,a.z];a.a=[x,y,z];a.d=.45+d*.17;a.al=al;a.luego=luego;if(Math.abs(x-a.x)>.1)a.v=x>a.x?1:-1;Sonido.pasada()};
 const cuenco=()=>{const m=Piso.de('cuenco');return m?Piso.centro(m):[3.5,5]};
 const entra=()=>{Object.assign(a,{on:1,x:VEN[0],y:VEN[1],z:VEN[2],pl:0,bot:0,gato:1.2,rob:0,vis:0});if(window.Alma){Alma.pal.v=0;Alma.pal.t=azar(50,90)}Piso.ocupa();const[x,z]=cuenco(),q=Piso.libre(x+azar(-1.5,1.5),z+1.4)||[3.5,6];Sonido.paloma();Juego.vibrar([20,40,20]);Piso.di(elige(['¡Ha entrado! ¡Está dentro!','Eso no es una visita. Es un robo.','¡La paloma! ¡En MI casa!']));vuela(q[0],0,q[1],anda,.5);if(!S.pistas.paloma){S.pistas.paloma=1;setTimeout(()=>Juego.aviso('¡La paloma viene a por el pienso! Tócala para espantarla',4200),900)}};
