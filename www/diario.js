@@ -19,6 +19,10 @@ const lejos=a=>Math.hypot(a.x-g.x,a.z-g.z),MO={
  peces:['La carta','Mirando el acuario',()=>g.haz==='usa'&&g.obj?.n==='ocio3'],
  venta:['Asuntos exteriores','Mirando por la ventana',()=>g.haz==='usa'&&g.sitio==='ventana'&&g.y>.8&&g.z<1],
  bola:['Once horas','Hecho una bola',()=>g.pose==='bola'],
+ pan:['Recién hecho','Hecho un pan',()=>g.pose==='pan'],
+ estira:['Elástico','Estirándose',()=>g.pose==='estira'],
+ acecha:['El gran cazador','Al acecho, justo antes de saltar',()=>g.pose==='acecha'],
+ bosteza:['Todos los dientes','En pleno bostezo',()=>g.pose==='bosteza'],
  lluvia:['Tarde de lluvia','Un día que llueva',()=>Cielo.llueve()&&S.persiana<.5]};
 let F=null;const fotos=()=>{if(!F){try{F=JSON.parse(localStorage.getItem(LL)||'{}')}catch{F={}}if(!F||typeof F!=='object')F={}}return F},pon=(k,u)=>{fotos()[k]=u;try{localStorage.setItem(LL,JSON.stringify(F))}catch{delete F[k]}},alb=()=>S.album??=[];
 let ya=0;const saca=()=>{if(!S.gato||Juego.viva!=='piso'||$('dlg').open||g.fuera||performance.now()-ya<500)return;ya=performance.now();const l=Object.keys(MO).filter(k=>MO[k][2]()),k=l.find(k=>!alb().includes(k))||l[0]||'',nueva=k&&!alb().includes(k);
@@ -29,7 +33,7 @@ const muestra=(k,u,t,n)=>{Juego.ventana(`<h2 id="dt">${k?MO[k][0]:elige(['Ha sal
 const album=()=>{const a=alb();Juego.ventana(`<h2 id="dt">Álbum</h2><p>${a.length} de ${Object.keys(MO).length} momentos. Para hacer una foto, toca la cámara cuando lo pilles.</p><div class="alb">${Object.entries(MO).map(([k,m])=>a.includes(k)&&fotos()[k]?`<button data-k="${k}"><img src="${fotos()[k]}" alt=""><b>${m[0]}</b></button>`:`<div><i>?</i><span>${m[1]}</span></div>`).join('')}</div>`);$('dlg').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{Sonido.toque();const k=b.dataset.k;Juego.ventana(`<h2 id="dt">${MO[k][0]}</h2><div class="pola"><img src="${fotos()[k]}" alt=""><i>${esc(Gatos.nombre(S.gato))}</i></div><button class="px" id="fV">Volver al álbum</button>`);$('fV').onclick=()=>{Sonido.toque();album()}})};
 /* ---------- Tu nota como humano ---------- */
 const sem=()=>S.sem??={ini:Date.now(),c:{},dias:[],n:0};
-const apunta=(k,n=1)=>{const s=sem();s.c[k]=(s.c[k]||0)+n;const d=hoy();if(!s.dias.includes(d))s.dias.push(d)};
+const apunta=(k,n=1)=>{if(['compra','nota','foto'].includes(k))window.Memorias?.apunta(k,n);const s=sem();s.c[k]=(s.c[k]||0)+n;const d=hoy();if(!s.dias.includes(d))s.dias.push(d)};
 const AS=[['Cocina',c=>(c.come||0)/9,['Las latas las abre. Algo es algo.','Correcto. Repite plato.','Buen servicio. Cuchara limpia.','Estrella a la mejor sardina.']],
  ['Caricias',c=>(c.mimo||0)/28,['Tiene manos. No consta su uso.','Va por buen camino. El camino es la barbilla.','Conoce las zonas. Respeta la barriga.','Doctorado en orejas.']],
  ['Higiene',c=>(c.bana||0)/4,['Me he lavado yo. Como siempre.','Un baño. No hablaré de ello.','Toalla templada. Se agradece.','Huelo mejor que el casero.']],

@@ -4,7 +4,7 @@ const{S,$,lim,azar,elige,noche,guarda,esc}=Juego,g=Piso.g;
 /* ---------- Las voces ---------- */
 // valor: si planta cara. trato: cuánto busca que lo toquen. curio: cuánto mete el hocico
 const TIPO={
- digno:{n:'Con mucha dignidad',d:'Cree que trabajas para él, y no le falta razón.',c:'Acarícialo donde pida.',v:.5,t:.5,q:.5},
+ digno:{n:'Con mucha dignidad',d:'Cree que trabajas para {él|ella}, y no le falta razón.',c:'Acarícialo donde pida.',v:.5,t:.5,q:.5},
  chulo:{n:'Valentía y chulería',d:'No teme a nada. Se lo cuenta a todo el mundo.',c:'Caricias con ganas: si vas despacio, se aburre.',v:.95,t:.5,q:.5},
  tonto:{n:'Todo amor, pocas luces',d:'Te quiere muchísimo. No sabe muy bien quién eres.',c:'Le vale cualquier sitio. Hasta la barriga.',v:.5,t:1,q:.4},
  miedoso:{n:'Mucho miedo y más cariño',d:'Se asusta de todo, y entonces te busca.',c:'Muy despacio. Un gesto brusco y se encoge.',v:.1,t:.9,q:.3},
@@ -20,22 +20,22 @@ chulo:{
  cuenco:['Cuenco vacío. Alguien va a dar explicaciones.','He mirado el cuenco. El cuenco ha apartado la vista. Está vacío.'],
  suelto:['Buen aterrizaje. Mío, no tuyo.','¿Has visto qué porte, ahí colgando?'],
  hola:['Mira quién viene a verme. Normal.','Todo controlado por aquí. De nada.','Pasa, pasa. Estás en mi casa.','Te he dejado entrar. Que no se diga.'],
- ham:['Un campeón no se mantiene solo.','Este cuerpo gasta. Tráeme algo.','Tengo hambre de ganador.'],
+ ham:['{Un campeón|Una campeona} no se mantiene solø.','Este cuerpo gasta. Tráeme algo.','Tengo hambre de {ganador|ganadora}.'],
  ene:['No tengo sueño. Descanso los ojos de uno en uno.','Hasta los mejores echan la siesta. Sobre todo los mejores.'],
  hig:['No es suciedad. Es experiencia.','Esto que huele es carácter.'],
  ani:['Me aburro. Tráeme a alguien a quien ganar.','Aquí falta acción. O público.'],
  bien:['Me he visto en el horno. Qué barbaridad.','Hoy he ganado a la escoba. Otra vez.','El barrio duerme tranquilo gracias a mí.','Si alguien pregunta, esa marca del sofá es una firma.','He retado a la lavadora. No ha salido.'],
  noViene:['Yo no voy. A mí se viene.','Ahora mismo tengo una pose.'],
  mimo:['Dale. Que no soy de cristal.','Eso. Con ganas.','Te estás luciendo. Casi como yo.'],
- lleno:['Lleno. Pero lo dejas ahí y ya hablaremos.'],
+ lleno:['Llenø. Pero lo dejas ahí y ya hablaremos.'],
  come:['Ni me ha durado. Yo gano hasta comiendo.','Rival fácil.'],
  bano:['Agua a mí. A MÍ.','Entro porque quiero. Que conste en acta.'],
- limpio:['Más guapo, imposible. Bueno, mañana.','Brillo. Que se aparte la lámpara.'],
+ limpio:['Más guapø, imposible. Bueno, mañana.','Brillo. Que se aparte la lámpara.'],
  juego:['¿Lo has grabado?','Cero esfuerzo. Bueno, un poco. No lo cuentes.'],
  caza:['¡A la primera! No cuentes las otras.','Reflejos. Se tienen o no se tienen.'],cazaBien:['¡Eso es técnica, y no la tuya!'],
  cansado:['Hoy descanso, para que los demás tengan opciones.'],
  dormido:['He soñado que perdía. Una pesadilla rarísima.'],
- enfado:['No estoy enfadado. Estoy decepcionado, que impone más.'],
+ enfado:['No estoy enfadadø. Estoy decepcionadø, que impone más.'],
  alto:['El sitio de siempre: por encima.'],caja:['Mi ring.','Entra solo quien puede. O sea, yo.'],
  cactus:['¿Eso es todo lo que tienes?'],ventana:['La paloma me ha visto y ha hecho como que no.','Que sepan todos que estoy aquí.'],
  cuadro:['Ese es muy guapo. No tanto, pero muy guapo.'],felpudo:['Si vienen a por mí, que hagan cola.'],
@@ -55,7 +55,7 @@ tonto:{
  noViene:['¡Voy! ¿Adónde iba?','¿Era a mí?'],
  mimo:['Ahí. Y ahí. Y ahí también.','No pares, que me caigo de gusto. Me he caído.','¡Eso es mi cuerpo!'],
  barriga:['¡Jijiji! ¡Más!'],patas:['¡Mis zapatos!'],cola:['¡La has encontrado! ¿Dónde estaba?'],
- lleno:['Estoy lleno hasta las orejas. Tócalas.'],
+ lleno:['Estoy llenø hasta las orejas. Tócalas.'],
  come:['¡Ñam! ¿Qué era? Da igual. ¡Ñam!','He masticado y todo.'],
  bano:['¡Agua! ¡Está mojada!','¿Quién ha derretido el suelo?'],
  limpio:['Huelo a jabón. He probado el jabón.','¡Brillo! ¡Me veo en mí!'],
@@ -63,7 +63,7 @@ tonto:{
  caza:['¡La tengo! ¿Qué es?','¡Te quiero, pluma!'],cazaBien:['¡Lo he hecho! ¡Con mis patas!'],
  cansado:['Mis patas se han dormido antes que yo.'],
  dormido:['He soñado que era una tostada. Muy bonito.','¿Ya es ayer?'],
- enfado:['Estoy muy enfadado contigo. ¿Me das un abrazo?'],
+ enfado:['Estoy muy enfadadø contigo. ¿Me das un abrazo?'],
  alto:['¡Qué bajito está todo! ¿Cómo se baja?'],caja:['¡Está oscuro y soy yo!','Me he perdido en la caja. Tiene cuatro esquinas.'],
  cactus:['Le he dado un beso. No le ha gustado.'],ventana:['¡Una paloma! ¡Quiero que sea mi amiga!'],
  cuadro:['¡Hay alguien ahí! ¡Hola! Es muy callado.'],felpudo:['Pone «hola». No, no pone nada. ¡Hola!'],
@@ -148,15 +148,15 @@ borde:{
  cansado:['No. Es una frase completa.'],
  dormido:['Me has despertado con la mirada.'],
  enfado:['Lo tienes todo por escrito. Con copia.'],
- alto:['Aquí no llegas. Por eso me gusta.'],caja:['Ocupado.','Tiene tapa. Ojalá la tuvieras tú.'],
+ alto:['Aquí no llegas. Por eso me gusta.'],caja:['Ocupadø.','Tiene tapa. Ojalá la tuvieras tú.'],
  cactus:['Por fin alguien con quien me entiendo.'],ventana:['La paloma y yo hemos acordado ignorarte.'],
  cuadro:['Qué cara. Y encima enmarcada.'],felpudo:['Que no entre nadie. Tú, porque ya estabas.'],
  bastante:['Se acabó. Has tenido más que nadie.'],extasis:['Ni se te ocurra contarlo.','…Un poco más. Si se lo dices a alguien, lo niego.'],
  olla:['Ni la toques. Sé cómo cocinas.'],nevera:['Medio yogur. Como tu esfuerzo.'],
  tele:['Quita eso. Déjalo.'],rasca:['Imagino que es otra cosa.'],
  _mimoso:['Estoy aquí. No significa nada. Pero estoy aquí.'],_jugueton:['Mueve algo. Rápido. Antes de que me arrepienta.'],_grunon:['Hoy ni respires cerca.'],_tragon:['Lata. Ahora. Y te vas.'],_dormilon:['Apaga la luz. Y a ti, si se puede.']}};
-// Frases habla con la voz del gato que cuidas, y a veces con la de siempre
-{const F=window.Frases,B={...F};for(const k of Object.keys(B))Object.defineProperty(F,k,{enumerable:true,configurable:true,get(){const p=DICE[voz()]?.[k];return p&&Math.random()<.78?p:B[k]}})}
+// Frases habla con la voz del gato que cuidas, y a veces con la de siempre. Lo que acaba de decir se lo calla un rato
+{const F=window.Frases,B={...F};for(const k of Object.keys(B))Object.defineProperty(F,k,{enumerable:true,configurable:true,get(){const v=voz(),p=DICE[v]?.[k],l=v==='digno'?[...B[k],...p||[]]:p&&Math.random()<.85?p:B[k],n=l.filter(t=>!Juego.dichas.includes(t));return n.length?n:l}})}
 const humor=(k,d)=>{const p=DICE[voz()]?.['_'+k];return p&&Math.random()<.6?p:d};
 
 /* ---------- Lo que hace por casa ---------- */
@@ -167,7 +167,7 @@ const investiga=m=>{const[x,z]=Piso.centro(m),[,b]=Piso.talla(m);Piso.ve(x+azar(
 const esconde=()=>{const m=hay('caja');if(m&&g.pose!=='caja')return Piso.usa(m,null,()=>g.dura=Math.max(g.dura,9));Piso.ve(Math.random()<.5?.45:Piso.AN-.45,1.7,()=>{Piso.quieto(7);g.v='e'})};
 const gira=(n=9)=>{Piso.quieto(n*.13+1);let i=0;const f=()=>{if(i++>=n||g.haz!=='quieto'||Juego.viva!=='piso')return;g.v=['f','d','e','i'][i%4];if(i%3===0)Sonido.paso(0,i%4);setTimeout(f,130)};f()};
 const hace=(q,P)=>{const C=c(),v=C.voz,gb=S.guia>=3&&!S.queja;if(!gb)return;
- if(v==='chulo'){q(2.6,()=>P.ve(P.AN/2,azar(4,6.5),()=>{P.quieto(4.5);g.v='f';g.ojos='feliz';P.suelta('chispas',g.x,1.4,g.z,5,{c:'#ffd23f'});if(Math.random()<.6)P.di(elige(['Aquí, dejándome ver.','El suelo me queda bien.','Mi lado bueno. El otro también.','Quieto, que me estás admirando.']))}));q(1,()=>P.sube('ventana',()=>P.di(elige(['¡Este tejado es mío!','¡Baja si te atreves!','Se ha ido un perro. Por mí.']))))}
+ if(v==='chulo'){q(2.6,()=>P.ve(P.AN/2,azar(4,6.5),()=>{P.quieto(4.5);g.v='f';g.ojos='feliz';P.suelta('chispas',g.x,1.4,g.z,5,{c:'#ffd23f'});if(Math.random()<.6)P.di(elige(['Aquí, dejándome ver.','El suelo me queda bien.','Mi lado bueno. El otro también.','Quietø, que me estás admirando.']))}));q(1,()=>P.sube('ventana',()=>P.di(elige(['¡Este tejado es mío!','¡Baja si te atreves!','Se ha ido un perro. Por mí.']))))}
  else if(v==='tonto'){q(2.6,()=>{gira(13);if(Math.random()<.6)P.di(elige(['¡Casi la cojo!','¡Ven aquí, cola!','Corre tanto como yo. Qué raro.']))});q(3,()=>{const[x,z]=frente();P.ve(x,z,()=>{P.quieto(5);g.v='f';g.feliz=2;P.suelta('corazon',g.x,1.3,g.z,2,{c:'#ff3b6c'})})});
   const m=S.piso.m.filter(m=>!m.emb&&!P.plano(m)&&!m.n.startsWith('planta1'));if(m.length)q(1.6,()=>{const o=elige(m),[x,z]=P.centro(o),[,b]=P.talla(o);g.prisa=2.2;P.ve(x,z+b/4+.32,()=>{P.quieto(3);g.v='e';g.aplasta=.3;o.tiembla=.4;Sonido.golpe();P.suelta('chispas',g.x,1.3,g.z,5,{c:'#ffd23f'});P.di(elige(['Perdón, sofá. O lo que seas.','Eso antes no estaba. Lleva ahí un mes.','¡Pum! Ja. ¡Pum!','La puerta está dura hoy.']))})})}
  else if(v==='miedoso'){q(Juego.nivel()<5?3:1.4,()=>{esconde()});q(3,()=>{const[x,z]=frente(.9);P.ve(x,z,()=>{P.quieto(7);g.v='f'})});q(.8,()=>susto(elige(['¿Qué ha sido eso? Ah. Yo.','¡Una sombra! Es la mía. ¿Seguro?','¡Ay! La nevera ha hecho «clac».'])))}

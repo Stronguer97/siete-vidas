@@ -170,3 +170,14 @@ Gabriel pidió el 30-12-2026 hacer todas estas ideas, en este orden, y publicar 
    - **Concurso del barrio:** cada semana, un tema para decorar, y los vecinos votan con mala idea.
    - **Huerto en la azotea:** cultivar es de Campo Miau, así que aquí es una maceta de hierba gatera: un mueble más, sin sembrar ni cosechar. Gabriel puede cambiarlo.
 5. **Juegos de dos por wifi.** Hecho (30-12-2026): el zarpazo, la cuerda, la carrera por los tejados y el escondite, además del ovillo, con marcador por amigo. Los dos necesitan la versión nueva. Falta probarlos con dos móviles de verdad.
+
+### Cuarta versión: ampliar y pulir
+
+Gabriel pidió la noche del 30-12-2026 ampliar lo que hay (animaciones, opciones, diálogos, ropa) mientras duerme. Por este orden, publicando cada parte:
+
+1. **Repaso a fondo.** Jugar varios días simulados, buscar fallos, comprobar que va fluido y medir el ritmo de bigotes.
+2. **Más diálogos.** Frases de cada gato según su carácter, la hora, el tiempo y lo que ha pasado. Más diario y más notas de la vecina.
+3. **Más vida en el gato.** Gestos, posturas y reacciones nuevas con los muebles.
+4. **Más contenido.** Ropa, muebles, regalos, recetas, historias y pasados para los gatos de acogida.
+5. **Orden.** Que todo se encuentre fácil: hay muchas cosas escondidas al tocar su nombre. Incluye «Preguntar a la vecina»: una vez al día, para que el siguiente gato de acogida llegue antes.
+6. **Conversar con el gato.** Cuando dice algo, eliges entre dos o tres respuestas. Contesta según su carácter y lo que ha pasado, y a veces lo recuerda días después.
