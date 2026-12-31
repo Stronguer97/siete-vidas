@@ -6,7 +6,7 @@ const T_={taza:['La taza',dib(()=>{R(3,8,8,9,'#e8305a');R(3,8,8,2,'#ff8fa8');R(1
  reloj:['El despertador',dib(()=>{E(7.5,11,5,5,'#ffd23f');E(7.5,11,3.6,3.6,'#fff6e0');R(7,8,1,4,'#2a1e60');R(7,11,3,1,'#2a1e60');E(4,5,2,1.5,'#e8a030');E(11,5,2,1.5,'#e8a030');R(3,16,2,1,'#8a5a1a');R(10,16,2,1,'#8a5a1a')}),'#ffd23f'],
  bola:['La bola de nieve',dib(()=>{E(7.5,9,5,5,'#9adcf0');E(6,7,1.5,1.5,'#fff');P([[5,13],[7.5,7],[10,13]],'#2fb87a');px(9,7,'#fff');px(5,10,'#fff');px(10,10,'#fff');R(3,14,9,3,'#a24bff')}),'#9adcf0'],
  huevo:['El huevo de cerámica',dib(()=>{E(7.5,11,4,5.5,'#ff9ac0');R(4,10,8,1,'#fff');R(4,13,8,1,'#ffd23f');px(6,7,'#fff')}),'#ff9ac0']};
-const ALT={mesa1:.53,mesa2:.68,mesa3:.71},est=()=>S.tras??={n:0,salva:0,sitio:{}};
+const ALT={mesa1:.53,mesa2:.68,mesa3:.71,mesa4:.78},est=()=>S.tras??={n:0,salva:0,sitio:{}};
 // Un sitio por mesa, y siempre la encimera
 const sitios=()=>[...(Salas.en('estudio')?[{id:'cocina',x:1.8,y:.96,z:.72,gx:2.3,gz:.55,cae:1.35}]:[]),...S.piso.m.filter(m=>ALT[m.n]&&!m.emb).map(m=>{const[x,z]=Piso.centro(m),[a,b]=Piso.talla(m);return{id:m.n,m,x:x+a/8,y:ALT[m.n],z:z+b/4-.16,gx:x-a/8-.08,gz:z,cae:z+b/4+.35}})];
 let act=null,cd=azar(70,130),rotos=[],vuela=[];

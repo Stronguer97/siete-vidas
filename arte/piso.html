@@ -5,6 +5,8 @@
 /* El piso visto desde arriba, a 50 grados. AN × LA metros; el origen es la esquina de atrás a la izquierda. */
 import{H,S,tx,mt,col,bx,pl,cil,suelo,spr,oro,mad,pieza,luz,camara,foto,recorta,guarda,fuera,medidas,exposicion,semilla}from'./taller.js';
 import{MUEBLES,FIJOS,PARED,ZOCALO,SUELO,AZOTEA}from'./muebles.js';
+import{MUEBLES2,PARED2,ZOCALO2,SUELO2}from'./muebles2.js';
+PARED.push(...PARED2);ZOCALO.push(...ZOCALO2);SUELO.push(...SUELO2);
 const U=150,AN=7,LA=12,AL=3.4,gr=50;exposicion(1.12);
 luz(new H.HemisphereLight('#ffffff','#d8b8a8',2.7));
 const sol=new H.DirectionalLight('#fff2e0',1.5);sol.position.set(-7,15,9);sol.castShadow=true;Object.assign(sol.shadow.camera,{left:-9,right:9,top:14,bottom:-14,near:1,far:50});sol.shadow.mapSize.set(4096,4096);sol.shadow.bias=-.0008;sol.shadow.normalBias=.02;luz(sol);
@@ -12,7 +14,7 @@ const cam=camara(gr,U,900,900,450,560),pon=(n,g,o={})=>{const q=recorta(foto([g]
 // Muebles: una tira con sus giros. m = por giro [x, ancho, alto, ox, oy]
 medidas.u=U;medidas.muebles={};medidas.fijos={};
 const tira=l=>{const w=l.reduce((a,q)=>a+q.c.width+2,0),h=Math.max(...l.map(q=>q.c.height)),c=document.createElement('canvas');c.width=w;c.height=h;let x=0;const m=l.map(q=>{c.getContext('2d').drawImage(q.c,x,0);const e=[x,q.c.width,q.c.height,q.ox,q.oy];x+=q.c.width+2;return e});return{c,m}};
-for(const[n,M]of Object.entries(MUEBLES)){const L=[],K=[];semilla(5);const base=pieza(M.f);let hayLuz=false;base.traverse(q=>{if(q.userData.luz)hayLuz=true});
+for(const[n,M]of Object.entries({...MUEBLES,...MUEBLES2})){const L=[],K=[];semilla(5);const base=pieza(M.f);let hayLuz=false;base.traverse(q=>{if(q.userData.luz)hayLuz=true});
  for(let i=0;i<(M.una?1:M.piso?2:4);i++){const g=new H.Group();base.rotation.y=-i*Math.PI/2;g.add(base);const a=recorta(foto([g],cam,{suelo:!M.piso}),450,560);L.push(a);if(hayLuz){const b=recorta(foto([g],cam,{modo:'luz'}),450,560);if(b)K.push(b);else{const c=document.createElement('canvas');c.width=c.height=1;K.push({c,ox:0,oy:0})}}}
  const t=tira(L);guarda('m/'+n,t.c);medidas.muebles[n]={t:M.t,m:t.m};if(hayLuz){const k=tira(K);guarda('m/'+n+'-luz',k.c);medidas.muebles[n].l=k.m}}
 for(const[n,F]of Object.entries(FIJOS)){semilla(5);const g=pieza(F.f),q=recorta(foto([g],cam,{suelo:!F.pared}),450,560);guarda('f/'+n,q.c);medidas.fijos[n]=[F.x,q.c.width,q.c.height,q.ox,q.oy]}

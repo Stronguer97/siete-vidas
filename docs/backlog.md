@@ -175,9 +175,9 @@ Gabriel pidió el 30-12-2026 hacer todas estas ideas, en este orden, y publicar 
 
 Gabriel pidió la noche del 30-12-2026 ampliar lo que hay (animaciones, opciones, diálogos, ropa) mientras duerme. Por este orden, publicando cada parte:
 
-1. **Repaso a fondo.** Jugar varios días simulados, buscar fallos, comprobar que va fluido y medir el ritmo de bigotes.
-2. **Más diálogos.** Frases de cada gato según su carácter, la hora, el tiempo y lo que ha pasado. Más diario y más notas de la vecina.
-3. **Más vida en el gato.** Gestos, posturas y reacciones nuevas con los muebles.
-4. **Más contenido.** Ropa, muebles, regalos, recetas, historias y pasados para los gatos de acogida.
+1. **Repaso a fondo.** Hecho. Jugar varios días simulados, buscar fallos, comprobar que va fluido y medir el ritmo de bigotes.
+2. **Más diálogos.** Hecho. Frases de cada gato según su carácter, la hora, el tiempo y lo que ha pasado. Más diario y más notas de la vecina.
+3. **Más vida en el gato.** Hecho. Gestos, posturas y reacciones nuevas con los muebles.
+4. **Más contenido.** Hecho. 21 muebles, papeles y suelos (varios caros, para tener por qué ahorrar: comprarlo todo cuesta ahora unos 11.000 bigotes), 25 prendas, 14 regalos, 12 recetas, 6 historias, 5 estilos, 5 temas de concurso, y 12 pasados, 5 problemas y 5 casas para los gatos de acogida. Los temas de concurso nuevos entran la semana del 4-1-2027, para no cambiar el que ya estaba en marcha.
 5. **Orden.** Que todo se encuentre fácil: hay muchas cosas escondidas al tocar su nombre. Incluye «Preguntar a la vecina»: una vez al día, para que el siguiente gato de acogida llegue antes.
 6. **Conversar con el gato.** Cuando dice algo, eliges entre dos o tres respuestas. Contesta según su carácter y lo que ha pasado, y a veces lo recuerda días después.

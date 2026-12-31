@@ -1,6 +1,6 @@
 /* Visitas con opinión: llaman a la puerta, miran la casa, critican y a veces dejan un regalo. */
 window.Visitas=(()=>{
-const{S,$,elige,azar,lim,guarda,esc,BI}=Juego,hay=n=>S.piso.m.some(m=>m.n.startsWith(n)&&!m.emb),n3=()=>S.piso.m.filter(m=>/3$/.test(m.n)&&!m.emb).length,on=n=>S.piso.m.some(m=>m.n.startsWith(n)&&m.on&&!m.emb);
+const{S,$,elige,azar,lim,guarda,esc,BI}=Juego,hay=n=>S.piso.m.some(m=>m.n.startsWith(n)&&!m.emb),n3=()=>S.piso.m.filter(m=>Catalogo.lujo(m.n)&&!m.emb).length,on=n=>S.piso.m.some(m=>m.n.startsWith(n)&&m.on&&!m.emb);
 /* Cada uno: aspecto, lo que mira, lo que dice de cada cosa (sí le gusta / no), a qué da puntos */
 const V={
  levi:{G:{de:'levi',lleva:{cab:'chistera',cue:'pajarita',cue2:'chaleco'}},pista:'Lo suyo es el lujo. Muebles caros, papel de teatro y una buena recreativa.',hola:['Pasaba por el barrio. Y por tu nevera.','Bonito felpudo. ¿Es de verdad?'],
@@ -12,7 +12,7 @@ const V={
   di:{cama:['Sábanas bien tirantes. Se agradece.','¿La cama se hace o ya la dais por perdida?'],sofa:['Muy correcto. Ni una pelusa a la vista.','He dejado aquí un pelo blanco. Ahora hay contraste.'],mesa:['Impecable. ¿Me da un recibo?','Hay una huella. No diré de quién.'],luz:['Una luz muy profesional.','Se cobra aparte, la penumbra, ¿no?'],planta:['Recién planchada, la planta.','Tiene una hoja mordida. No señalo a nadie.'],ocio:['Qué moderno. ¿Tiene botón de silencio?','Muy entretenido. Para quien no trabaje.'],gato:['Un mueble con carácter. Y con pelo.','Lo barrería. Con cariño, pero lo barrería.'],alfombra:['Mullida. Diez sobre diez.','¿Esto era de este color?']},
   bien:'Todo en orden. Firme aquí. Es broma. O no.',mal:'Le dejo una bayeta. Simbólica.'},
  nami:{G:{de:'nami',lleva:{cue:'pajarita',cue2:'chaleco'}},pista:'Solo mira lo que se mueve: peces, tele, lava. Y donde haya rascador, se queda.',hola:['¿Qué ha sido eso? ¿Lo has visto? Hola.','Iba corriendo y la puerta estaba aquí.'],
-  va:[()=>['ocio1','ocio3','lampara3'].some(hay),()=>['ocio1','ocio3','lampara3'].filter(hay).length>1,()=>hay('rascador'),()=>hay('caja')],
+  va:[()=>['ocio1','ocio3','lampara3','lampara5','robot'].some(hay),()=>['ocio1','ocio3','lampara3','lampara5','robot'].filter(hay).length>1,()=>hay('rascador'),()=>hay('caja')],
   di:{cama:['Se puede saltar encima. Lo he comprobado.','No se mueve. ¿Está rota?'],sofa:['¡Rebota! ¡Rebota muchísimo!','Me he sentado un segundo. Ha sido larguísimo.'],mesa:['Hay una taza. Había. No, hay. De momento.','Una mesa quieta. Qué pena.'],luz:['¡Una sombra! ¡Es la mía! ¡Corre!','Se enciende y se apaga y se enci…'],planta:['Se ha movido una hoja. La he visto.','Te estoy vigilando, planta.'],ocio:['¡Peces! ¡O interferencias! ¡Me da igual!','He estado mirando mi reflejo. Es rapidísimo.'],gato:['¡Arriba! ¡Abajo! ¡Arriba!','Lo he subido en dos segundos. Bajar ha sido peor.'],alfombra:['Si corres, se arruga. Mira. Mira.','Resbala poco. Una lástima.']},
   bien:'¡Me lo he pasado…! ¿Qué es eso? ¡Adiós!',mal:'Todo muy quieto. Me voy antes de dormirme.'},
  nobara:{G:{de:'nobara',lleva:{cab:'flor',cue:'panuelo'}},pista:'Le gusta lo vivido: plantas, un cactus con carácter, la radio puesta y el cuenco lleno.',hola:['No te levantes. Ya he visto pisos.','¿Hay leche? Pues empezamos mal.'],
@@ -37,11 +37,11 @@ const llama=()=>{fase='llama';t=0;golpes=1;Sonido.campanilla();Sonido.campanilla
 const entra=k=>{k??=quien();const q=V[k],G=typeof q.G==='function'?q.G():{nombre:'',...q.G};fase='dentro';t=0;Inicio.pista('');Sonido.cerrar();
  const a=Otros.crea(G,{x:Piso.AN/2,z:Piso.LA-.25,v:'e',alfa:1});v={k,q,a,ped:0,pic:0,notas:[],cola:[]};a.toca=()=>charla();
  // Lo que va a mirar: una cosa de cada tipo, con preferencia por lo mejor
- const vis={};for(const m of S.piso.m){const f=!m.emb&&tipo(m);if(f&&q.di[f]&&(!vis[f]||m.n.slice(-1)>vis[f].n.slice(-1)))vis[f]=m}v.cola=Object.values(vis).sort(()=>Math.random()-.5).slice(0,4);
+ const vis={};for(const m of S.piso.m){const f=!m.emb&&tipo(m);if(f&&q.di[f]&&(!vis[f]||Catalogo.TODO[m.n].p>Catalogo.TODO[vis[f].n].p))vis[f]=m}v.cola=Object.values(vis).sort(()=>Math.random()-.5).slice(0,4);
  a.ve(Piso.AN/2,Piso.LA-1.8,()=>{a.v='f';a.quieto(4);a.di(elige(q.hola),2.6);a.sig=sigue;setTimeout(recibe,1500)})};
 // El tuyo va a ver quién es
 const recibe=()=>{const g=Piso.g;if(!v||g.cogido||g.haz==='salta'||g.hondo||Juego.viva!=='piso')return;g.prisa=1.8;Piso.ve(v.a.x-.8,v.a.z-.1,()=>{if(!v)return;Piso.quieto(4);g.v='d';if(!v.a.dicho)Piso.di(elige(v.q.muda?['No habla. Me cae bien.','¿Y esta qué quiere? Ah. Todo.']:['Límpiate las patas.','No toques nada. Yo lo toco todo por ti.','Mira, pero desde ahí.','El sofá está ocupado. Por mí. Luego.']))})};
-const sigue=a=>{if(!v)return;const m=v.cola.shift();if(m&&S.piso.m.includes(m)){a.mira(m,()=>{const f=tipo(m),bien=f&&(/[23]$/.test(m.n)||v.k==='nobara'&&/1$/.test(m.n))&&Math.random()<.85;a.di(v.q.di[f][bien?0:1]);if(bien){a.feliz=1.6;Piso.suelta('corazon',a.x,1.5,a.z,1,{c:'#ff3b6c'})}a.dura=4.4});return}
+const sigue=a=>{if(!v)return;const m=v.cola.shift();if(m&&S.piso.m.includes(m)){a.mira(m,()=>{const f=tipo(m),bien=f&&(Catalogo.TODO[m.n].p>=60||v.k==='nobara'&&Catalogo.TODO[m.n].p<60)&&Math.random()<.85;a.di(v.q.di[f][bien?0:1]);if(bien){a.feliz=1.6;Piso.suelta('corazon',a.x,1.5,a.z,1,{c:'#ff3b6c'})}a.dura=4.4});return}
  if(!v.sienta){v.sienta=1;const s=S.piso.m.filter(m=>!m.emb&&Piso.g.obj!==m&&Catalogo.TODO[m.n].usos?.some(u=>['sofa','alto','tele','arcade','peces','encima','lava'].includes(u.hace)));if(s.length){const m=elige(s),u=Catalogo.TODO[m.n].usos.find(u=>['sofa','alto','tele','arcade','peces','encima','lava'].includes(u.hace));a.usa(m,u,()=>{a.dura=azar(7,10)});return}}
  sale()};
 const nota=()=>Math.min(5,1+v.q.va.filter(f=>f()).length+v.pic);
