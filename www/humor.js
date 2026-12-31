@@ -6,7 +6,7 @@ const H={
  tranquilo:{n:'Tranquilo'},
  mimoso:{n:'Mimoso',quiere:'mimo',d:'Quiere mimos, y sabe dónde.',di:['No es que quiera mimos. Es que tengo hueco.','Pasaba por aquí. Con la cabeza agachada.','Tienes las manos libres. Lo he comprobado.'],si:['Ni una palabra de esto a nadie.','Lo has entendido a la primera. Raro en ti.']},
  jugueton:{n:'Juguetón',quiere:'juego',d:'Tiene ganas de cazar algo.',di:['Algo se ha movido. He sido yo, pero da igual.','Necesito cazar. Lo que sea. Tu zapatilla.','Tengo las patas inquietas.'],si:['He cazado. Ya puedo volver a ser elegante.','Una gran cacería. La contaré mejor de lo que fue.']},
- dormilon:{n:'Dormilón',quiere:'siesta',d:'Se cae de sueño.',di:['Estoy despierto. Más o menos.','El suelo tiene muy buena pinta.','Bosteza. Bostezas tú también, ¿a que sí?'],si:['Esa siesta me la debías.','He descansado de descansar.']},
+ dormilon:{n:'Dormilón',quiere:'siesta',d:'Se cae de sueño.',di:['Estoy despiertø. Más o menos.','El suelo tiene muy buena pinta.','Bosteza. Bostezas tú también, ¿a que sí?'],si:['Esa siesta me la debías.','He descansado de descansar.']},
  tragon:{n:'Tragón',quiere:'comida',d:'Solo piensa en comer.',di:['Alguien ha dicho «lata». He sido yo.','He oído la nevera. Desde dentro de mí.','No es hambre. Es curiosidad por la comida.'],si:['Ahora sí. Ahora te escucho.','Barriga llena, opinión buena.']},
  grunon:{n:'Gruñón',quiere:'soborno',d:'Hoy no quiere que lo toquen. Se le compra con comida de la buena.',di:['Hoy no.','No me mires. Me gastas.','Estoy perfectamente. Vete.'],si:['Esto no arregla nada. Pero trae más.','Acepto tus disculpas en formato sardina.']}};
 const mio=()=>S.hum&&H[S.hum.k]?S.hum:S.hum={k:'tranquilo',t:Date.now()+azar(40,80)*1e3};

@@ -3,15 +3,15 @@ window.Otros=(()=>{
 const{S,$,lim,azar,elige,ease}=Juego,{TODO}=Catalogo,ALTO=1.573,CF=Math.cos(50*Math.PI/180),l=[];
 const crea=(G,o={})=>{const e=document.createElement('div');e.className='globo';$('juego').insertBefore(e,$('aviso'));
  const a={G,x:3.5,y:0,z:11.5,v:'e',paso:0,haz:'quieto',t:0,dura:1,ruta:[],sobre:null,obj:null,pose:'',ojos:'',ciego:3,feliz:0,aplasta:0,alza:0,salto:null,luego:null,prisa:0,dicho:0,hoja:Gatos.hoja(G),bolas:[Poses.bola(G,0),Poses.bola(G,1)],e,tam:Gatos.raza(G).tam||1,...o};
- a.di=(t,s=3)=>{Piso.globoFuera();for(const b of l)if(b!==a){b.dicho=0;b.e.classList.remove('v')}e.textContent=t;a.dicho=s+t.length*.03;e.classList.remove('v');void e.offsetWidth;e.classList.add('v')};
- a.viste=()=>{a.hoja=Gatos.hoja(a.G);a.bolas=[Poses.bola(a.G,0),Poses.bola(a.G,1)]};
- a.quieto=(d=azar(1.5,3.5))=>{a.haz='quieto';a.t=0;a.dura=d;a.ojos=''};
+ a.di=(t,s=3)=>{t=Juego.gen(t,a.G);Piso.globoFuera();for(const b of l)if(b!==a){b.dicho=0;b.e.classList.remove('v')}e.textContent=t;a.dicho=s+t.length*.03;e.classList.remove('v');void e.offsetWidth;e.classList.add('v')};
+ a.viste=()=>{a.panza=null;a.hoja=Gatos.hoja(a.G);a.bolas=[Poses.bola(a.G,0),Poses.bola(a.G,1)]};
+ a.quieto=(d=azar(1.5,3.5))=>{a.haz='quieto';a.t=0;a.dura=d;a.ojos='';if(Poses.CASA[a.pose]&&!a.remoto)a.pose=''};
  a.brinca=(x,y,z,f)=>{const d=Math.hypot(x-a.x,z-a.z);a.salto={de:[a.x,a.y,a.z],a:[x,y,z],t:0,d:.28+d*.12+Math.abs(y-a.y)*.08,al:.35+Math.max(0,y-a.y)*.3,f};a.haz='salta';if(Math.abs(x-a.x)>.2)a.v=x>a.x?'d':'i';Sonido.salto()};
  a.ve=(x,z,f,prisa=0)=>{const va=()=>{const q=Piso.libre(x,z);if(!q)return f?.();const r=Piso.camino(a.x,a.z,...q);if(!r)return a.brinca(q[0],0,q[1],()=>f?f():a.quieto());a.ruta=r;a.haz='anda';a.luego=f;a.prisa=prisa;a.t=0};
   a.obj=null;if(a.sobre||a.y>.05){const q=Piso.libre(a.x,a.z+.6)||[3.5,6];a.sobre=null;a.pose='';a.ojos='';a.brinca(q[0],0,q[1],va)}else{a.pose='';a.ojos='';va()}};
  // Se pone delante de un mueble y lo mira
  a.mira=(m,f)=>{const[cx,cz]=Piso.centro(m),[,b]=Piso.talla(m);a.ve(cx+azar(-.2,.2),cz+b/4+.35,()=>{a.quieto(4);a.v=Math.abs(cx-a.x)>.7?cx>a.x?'d':'i':'e';f?.()})};
- a.usa=(m,u,f)=>{u??=elige(TODO[m.n].usos||[]);if(!u)return f?.();const[cx,cz]=Piso.centro(m),[dx,dz]=Piso.gira(m,u.x,u.z),x=cx+dx,z=cz+dz;const pon=()=>{if(!S.piso.m.includes(m))return a.quieto();a.haz='usa';a.t=0;a.dura=azar(...u.t);a.obj=m;a.pose=u.pose==='bola'||u.pose==='caja'?u.pose:'';a.v=u.pose==='lado'?cx>a.x?'d':'i':u.pose==='e'?'e':'f';a.ojos=a.pose==='bola'?'cerrados':'';f?.()};
+ a.usa=(m,u,f)=>{u??=elige(TODO[m.n].usos||[]);if(!u)return f?.();const[cx,cz]=Piso.centro(m),[dx,dz]=Piso.gira(m,u.x,u.z),x=cx+dx,z=cz+dz;const pon=()=>{if(!S.piso.m.includes(m))return a.quieto();a.haz='usa';a.t=0;a.dura=azar(...u.t);a.obj=m;a.pose=u.pose==='bola'||u.pose==='caja'||u.pose==='panza'?u.pose:u.pose==='f'&&Math.random()<.5?'pan':'';a.v=u.pose==='lado'?cx>a.x?'d':'i':u.pose==='e'?'e':'f';a.ojos=a.pose==='bola'?'cerrados':'';f?.()};
   if(u.y>0){const[,b]=Piso.talla(m),q=Piso.libre(cx,cz+b/4+.3);if(!q)return a.quieto();a.ve(q[0],q[1],()=>a.brinca(x,u.y,z,()=>{a.sobre={m,dz:Math.max(0,cz-z)+.04};pon()}))}else a.ve(lim(x,.25,Piso.AN-.25),lim(z,.25,Piso.LA-.25),pon)};
  a.fuera=()=>{const i=l.indexOf(a);if(i>=0)l.splice(i,1);e.remove()};
  l.push(a);return a};
@@ -24,6 +24,8 @@ const uno=(a,dt)=>{a.ciego-=dt;if(a.ciego<-.13)a.ciego=azar(2,5.5);a.feliz=Math.
 const paso=dt=>{for(const a of[...l])uno(a,dt)};
 const pinta=(c,a,k,t)=>{if(a.oculto)return;const e=ALTO*k/54,[X,Y]=Piso.px(lim(a.x,.42,Piso.AN-.42),a.y,a.z);c.imageSmoothingEnabled=false;c.globalAlpha=.4;c.fillStyle='#1a0830';const s=1-Math.min(.5,a.alza*.4);if(a.pose!=='caja'){c.beginPath();c.ellipse(X,Y,k*.36*s,k*.15*s,0,0,7);c.fill()}c.globalAlpha=a.alfa??1;const y=Y-a.alza*CF*k,b=e*a.tam;
  if(a.pose==='bola'){const q=b*1.02;c.drawImage(a.bolas[Math.sin(t*2+a.tam*9)>0?1:0],X-23*q,y-31*q,44*q,34*q);c.globalAlpha=1;return}
+ if(a.pose==='panza'){const q=b*1.05;c.drawImage(a.panza??=Poses.panza(a.G,0),X-23*q,y-31*q,44*q,34*q);c.globalAlpha=1;return}
+ if(Poses.CASA[a.pose]){const p=a.aplasta;c.drawImage(Piso.casera(a.G,a.pose,a,t),X-30*b*(1+p),y-52.5*b*(1-p),60*b*(1+p),54*b*(1-p));c.globalAlpha=1;return}
  const v={f:0,e:1,d:2,i:3}[a.v],w=Math.sin(t*2.1+2),col=a.haz==='anda'?Math.floor(a.paso)%4:a.feliz>0?7:a.ojos==='cerrados'||a.ciego<0?6:w>.3?4:w<-.3?5:0,p=a.aplasta;
  if(a.pose==='caja'){c.drawImage(a.hoja,col*44,0,44,36,X-22*b,y-34*b,44*b,36*b);Piso.tapaCaja(c)}else c.drawImage(a.hoja,col*44,v*54,44,54,X-22*b*(1+p),y-52.5*b*(1-p),44*b*(1+p),54*b*(1-p));c.globalAlpha=1};
 // Los bocadillos van encima de todo

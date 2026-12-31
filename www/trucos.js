@@ -63,7 +63,7 @@ const postura=()=>{if(!E)return null;const e=E;if(e.f==='piensa')return e.mira?{
 const hace=(q,P)=>{if(S.guia<3||S.queja)return;const l=sabidos();if(!l.length)return;const f=()=>[P.AN/2+azar(-1.2,1.2),P.LA-azar(1.1,1.8)];
  if(sabe('vuelta'))q(.8,()=>{const[x,z]=f();P.ve(x,z,()=>{Caracter.gira(8);if(Math.random()<.6)P.di(elige(['Gratis. Hoy invito yo.','¿Lo has visto? Lo repito cuando quiera. No cuando quieras.']))})});
  if(sabe('muerto'))q(S.nec.ham<55?2.2:.7,()=>{const[x,z]=f();P.ve(x,z-1,()=>{P.quieto(6);g.pose='panza';g.ojos='cerrados';Sonido.plof();P.di(elige(['Qué final tan triste. Una lata lo arreglaría.','Este es mi mejor papel.','Diles que comí poco.']))})});
- if(sabe('pata')&&S.nec.ani<80)q(1,()=>{const[x,z]=f();P.ve(x,z,()=>{P.quieto(4);g.v='f';g.aplasta=-.1;P.di(elige(['Pata. Ahora te toca a ti.','He dado la pata yo solo. Eso se paga.']))})})};
+ if(sabe('pata')&&S.nec.ani<80)q(1,()=>{const[x,z]=f();P.ve(x,z,()=>{P.quieto(4);g.v='f';g.aplasta=-.1;P.di(elige(['Pata. Ahora te toca a ti.','He dado la pata yo solø. Eso se paga.']))})})};
 // Si sabe abrir la puerta, no te espera
 const portero=()=>sabe('abre')&&!S.queja&&!g.cogido&&g.haz!=='salta'&&Juego.viva==='piso'&&!$('dlg').open&&voz()!=='miedoso';
 const ficha=()=>{const l=KS.filter(q=>val(q)>0);return`<h3>Trucos</h3>${l.length?`<ul class="ges">${l.map(q=>`<li class="${sabe(q)?'ok':''}"><b>${T_[q].n}</b>${sabe(q)?'Se lo sabe. Lo hace casi siempre que quiere.':val(q)>55?'Le va saliendo.':'Está en ello.'}</li>`).join('')}</ul>`:'<p>Ninguno todavía. Tócalo, y en Jugar elige Trucos.</p>'}`};

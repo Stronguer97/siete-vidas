@@ -2,6 +2,9 @@
 window.Juego=(()=>{
 const $=i=>document.getElementById(i),D=$('dlg'),raiz=document.documentElement,KEY='sietevidas1';
 const N=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:'always'}),BI=n=>`${N(n)} ${Math.abs(n)===1?'bigote':'bigotes'}`,hoy=(d=new Date())=>d.toLocaleDateString('sv');
+// Los gatos hablan en masculino o en femenino: en los textos, ø es la o o la a, y {uno|una} elige
+const ella=G=>!!G&&(G.de==='mio'?G.vidas_ella===1:!!G.de&&G.de!=='levi'),gen=(t,G=S.gato)=>typeof t==='string'?t.replace(/ø/g,ella(G)?'a':'o').replace(/\{([^{}|]*)\|([^{}|]*)\}/g,(m,a,b)=>ella(G)?b:a):t;
+const dichas=[],recuerda=t=>{dichas.push(t);if(dichas.length>30)dichas.shift()};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),lim=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),azar=(a,b)=>a+Math.random()*(b-a),elige=a=>a[Math.random()*a.length|0],ease=k=>k*k*(3-2*k),pausa=ms=>new Promise(r=>setTimeout(r,ms));
 const suave=matchMedia('(prefers-reduced-motion:reduce)');
 
@@ -34,7 +37,7 @@ const sacude=b=>{Sonido.no();if(!b)return;b.classList.remove('vibra');void b.off
 
 /* ---------- Ventanas ---------- */
 let job=0,alCerrar=null;
-const ventana=(h,cierra,o={})=>{alCerrar=cierra||null;D.className=o.clase||'';D.dataset.fija=o.fija?1:'';D.innerHTML=(o.fija?'':'<button class="x" data-x aria-label="Cerrar">×</button>')+h;D.querySelectorAll('canvas[data-s]').forEach(c=>pinta(c,Dibujos.simbolo(c.dataset.s)));if(!D.open)D.showModal();D.scrollTop=0;return D};
+const ventana=(h,cierra,o={})=>{h=gen(h);alCerrar=cierra||null;D.className=o.clase||'';D.dataset.fija=o.fija?1:'';D.innerHTML=(o.fija?'':'<button class="x" data-x aria-label="Cerrar">×</button>')+h;D.querySelectorAll('canvas[data-s]').forEach(c=>pinta(c,Dibujos.simbolo(c.dataset.s)));if(!D.open)D.showModal();D.scrollTop=0;return D};
 const cierra=()=>{if(D.open)D.close()};
 // Al levantar el dedo, el móvil manda además un clic a lo que haya debajo. Si lo que acaba de salir no es lo que se pulsó, ese clic no cuenta
 let abajo=null,alza=0;addEventListener('pointerdown',e=>{abajo=e.target},true);for(const n of['pointerup','pointercancel'])addEventListener(n,()=>alza=performance.now(),true);
@@ -43,7 +46,7 @@ D.addEventListener('click',e=>{if(e.target===D&&!D.dataset.fija||e.target.closes
 D.addEventListener('cancel',e=>{if(D.dataset.fija)e.preventDefault()});
 D.addEventListener('close',()=>{job++;Sonido.cerrar();const f=alCerrar;alCerrar=null;f?.()});
 // Aviso corto que se va solo
-let avT=0;const aviso=(t,ms=2600)=>{const e=$('aviso');e.textContent=t;e.classList.remove('v');void e.offsetWidth;e.classList.add('v');clearTimeout(avT);avT=setTimeout(()=>e.classList.remove('v'),ms)};
+let avT=0;const aviso=(t,ms=2600)=>{t=gen(t);const e=$('aviso');e.textContent=t;e.classList.remove('v');void e.offsetWidth;e.classList.add('v');clearTimeout(avT);avT=setTimeout(()=>e.classList.remove('v'),ms)};
 
 /* ---------- Imágenes ---------- */
 const I={};const carga=n=>I[n]?.p||(I[n]={},I[n].p=new Promise(r=>{const i=new Image;i.onload=()=>{I[n].i=i;r(i)};i.onerror=()=>r(null);i.src=`img/${n}.webp`})),img=n=>{if(!I[n])carga(n);return I[n].i};
@@ -52,10 +55,10 @@ const I={};const carga=n=>I[n]?.p||(I[n]={},I[n].p=new Promise(r=>{const i=new I
 const L=$('lienzo'),c=L.getContext('2d',{alpha:false}),E={};let viva='',an=0,al=0,dp=1,antes=0,mano=false;
 const mide=()=>{an=L.clientWidth;al=L.clientHeight;dp=Math.min(devicePixelRatio||1,2.5);L.width=Math.round(an*dp);L.height=Math.round(al*dp);E[viva]?.mide?.(an,al)};
 const cuadro=()=>{if(!viva)return;c.setTransform(dp,0,0,dp,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';E[viva].pinta(c,an,al)};
-const bucle=t=>{requestAnimationFrame(bucle);if(mano||!viva||document.hidden)return;const dt=Math.min(.05,(t-antes)/1000||0);antes=t;E[viva].paso(dt);cuadro()};
+const bucle=t=>{requestAnimationFrame(bucle);if(mano||!viva||document.hidden||t-antes<14)return;const dt=Math.min(.05,(t-antes)/1000||0);antes=t;E[viva].paso(dt);cuadro()};
 const ver=async(n,o)=>{if(viva===n)return;E[viva]?.sale?.();viva=n;raiz.dataset.v=n;mide();E[n].entra?.(o);cuadro()};
 // Fundido corto entre escenas
-const pasa=async(n,o,ms=170)=>{const t=$('telon');t.classList.add('v');await pausa(suave.matches?0:ms);await ver(n,o);t.classList.remove('v')};
+const pasa=async(n,o,ms=170)=>{if(n==='cerca'&&!S.gato)return;const t=$('telon');t.classList.add('v');await pausa(suave.matches?0:ms);await ver(n,o);t.classList.remove('v')};
 addEventListener('resize',()=>{mide();cuadro()});requestAnimationFrame(bucle);
 const punto=e=>{const r=L.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 
@@ -63,7 +66,7 @@ const punto=e=>{const r=L.getBoundingClientRect();return[e.clientX-r.left,e.clie
 let falsa=null;const ahora=()=>falsa??new Date(),hora=()=>{const d=ahora();return d.getHours()+d.getMinutes()/60};
 // 0 de día, 1 de noche cerrada
 const noche=(h=hora())=>h<6.5?1:h<8.5?1-(h-6.5)/2:h<18.5?0:h<21?(h-18.5)/2.5:1;
-return{$,S,N,BI,esc,lim,azar,elige,ease,pausa,suave,hoy,guarda,deVisita,limpia,gana,paga,marcador,vibrar,suena,ico,IC,pinta,sacude,ventana,cierra,aviso,carga,img,E,ver,pasa,punto,ahora,hora,noche,raiz,KEY,
+return{$,S,N,BI,esc,gen,ella,dichas,recuerda,lim,azar,elige,ease,pausa,suave,hoy,guarda,deVisita,limpia,gana,paga,marcador,vibrar,suena,ico,IC,pinta,sacude,ventana,cierra,aviso,carga,img,E,ver,pasa,punto,ahora,hora,noche,raiz,KEY,
  get job(){return job},turno:()=>++job,get viva(){return viva},get lienzo(){return L},get an(){return an},get al(){return al},para(v){quieta=v},
  // Para pruebas: hora fija y tiempo a mano
  _hora(d){falsa=d},_avanza(s,dt=1/30){mano=true;for(let t=0;t<s;t+=dt)E[viva].paso(dt);cuadro()},_suelta(){mano=false}}})();
