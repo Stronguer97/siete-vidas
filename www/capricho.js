@@ -7,6 +7,7 @@ const C={
  lata:['cuida','come','Una lata. De las de abrir, no de las de mirar.','Dale una lata',1,,'lata'],
  bano:['cuida','bana','Un baño. Y que no salga de aquí.','Báñalo',1,()=>S.nec.hig<80],
  ovillo:['cuida','ovillo','Humillar al ovillo. Delante de ti.','Gana al ovillo',1],
+ habla:['cuida','habla','Una conversación como es debido. Yo empiezo y yo termino.','Habla un rato con tu gato',1],
  cana:['cuida','cana','Cazar algo con plumas. Algo que no vuele.','Gana tres veces a la caña',1],
  siesta:['cuida','siesta','Una siesta con almohada, como la gente importante.','Duérmelo con la almohada',1,()=>S.nec.ene<80],
  orejas:['cuida','mimo','Las orejas. Con dedicación.','Acaríciale las orejas',8,,'orejas'],

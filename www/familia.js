@@ -3,7 +3,7 @@
 window.Familia=(()=>{
 const{S,$,azar,elige,lim,guarda,BI,esc}=Juego,g=Piso.g,{TODO}=Catalogo,TOPE=3;
 // Lo que es de cada gato. Todo lo demás es de la casa
-const SUYO=['gato','nec','cari','sobra','manias','sabe','emisora','queja','hum','humA','antojo','menu','mimoT','nace','cuen','zona','car','visto','ges','cos','cosN','cosD','tru','truM','clase','mem','dchos','dNuevo','id','aco'];
+const SUYO=['gato','nec','cari','sobra','manias','sabe','emisora','queja','hum','humA','antojo','menu','mimoT','nace','cuen','zona','car','visto','ges','cos','cosN','cosD','tru','truM','clase','mem','dchos','dNuevo','id','aco','habla'];
 const otros=()=>Array.isArray(S.gatos)?S.gatos:S.gatos=[],PRE=[0,400,900],NIV=4;
 {let n=S.aco?0:1,a=S.aco?1:0;S.gatos=otros().filter(o=>o?.gato&&o.nec&&(o.aco?a++<1:n++<TOPE))}
 // Los de acogida no cuentan: están de paso
