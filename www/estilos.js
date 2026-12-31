@@ -11,6 +11,11 @@ const E_={
  estudiante:['Piso de estudiante','Colchón en el suelo, sofá de segunda pata, caja de sardinas y bombilla suelta',()=>hay('cama1')&&hay('sofa1')&&hay('mesa1')&&hay('lampara1')],
  suite:['Suite con vistas','En el cuarto: cama real, alfombra real y cerezo',()=>S.sala==='cuarto'&&hay('cama3')&&hay('alfombra2')&&hay('planta3')],
  verbena:['Verbena en las alturas','En la azotea: un sofá, una mesa, dos lámparas y la recreativa',()=>S.sala==='azotea'&&fam('sofa')&&fam('mesa')&&S.piso.m.filter(m=>m.n.startsWith('lampara')&&!m.emb).length>1&&hay('ocio2')],
+ artista:['Aquí vive un genio','Escritorio con máquina, piano, sillón de orejas y papel de noche',()=>hay('mesa4')&&hay('ocio4')&&hay('sofa4')&&pa(4)],
+ plaza:['La plaza del pueblo','Fuente, farola y girasol, sobre césped o en la azotea',()=>hay('ocio5')&&hay('lampara4')&&hay('planta5')&&(su(4)||S.sala==='azotea')],
+ baile:['Cierran a las seis','Bola de baile, recreativa y baldosas de bisabuela',()=>hay('lampara5')&&hay('ocio2')&&su(5)],
+ invierno:['Noche de invierno','Chimenea, ladrillo visto, vela gorda y una cama o un sofá',()=>hay('ocio6')&&pa(5)&&hay('lampara6')&&(fam('cama')||fam('sofa'))],
+ majestad:['Su majestad','Trono, cama real y alfombra voladora',()=>hay('trono')&&hay('cama3')&&hay('alfombra5')],
  zen:['Menos es más','Un cerezo, una alfombra y cinco cosas en total, como mucho',()=>hay('planta3')&&fam('alfombra')&&nm()<=5],
  lleno:['No cabe un alfiler','Dieciséis muebles a la vez',()=>nm()>=16]};
 const PREMIO=60,actual=()=>Object.keys(E_).find(k=>E_[k][2]())||'',nombre=()=>E_[actual()]?.[0]||'';

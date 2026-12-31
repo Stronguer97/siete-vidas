@@ -11,7 +11,7 @@ const fijos=()=>[S,...otros()].filter(o=>!o.aco);
 let act=[];
 /* ---------- Los que andan sueltos ---------- */
 const libre=(x,y,z,yo)=>!(Math.hypot(g.x-x,g.z-z)<.42&&Math.abs(g.y-y)<.4||Otros.l.some(a=>a!==yo&&Math.hypot(a.x-x,a.z-z)<.42&&Math.abs(a.y-y)<.4));
-const VALE=['duerme','sofa','alto','tele','peces','lava','encima','suelo','vitrina','caja'];
+const VALE=['duerme','sofa','alto','tele','peces','lava','encima','suelo','vitrina','caja','calor','trono'];
 const sigue=a=>{const o=a.o,n=o.nec,l=[],q=(w,f)=>w>0&&l.push([w,f]),cu=Piso.de('cuenco');if(Piso.modo.panel){q(1,()=>a.quieto(3))}else{
  if(cu&&n.ham<62&&S.lleno>0)q(20,()=>{const[x,z]=Piso.centro(cu);if(!libre(x+.42,0,z,a)&&!libre(x-.42,0,z,a))return a.quieto(2);const s=libre(x+.42,0,z,a)?1:-1;a.ve(x+s*.42,z+.02,()=>{a.quieto(3);a.v=s>0?'i':'d';a.come=3})});
  for(const m of S.piso.m)if(!m.emb)for(const u of TODO[m.n].usos||[]){if(!VALE.includes(u.hace))continue;const[cx,cz]=Piso.centro(m),[dx,dz]=Piso.gira(m,u.x,u.z);if(!libre(cx+dx,u.y,cz+dz,a))continue;q(u.w*(u.hace==='duerme'?n.ene<45?5:.5:1),()=>a.usa(m,u,()=>{if(u.hace==='caja'){m.bota=.5;Sonido.carton()}if(!libre(a.x,a.y,a.z,a)){a.sobre=null;a.ve(a.x+azar(-1,1),a.z+1)}}))}
